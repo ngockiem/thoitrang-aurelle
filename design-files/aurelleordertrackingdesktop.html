@@ -1,0 +1,855 @@
+<!DOCTYPE html><html lang="vi" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELLE — Theo Dõi Đơn Hàng</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F6F2',
+        'soft-cream': '#ECEAE4',
+        'deep-charcoal': '#181816',
+        'warm-gray': '#5E5B55',
+        'dark-burgundy': '#1B3B36',
+        'muted-brown': '#8A7662',
+        'divider': '#D8D5CD',
+        'background': '#F7F6F2',
+        'on-background': '#181816',
+        'surface': '#FFFFFF',
+        'on-surface': '#181816',
+        'surface-container': '#ECEAE4',
+        'on-surface-container': '#181816',
+        'surface-container-low': '#F7F6F2',
+        'surface-container-high': '#E2DFD7',
+        'primary': '#1B3B36',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E5EFEA',
+        'on-primary-container': '#0F2421',
+        'secondary': '#8A7662',
+        'on-secondary': '#0C0C0C',
+        'outline': '#D8D5CD',
+        'outline-variant': '#C9C5BC',
+        'on-surface-muted': '#5E5B55',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '6px',
+        'sm': '8px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+        'section-sm': '64px',
+        'section-lg': '88px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '500ms',
+        'surface-enter': '300ms',
+        'hero-slide': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'hero-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hero-slide': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    a.bg-primary, button.bg-primary, a.border-deep-charcoal, button.border-deep-charcoal {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 280ms ease, color 280ms ease, box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    a.bg-primary:hover, button.bg-primary:hover, a.border-deep-charcoal:hover, button.border-deep-charcoal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -10px rgba(27, 59, 54, 0.34);
+    }
+    a.bg-primary:active, button.bg-primary:active, a.border-deep-charcoal:active, button.border-deep-charcoal:active {
+      transform: translateY(0);
+    }
+    input[type="text"], input[type="email"], input[type="search"] {
+      transition: border-color 260ms ease, box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, input[type="search"]:focus {
+      outline: none !important;
+      border-color: #1B3B36 !important;
+      box-shadow: 0 0 0 3px rgba(27, 59, 54, 0.09) !important;
+      background-color: #FFFFFF;
+    }
+    .nav-link-luxury {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link-luxury::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: #1B3B36;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link-luxury:hover::after,
+    .mega-trigger.is-active .nav-link-luxury::after {
+      transform: scaleX(1);
+    }
+    .mega-trigger .mega-chevron {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mega-trigger.is-active .mega-chevron {
+      transform: rotate(180deg);
+    }
+    #mega-menu-panel, #search-popover, #wishlist-popover {
+      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(6px);
+    }
+    #mega-menu-panel.is-open,
+    #mega-menu-panel.opacity-100,
+    #search-popover.opacity-100,
+    #wishlist-popover.opacity-100 {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .mega-link {
+      display: inline-block;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+    }
+    .mega-link:hover {
+      transform: translateX(4px);
+      color: #1B3B36;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+<div class="min-h-[1024px] flex flex-col overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY EDITORIAL HEADER & MEGA MENU (Solid Warm Ivory)                -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="sticky top-0 left-0 right-0 z-50 bg-warm-ivory border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <button id="mobile-menu-btn" type="button" aria-label="Mở menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 text-deep-charcoal">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+      </button>
+
+      <a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html" class="font-display text-headline-md tracking-widest text-deep-charcoal uppercase whitespace-nowrap">
+        <span data-design-text-token="headline-md">AURELLE</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#new-arrivals" class="nav-link-luxury font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap">Hàng Mới Về</a>
+
+        <div class="relative mega-trigger" data-mega="clothing">
+          <button type="button" aria-expanded="false" class="nav-link-luxury inline-flex items-center gap-1 font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap">
+            <span>Trang Phục</span>
+            <span class="mega-chevron material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <div class="relative mega-trigger" data-mega="collections">
+          <button type="button" aria-expanded="false" class="nav-link-luxury inline-flex items-center gap-1 font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap">
+            <span>Bộ Sưu Tập</span>
+            <span class="mega-chevron material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <a href="../aurelle-lookbook-desktop/AurelleLookbookDesktop.html" class="nav-link-luxury font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap">Gợi Ý Phối Đồ</a>
+        <a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#philosophy" class="nav-link-luxury font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap">Về Chúng Tôi</a>
+      </nav>
+
+      <!-- Right Utility Icons -->
+      <div class="flex items-center gap-3 md:gap-5">
+        <div id="search-dropdown-wrapper" class="relative" data-protonpass-form>
+          <button id="search-btn" type="button" aria-label="Tìm kiếm" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
+          </button>
+          <div id="search-popover" class="absolute right-0 top-full mt-2 w-80 bg-surface border border-outline rounded-md shadow-xl z-50 overflow-hidden opacity-0 pointer-events-none transition-opacity duration-200">
+            <div class="p-3.5 border-b border-outline bg-soft-cream">
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-body-lg text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="header-search-input" type="search" placeholder="Tìm áo khoác, blazer, đầm lụa..." class="w-full pl-9 pr-3 py-2 bg-surface border border-outline rounded-sm font-body text-body-sm text-deep-charcoal placeholder:text-on-surface-muted focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+            </div>
+            <div class="px-4 py-3 font-body text-body-sm text-on-surface-muted">
+              <a href="../aurelle-catalog-desktop/AurelleCatalogDesktop.html" class="block py-1.5 text-deep-charcoal hover:text-primary">Xem tất cả thiết kế tại Danh Mục →</a>
+            </div>
+          </div>
+        </div>
+
+        <a id="header-account-btn" href="../aurelle-login-desktop/AurelleLoginDesktop.html" aria-label="Tài khoản" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+        </a>
+
+        <div id="wishlist-dropdown-wrapper" class="relative hidden sm:block">
+          <button id="wishlist-btn" type="button" aria-label="Yêu thích" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors relative">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">favorite</span>
+          </button>
+          <div id="wishlist-popover" class="absolute right-0 top-full mt-2 w-72 bg-surface border border-outline rounded-md shadow-xl z-50 overflow-hidden opacity-0 pointer-events-none transition-opacity duration-200">
+            <div class="px-4 py-3 border-b border-outline bg-soft-cream flex items-center justify-between">
+              <span class="font-label text-label-md uppercase tracking-widest text-deep-charcoal">Yêu Thích (0)</span>
+            </div>
+            <div class="px-4 py-5 text-center font-body text-body-sm text-on-surface-muted">Chưa có thiết kế nào được lưu.</div>
+          </div>
+        </div>
+
+        <a href="../aurelle-cart-desktop/AurelleCartDesktop.html" aria-label="Giỏ hàng" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hover:bg-surface-container text-deep-charcoal hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">shopping_bag</span>
+          <span class="font-label text-label-md tabular-nums bg-primary text-on-primary rounded-full px-1.5 py-0.5 min-w-5 text-center">2</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MEGA MENU PANEL -->
+    <div id="mega-menu-panel" class="absolute left-0 right-0 top-full bg-surface border-t border-b border-outline shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+      <div id="mega-clothing-content" class="max-w-[1440px] mx-auto px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-3">
+          <p class="font-label text-label-md uppercase tracking-widest text-primary mb-gutter-md">Danh Mục Trang Phục</p>
+          <ul class="space-y-2.5 font-body text-body-md text-on-surface">
+            <li><a href="../aurelle-catalog-desktop/AurelleCatalogDesktop.html" class="mega-link">Tất Cả Thiết Kế</a></li>
+            <li><a href="../aurelle-catalog-desktop/AurelleCatalogDesktop.html" class="mega-link">Blazer &amp; Vest Công Sở</a></li>
+            <li><a href="../aurelle-catalog-desktop/AurelleCatalogDesktop.html" class="mega-link">Áo Khoác &amp; Trench Coat</a></li>
+            <li><a href="../aurelle-catalog-desktop/AurelleCatalogDesktop.html" class="mega-link">Đầm Lụa &amp; Đầm Midi</a></li>
+          </ul>
+        </div>
+        <div class="col-span-3">
+          <p class="font-label text-label-md uppercase tracking-widest text-primary mb-gutter-md">Chất Liệu &amp; Phom Dáng</p>
+          <ul class="space-y-2.5 font-body text-body-md text-on-surface">
+            <li><a href="../aurelle-catalog-desktop/AurelleCatalogDesktop.html" class="mega-link">Len Lông Cừu Merino</a></li>
+            <li><a href="../aurelle-catalog-desktop/AurelleCatalogDesktop.html" class="mega-link">Linen Pháp Thoáng Nhẹ</a></li>
+            <li><a href="../aurelle-catalog-desktop/AurelleCatalogDesktop.html" class="mega-link">Lụa Tơ Tằm Tự Nhiên</a></li>
+          </ul>
+        </div>
+        <div class="col-span-2">
+          <p class="font-label text-label-md uppercase tracking-widest text-primary mb-gutter-md">Nổi Bật</p>
+          <ul class="space-y-2.5 font-body text-body-md text-on-surface">
+            <li><a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html" class="mega-link">Áo Khoác Dạ Signature</a></li>
+            <li><a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html" class="mega-link">Bộ Sưu Tập Thu Đông</a></li>
+          </ul>
+        </div>
+        <div class="col-span-4">
+          <a href="../aurelle-catalog-desktop/AurelleCatalogDesktop.html" class="group block relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCer-6IuMji7iFCERmyNa4t9c8kOb4xE3hDTlI9SuReffnYh2-WZvnDx-jVX14BjvceQ-GHcKS1xnuICDH7fvmFONUHexYbw0GfFQub5fdCQbX4nElKfNrA9E4weG5EZgpQAnrXs7TV0o8pRGMTKXIZxqqsHH-PY7-8_eoz_8oaAKew85KaAPDoWMY3IjzxW2Rqdq3rNkDV8zcW7CNBSgQABZlkdX2Y1aRjU-eQgC82ky7u03zm0w" alt="Trang phục cắt may tinh xảo AURELLE" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/30 to-transparent flex flex-col justify-end p-gutter-lg">
+              <span class="font-label text-label-md uppercase tracking-widest text-surface">TRANG PHỤC MÙA MỚI</span>
+              <span class="font-headline text-headline-sm text-surface mt-0.5">Đường Cắt May Tinh Xảo</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div id="mega-collections-content" hidden class="max-w-[1440px] mx-auto px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-4">
+          <p class="font-label text-label-md uppercase tracking-widest text-primary mb-gutter-md">Bộ Sưu Tập Nổi Bật</p>
+          <ul class="space-y-2.5 font-body text-body-md text-on-surface">
+            <li><a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html#collection-timeless" class="mega-link">01 — Vẻ Đẹp Vượt Thời Gian</a></li>
+            <li><a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html#collection-city" class="mega-link">02 — Nhịp Sống Đô Thị</a></li>
+            <li><a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html#collection-soft" class="mega-link">03 — Đường Nét Mềm Mại</a></li>
+          </ul>
+        </div>
+        <div class="col-span-4">
+          <p class="font-label text-label-md uppercase tracking-widest text-primary mb-gutter-md">Cảm Hứng</p>
+          <ul class="space-y-2.5 font-body text-body-md text-on-surface">
+            <li><a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#philosophy" class="mega-link">Vẻ Đẹp Của Sự Tối Giản</a></li>
+            <li><a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#journal" class="mega-link">Tạp Chí Thời Trang</a></li>
+          </ul>
+        </div>
+        <div class="col-span-4">
+          <a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html#collection-city" class="group block relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBFj8KzAAxrWv0x-qEIQnPJz0of8YzlEObRlURaxtN1xSGXo0hRzuTVkdPyh22goD19Qma4AkABZgyM1Buw-HrSj0RIavDygMXIqhul39JjwMcD2Z84PSdYMIB6P_8be25qV5DOjBc2stTbw7-4teo38W6W7ewyxSle18m47NcRX-j1xiBsqCE-eAU7KQpE55ehSXLlg9g5RgzUMuHQ36USl_vR40nFEh6N9pAmpQfdN8p" alt="Nhịp Sống Đô Thị" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/30 to-transparent flex flex-col justify-end p-gutter-lg">
+              <span class="font-label text-label-md uppercase tracking-widest text-surface">BỘ SƯU TẬP 02</span>
+              <span class="font-headline text-headline-sm text-surface mt-0.5">Nhịp Sống Đô Thị</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" hidden class="lg:hidden bg-warm-ivory border-t border-outline px-page-margin-mobile py-gutter-lg space-y-3">
+      <a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html" class="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1">Trang Chủ</a>
+      <a href="../aurelle-catalog-desktop/AurelleCatalogDesktop.html" class="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1">Trang Phục</a>
+      <a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html" class="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1">Bộ Sưu Tập</a>
+      <a href="../aurelle-cart-desktop/AurelleCartDesktop.html" class="block font-label text-label-lg uppercase tracking-widest text-primary py-1">Giỏ Hàng</a>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 py-gutter-xl lg:py-section-sm">
+    <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin space-y-gutter-xl">
+
+      <!-- =================================================================== -->
+      <!-- PAGE HEADER & LOOKUP BAR                                            -->
+      <!-- =================================================================== -->
+      <section class="pb-gutter-xl border-b border-outline flex flex-col gap-gutter-lg">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <span class="font-label text-label-md uppercase tracking-widest text-primary block mb-1.5" data-design-text-token="label-md">TRA CỨU VẬN ĐƠN TRỰC TUYẾN</span>
+            <h1 class="font-display text-headline-lg-mobile lg:text-headline-lg text-deep-charcoal uppercase text-balance" data-design-text-token="headline-lg">
+              THEO DÕI ĐƠN HÀNG
+            </h1>
+            <p class="font-body text-body-md text-on-surface-muted mt-2 max-w-2xl text-pretty" data-design-text-token="body-md">
+              Nhập mã đơn hàng và số điện thoại hoặc email đặt hàng để kiểm tra hành trình giao nhận theo thời gian thực.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 font-body text-body-sm text-on-surface-muted">
+            <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">person_outline</span>
+            <span>Đã có tài khoản?</span>
+            <a id="login-history-hint" href="../aurelle-login-desktop/AurelleLoginDesktop.html" class="font-medium text-primary underline underline-offset-4 hover:text-on-primary-container transition-colors">
+              Đăng nhập để xem lịch sử mua sắm
+            </a>
+          </div>
+        </div>
+
+        <!-- Lookup Form -->
+        <form id="tracking-lookup-form" class="bg-soft-cream border border-outline rounded-sm p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <div class="md:col-span-4 space-y-1.5">
+            <label for="lookup-order-id" class="block font-label text-label-sm uppercase tracking-widest text-deep-charcoal">Mã Đơn Hàng</label>
+            <input id="lookup-order-id" type="text" value="#AUR-2026-8492" placeholder="Ví dụ: #AUR-2026-8492" class="w-full px-3.5 py-2.5 bg-surface border border-outline rounded-xs font-body text-body-md text-deep-charcoal tabular-nums">
+          </div>
+          <div class="md:col-span-5 space-y-1.5">
+            <label for="lookup-contact" class="block font-label text-label-sm uppercase tracking-widest text-deep-charcoal">Email hoặc Số Điện Thoại</label>
+            <input id="lookup-contact" type="text" value="090 842 1956" placeholder="Email hoặc số điện thoại nhận hàng" class="w-full px-3.5 py-2.5 bg-surface border border-outline rounded-xs font-body text-body-md text-deep-charcoal">
+          </div>
+          <div class="md:col-span-3">
+            <button type="submit" class="w-full py-3 bg-primary text-on-primary rounded-xs font-label text-label-lg uppercase tracking-widest hover:bg-on-primary-container transition-colors">
+              TRA CỨU ĐƠN HÀNG
+            </button>
+          </div>
+        </form>
+
+        <!-- Sample Order Switcher for Demo -->
+        <div class="flex flex-wrap items-center gap-3 font-body text-body-sm text-on-surface-muted">
+          <span>Đơn hàng mẫu:</span>
+          <button type="button" data-sample-order="8492" class="sample-order-btn px-3 py-1 rounded-full border border-primary bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-widest tabular-nums transition-colors">
+            #AUR-2026-8492 · Đang đóng gói
+          </button>
+          <button type="button" data-sample-order="7910" class="sample-order-btn px-3 py-1 rounded-full border border-outline bg-surface text-deep-charcoal hover:border-primary font-label text-label-sm uppercase tracking-widest tabular-nums transition-colors">
+            #AUR-2026-7910 · Đang giao hàng
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ACTIVE ORDER STATUS OVERVIEW & 4-STAGE STEPPER                      -->
+      <!-- =================================================================== -->
+      <section class="bg-surface border border-outline rounded-sm p-gutter-xl space-y-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-lg border-b border-outline">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-3">
+              <span id="order-code-display" class="font-headline text-headline-md text-deep-charcoal tabular-nums">#AUR-2026-8492</span>
+              <span id="order-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-widest">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                <span>Đang đóng gói tại Atelier</span>
+              </span>
+            </div>
+            <p id="order-placed-meta" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+              Đặt lúc 20:32 · 12/12/2026  ·  Thanh toán VNPAY QR (Đã xác nhận)
+            </p>
+          </div>
+
+          <div class="bg-soft-cream border border-outline rounded-xs px-5 py-3 shrink-0">
+            <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted block">Dự kiến giao hàng</span>
+            <span id="order-eta-display" class="font-headline text-headline-sm text-primary tabular-nums mt-0.5 block">15/12 – 16/12/2026</span>
+          </div>
+        </div>
+
+        <!-- 4-Stage Progress Stepper -->
+        <div id="order-stepper" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">✓</span>
+              <div class="h-1 flex-1 rounded-full bg-primary"></div>
+            </div>
+            <p class="font-label text-label-md uppercase tracking-widest text-primary">01 · Tiếp Nhận</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums">12/12 · 20:32 · Đã xác nhận</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span id="step-2-dot" class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm ring-4 ring-primary-container">2</span>
+              <div id="step-2-bar" class="h-1 flex-1 rounded-full bg-primary"></div>
+            </div>
+            <p id="step-2-title" class="font-label text-label-md uppercase tracking-widest text-deep-charcoal">02 · Đóng Gói</p>
+            <p id="step-2-desc" class="font-body text-body-sm text-on-surface-muted">Kiểm tra &amp; niêm phong hộp lụa</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span id="step-3-dot" class="w-6 h-6 rounded-full border border-outline bg-surface text-on-surface-muted flex items-center justify-center font-label text-label-sm">3</span>
+              <div id="step-3-bar" class="h-1 flex-1 rounded-full bg-outline"></div>
+            </div>
+            <p id="step-3-title" class="font-label text-label-md uppercase tracking-widest text-on-surface-muted">03 · Vận Chuyển</p>
+            <p id="step-3-desc" class="font-body text-body-sm text-on-surface-muted">Dự kiến bàn giao 13/12</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span id="step-4-dot" class="w-6 h-6 rounded-full border border-outline bg-surface text-on-surface-muted flex items-center justify-center font-label text-label-sm">4</span>
+              <div id="step-4-bar" class="h-1 flex-1 rounded-full bg-outline"></div>
+            </div>
+            <p id="step-4-title" class="font-label text-label-md uppercase tracking-widest text-on-surface-muted">04 · Giao Hàng</p>
+            <p id="step-4-desc" class="font-body text-body-sm text-on-surface-muted">Dự kiến 15–16/12/2026</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 12-COLUMN TRACKING DETAILS: SHIPMENT TIMELINE + PACKAGE SUMMARY     -->
+      <!-- =================================================================== -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left 7 Columns: Carrier & Chronological Journey -->
+        <section class="lg:col-span-7 bg-surface border border-outline rounded-sm p-gutter-xl space-y-gutter-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-gutter-md border-b border-outline">
+            <h2 class="font-headline text-headline-md text-deep-charcoal uppercase" data-design-text-token="headline-md">Hành Trình Vận Đơn</h2>
+            <div class="flex items-center gap-2 bg-soft-cream border border-outline rounded-xs px-3 py-1.5">
+              <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted">Mã vận đơn:</span>
+              <span id="carrier-tracking-code" class="font-body text-body-sm font-semibold text-deep-charcoal tabular-nums">VN-AUR-9948210</span>
+              <button id="copy-tracking-btn" type="button" aria-label="Sao chép mã vận đơn" class="text-primary hover:text-on-primary-container transition-colors">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carrier Info Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md bg-warm-ivory border border-outline rounded-xs p-gutter-md">
+            <div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted block">Đơn vị vận chuyển</span>
+              <span class="font-body text-body-md font-medium text-deep-charcoal mt-0.5 block">AURELLE Express · Tiêu Chuẩn Toàn Quốc</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted block">Quy cách đóng gói</span>
+              <span class="font-body text-body-md font-medium text-deep-charcoal mt-0.5 block">Hộp lụa cứng niêm phong Atelier</span>
+            </div>
+          </div>
+
+          <!-- Vertical Timeline -->
+          <div id="timeline-list" class="space-y-gutter-lg">
+            <div class="flex gap-4">
+              <div class="flex flex-col items-center">
+                <span class="w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-primary-container mt-1 shrink-0"></span>
+                <span class="w-px flex-1 bg-outline mt-2"></span>
+              </div>
+              <div class="pb-gutter-md space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-label text-label-sm uppercase tracking-widest text-primary tabular-nums">12/12/2026 · 20:45</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-widest">Mới nhất</span>
+                </div>
+                <p class="font-body text-body-md font-semibold text-deep-charcoal">Đang kiểm tra chất lượng &amp; đóng gói hộp lụa</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Atelier AURELLE, 42 Đồng Khởi, Quận 1, TP. Hồ Chí Minh</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex flex-col items-center">
+                <span class="w-3 h-3 rounded-full bg-outline mt-1.5 shrink-0"></span>
+                <span class="w-px flex-1 bg-outline mt-2"></span>
+              </div>
+              <div class="pb-gutter-md space-y-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted tabular-nums block">12/12/2026 · 20:33</span>
+                <p class="font-body text-body-md font-medium text-deep-charcoal">Đã xác nhận thanh toán thành công qua VNPAY QR</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Cổng thanh toán AURELLE Vietnam · 9.050.000₫</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex flex-col items-center">
+                <span class="w-3 h-3 rounded-full bg-outline mt-1.5 shrink-0"></span>
+              </div>
+              <div class="space-y-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted tabular-nums block">12/12/2026 · 20:32</span>
+                <p class="font-body text-body-md font-medium text-deep-charcoal">Đơn hàng #AUR-2026-8492 đã được tiếp nhận</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Hóa đơn điện tử đã được gửi tới email khách hàng</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right 5 Columns: Package Contents & Recipient Info -->
+        <aside class="lg:col-span-5 space-y-gutter-xl">
+
+          <!-- Package Contents -->
+          <section class="bg-surface border border-outline rounded-sm p-gutter-xl space-y-gutter-lg">
+            <div class="flex items-center justify-between pb-gutter-md border-b border-outline">
+              <h2 class="font-headline text-headline-md text-deep-charcoal uppercase">Chi Tiết Kiện Hàng</h2>
+              <span id="package-count-label" class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted tabular-nums">2 Thiết Kế</span>
+            </div>
+
+            <div id="package-items-list" class="divide-y divide-outline">
+              <div class="py-3 flex items-center gap-4">
+                <div class="relative w-16 aspect-[3/4] rounded-xs overflow-hidden bg-surface-container shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ4UMv8zqXXJ6r1aId8kEqKJdNOWjCpMAygMoxwrKbtgzrugG7HTevPYh0JDUG99Ohzjlc2KLNkPaYWljMpV-ZAh_xudIm8vcKXsYP8H70ykpRhuGudKq2Zj4TedDR_DRea_saad_K8B6q0LpVt73cwSynw5hKPJDP4LAEGAZ0l50p7UJ58PWc0FhMRr_tVjZLQYGR458U1g8lGtXiuNcZuj2C8fE8l0dmtJx_M2KVblI_IA6UtsU3" alt="Blazer Lanh Trắng Ngà" class="w-full h-full object-cover">
+                  <span class="absolute top-0 right-0 bg-primary text-on-primary font-label text-label-sm w-5 h-5 flex items-center justify-center rounded-bl-xs tabular-nums">1</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal">Blazer Lanh Trắng Ngà</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted">Trắng Ngà · Size S</p>
+                </div>
+                <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">4.850.000₫</span>
+              </div>
+
+              <div class="py-3 flex items-center gap-4">
+                <div class="relative w-16 aspect-[3/4] rounded-xs overflow-hidden bg-surface-container shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrByryTg1ms7W_4WYdoOtO-atCR064rhM47U3ifrWBzqMXR-bJA3-SdqPx28hQLKYeqhNM4E55Cf8Rp0ZcDCnJvnmQc1y0BQBgJc6sKG5vq43gX6gyVTS9w0qNC-aso6Fb4Oa_QZGpYSTpI1viWZHiYPiiyt-xJCFPVc2uZp7tXA5zkAFXgpKjGl7UyGXO5jbYe4Wkhfz7xlikw-nTlczImlYF6rlPA3z59AmQXQ81b4dQRL6jEOjg" alt="Đầm Lụa Ngọc Bích" class="w-full h-full object-cover">
+                  <span class="absolute top-0 right-0 bg-primary text-on-primary font-label text-label-sm w-5 h-5 flex items-center justify-center rounded-bl-xs tabular-nums">1</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal">Đầm Lụa Ngọc Bích</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted">Xanh Ngọc Bích · Size M</p>
+                </div>
+                <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">4.200.000₫</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-outline flex justify-between items-baseline">
+              <span class="font-body text-title-md font-medium text-deep-charcoal">Tổng đã thanh toán</span>
+              <span id="package-total-display" class="font-headline text-headline-md text-deep-charcoal tabular-nums">9.050.000₫</span>
+            </div>
+          </section>
+
+          <!-- Recipient & Support -->
+          <section class="bg-soft-cream border border-outline rounded-sm p-gutter-xl space-y-gutter-lg">
+            <div class="space-y-1.5">
+              <span class="font-label text-label-sm uppercase tracking-widest text-primary block">Thông Tin Nhận Hàng</span>
+              <p class="font-body text-body-md font-semibold text-deep-charcoal">Nguyễn Minh Châu · 090 842 1956</p>
+              <p class="font-body text-body-sm text-on-surface-muted leading-relaxed">
+                42 Đồng Khởi, Tòa nhà Atelier, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh
+              </p>
+            </div>
+
+            <div class="pt-gutter-md border-t border-outline space-y-3">
+              <button id="concierge-support-btn" type="button" class="w-full py-3 bg-primary text-on-primary rounded-xs font-label text-label-lg uppercase tracking-widest hover:bg-on-primary-container transition-colors">
+                LIÊN HỆ HỖ TRỢ ĐƠN HÀNG
+              </button>
+              <a href="../aurelle-confirmation-desktop/AurelleConfirmationDesktop.html" class="block w-full py-3 border border-deep-charcoal text-deep-charcoal text-center rounded-xs font-label text-label-md uppercase tracking-widest hover:bg-surface transition-colors">
+                XEM HÓA ĐƠN XÁC NHẬN
+              </a>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (MATCHING STOREFRONT)                                          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-soft-cream text-deep-charcoal pt-section-sm pb-gutter-xl border-t border-outline mt-section-sm">
+    <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-gutter-xl pb-section-sm border-b border-outline">
+        <div class="col-span-2 md:col-span-4">
+          <span class="font-display text-headline-md tracking-widest text-deep-charcoal uppercase block mb-4">AURELLE</span>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-xs">
+            Thời trang nữ đương đại tôn vinh tỷ lệ cơ thể, chất liệu tự nhiên và sự tự tin tĩnh lặng tại TP. Hồ Chí Minh &amp; Hà Nội.
+          </p>
+        </div>
+        <div class="md:col-span-2">
+          <p class="font-label text-label-md uppercase tracking-widest text-deep-charcoal mb-4">Chăm Sóc Khách Hàng</p>
+          <ul class="space-y-2.5 font-body text-body-sm text-on-surface-muted">
+            <li><a href="#top" class="hover:text-primary transition-colors">Liên Hệ</a></li>
+            <li><a href="#top" class="hover:text-primary transition-colors">Bảng Quy Đổi Kích Cỡ</a></li>
+            <li><a href="#top" class="hover:text-primary transition-colors">Hướng Dẫn Bảo Quản</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <p class="font-label text-label-md uppercase tracking-widest text-deep-charcoal mb-4">Về Aurelle</p>
+          <ul class="space-y-2.5 font-body text-body-sm text-on-surface-muted">
+            <li><a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#philosophy" class="hover:text-primary transition-colors">Triết Lý Thương Hiệu</a></li>
+            <li><a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#philosophy" class="hover:text-primary transition-colors">Phát Triển Bền Vững</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <p class="font-label text-label-md uppercase tracking-widest text-deep-charcoal mb-4">Thông Tin Mua Sắm</p>
+          <ul class="space-y-2.5 font-body text-body-sm text-on-surface-muted">
+            <li><a href="../aurelle-cart-desktop/AurelleCartDesktop.html" class="hover:text-primary transition-colors">Giỏ Hàng &amp; Thanh Toán</a></li>
+            <li><a href="#top" class="hover:text-primary transition-colors">Theo Dõi Đơn Hàng</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <p class="font-label text-label-md uppercase tracking-widest text-deep-charcoal mb-4">Kết Nối</p>
+          <ul class="space-y-2.5 font-body text-body-sm text-on-surface-muted">
+            <li><a href="#top" class="hover:text-primary transition-colors">Instagram</a></li>
+            <li><a href="#top" class="hover:text-primary transition-colors">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-on-surface-muted">
+        <p>© 2026 AURELLE VIETNAM. Bảo lưu mọi quyền.</p>
+        <div class="flex items-center gap-4 uppercase tracking-widest">
+          <span>VNPAY</span><span>MOMO</span><span>VISA</span><span>MASTERCARD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="tracking-toast" hidden class="fixed bottom-6 right-6 z-50 bg-deep-charcoal text-warm-ivory px-5 py-3 rounded-sm shadow-xl font-body text-body-sm"></div>
+
+</div>
+
+<script data-stitch-original-script="e792af763b25123c===../../images/prod_blazer_1.jpg|||c08ec1e2dc807eb6===../../images/prod_dress_1.jpg|||9980b1d1a13500a6===../../images/prod_coat_1.jpg">
+(() => {
+  const toast = document.getElementById('tracking-toast');
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    setTimeout(() => { toast.hidden = true; }, 2400);
+  }
+
+  // Header Mega Menu & Popovers
+  const megaPanel = document.getElementById('mega-menu-panel');
+  const megaTriggers = document.querySelectorAll('.mega-trigger');
+  const megaClothing = document.getElementById('mega-clothing-content');
+  const megaCollections = document.getElementById('mega-collections-content');
+  const searchBtn = document.getElementById('search-btn');
+  const searchPop = document.getElementById('search-popover');
+  const wishBtn = document.getElementById('wishlist-btn');
+  const wishPop = document.getElementById('wishlist-popover');
+
+  function closeAllPopovers() {
+    [searchPop, wishPop].forEach(p => { if (p) { p.classList.remove('opacity-100'); p.classList.add('opacity-0', 'pointer-events-none'); } });
+    if (megaPanel) { megaPanel.classList.remove('is-open', 'opacity-100'); megaPanel.classList.add('opacity-0', 'pointer-events-none'); }
+  }
+  megaTriggers.forEach(tr => {
+    tr.querySelector('button').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const type = tr.dataset.mega;
+      const isOpen = megaPanel.classList.contains('is-open');
+      closeAllPopovers();
+      if (!isOpen) {
+        megaClothing.hidden = type !== 'clothing';
+        megaCollections.hidden = type !== 'collections';
+        megaPanel.classList.remove('opacity-0', 'pointer-events-none');
+        megaPanel.classList.add('is-open', 'opacity-100');
+      }
+    });
+  });
+  function togglePopover(pop) {
+    const open = pop.classList.contains('opacity-100');
+    closeAllPopovers();
+    if (!open) { pop.classList.remove('opacity-0', 'pointer-events-none'); pop.classList.add('opacity-100'); }
+  }
+  if (searchBtn) searchBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePopover(searchPop); document.getElementById('header-search-input')?.focus(); });
+  if (wishBtn) wishBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePopover(wishPop); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#site-header')) closeAllPopovers(); });
+
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener('click', () => { mobileDrawer.hidden = !mobileDrawer.hidden; });
+  }
+
+  // Sample Orders Data for Interactive Lookup
+  const orders = {
+    '8492': {
+      code: '#AUR-2026-8492',
+      status: 'Đang đóng gói tại Atelier',
+      placed: 'Đặt lúc 20:32 · 12/12/2026 · Thanh toán VNPAY QR (Đã xác nhận)',
+      eta: '15/12 – 16/12/2026',
+      carrierCode: 'VN-AUR-9948210',
+      step: 2,
+      total: '9.050.000₫',
+      items: [
+        { img: 'https://lh3.googleusercontent.com/aida/ALJJyrCQ4UMv8zqXXJ6r1aId8kEqKJdNOWjCpMAygMoxwrKbtgzrugG7HTevPYh0JDUG99Ohzjlc2KLNkPaYWljMpV-ZAh_xudIm8vcKXsYP8H70ykpRhuGudKq2Zj4TedDR_DRea_saad_K8B6q0LpVt73cwSynw5hKPJDP4LAEGAZ0l50p7UJ58PWc0FhMRr_tVjZLQYGR458U1g8lGtXiuNcZuj2C8fE8l0dmtJx_M2KVblI_IA6UtsU3', name: 'Blazer Lanh Trắng Ngà', meta: 'Trắng Ngà · Size S', qty: 1, price: '4.850.000₫' },
+        { img: 'https://lh3.googleusercontent.com/aida/ALJJyrByryTg1ms7W_4WYdoOtO-atCR064rhM47U3ifrWBzqMXR-bJA3-SdqPx28hQLKYeqhNM4E55Cf8Rp0ZcDCnJvnmQc1y0BQBgJc6sKG5vq43gX6gyVTS9w0qNC-aso6Fb4Oa_QZGpYSTpI1viWZHiYPiiyt-xJCFPVc2uZp7tXA5zkAFXgpKjGl7UyGXO5jbYe4Wkhfz7xlikw-nTlczImlYF6rlPA3z59AmQXQ81b4dQRL6jEOjg', name: 'Đầm Lụa Ngọc Bích', meta: 'Xanh Ngọc Bích · Size M', qty: 1, price: '4.200.000₫' }
+      ],
+      timeline: [
+        { time: '12/12/2026 · 20:45', latest: true, title: 'Đang kiểm tra chất lượng & đóng gói hộp lụa', loc: 'Atelier AURELLE, 42 Đồng Khởi, Quận 1, TP. Hồ Chí Minh' },
+        { time: '12/12/2026 · 20:33', latest: false, title: 'Đã xác nhận thanh toán thành công qua VNPAY QR', loc: 'Cổng thanh toán AURELLE Vietnam · 9.050.000₫' },
+        { time: '12/12/2026 · 20:32', latest: false, title: 'Đơn hàng #AUR-2026-8492 đã được tiếp nhận', loc: 'Hóa đơn điện tử đã được gửi tới email khách hàng' }
+      ]
+    },
+    '7910': {
+      code: '#AUR-2026-7910',
+      status: 'Đang trên đường giao đến bạn',
+      placed: 'Đặt lúc 14:15 · 10/12/2026 · Thanh toán Thẻ Visa (Đã xác nhận)',
+      eta: 'Hôm nay · Trước 18:00',
+      carrierCode: 'VN-AUR-9941055',
+      step: 3,
+      total: '6.900.000₫',
+      items: [
+        { img: 'https://lh3.googleusercontent.com/aida/ALJJyrCa9y4CtSvOg_QwEuDJtc_fUeGxVQzlJco2RJJIYHMQlGCpWgInOOYRpZMLYUfZn-phCwayV44Ssevpa2UOrS4uL6APPnxJlvN0src-WuFNzbmJrdAn6J4fcymN3skkhv7M4b5KQNXRyhMhrPBbjA_Speev5RvHD9oEOjuqBHbSazwp5ZDRP8V-Yu3BbbxEKfhUVbLI-WUKfLTe2Jsc5IkbDQLM4MGsphmGHJsPhGOqdMnD88w', name: 'Áo Khoác Dáng Suông Merino', meta: 'Nâu Camel · Size S', qty: 1, price: '6.900.000₫' }
+      ],
+      timeline: [
+        { time: '13/12/2026 · 08:20', latest: true, title: 'Đơn hàng đang được giao tới địa chỉ của bạn', loc: 'Bưu cục Quận 1, TP. Hồ Chí Minh · Nhân viên giao nhận đang liên hệ' },
+        { time: '11/12/2026 · 16:40', latest: false, title: 'Đã rời kho Atelier & bàn giao đối tác vận chuyển', loc: 'Trung tâm điều phối AURELLE Express TP. HCM' },
+        { time: '10/12/2026 · 14:15', latest: false, title: 'Đơn hàng #AUR-2026-7910 đã được tiếp nhận', loc: 'Thanh toán xác nhận thành công · 6.900.000₫' }
+      ]
+    }
+  };
+
+  function renderOrder(key) {
+    const data = orders[key] || orders['8492'];
+    document.getElementById('order-code-display').textContent = data.code;
+    document.getElementById('lookup-order-id').value = data.code;
+    document.getElementById('order-status-badge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span>${data.status}</span>`;
+    document.getElementById('order-placed-meta').textContent = data.placed;
+    document.getElementById('order-eta-display').textContent = data.eta;
+    document.getElementById('carrier-tracking-code').textContent = data.carrierCode;
+    document.getElementById('package-total-display').textContent = data.total;
+    document.getElementById('package-count-label').textContent = `${data.items.length} Thiết Kế`;
+
+    const s3Dot = document.getElementById('step-3-dot');
+    const s3Bar = document.getElementById('step-3-bar');
+    const s3Title = document.getElementById('step-3-title');
+    const s3Desc = document.getElementById('step-3-desc');
+    const s2Dot = document.getElementById('step-2-dot');
+    if (data.step >= 3) {
+      s2Dot.textContent = '✓';
+      s2Dot.classList.remove('ring-4', 'ring-primary-container');
+      s3Dot.className = 'w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm ring-4 ring-primary-container';
+      s3Bar.className = 'h-1 flex-1 rounded-full bg-primary';
+      s3Title.className = 'font-label text-label-md uppercase tracking-widest text-deep-charcoal';
+      s3Desc.textContent = 'Đang giao đến bạn';
+    } else {
+      s2Dot.textContent = '2';
+      s2Dot.classList.add('ring-4', 'ring-primary-container');
+      s3Dot.className = 'w-6 h-6 rounded-full border border-outline bg-surface text-on-surface-muted flex items-center justify-center font-label text-label-sm';
+      s3Bar.className = 'h-1 flex-1 rounded-full bg-outline';
+      s3Title.className = 'font-label text-label-md uppercase tracking-widest text-on-surface-muted';
+      s3Desc.textContent = 'Dự kiến bàn giao 13/12';
+    }
+
+    document.getElementById('timeline-list').innerHTML = data.timeline.map((t, idx) => `
+      <div class="flex gap-4">
+        <div class="flex flex-col items-center">
+          <span class="${t.latest ? 'w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-primary-container mt-1' : 'w-3 h-3 rounded-full bg-outline mt-1.5'} shrink-0"></span>
+          ${idx < data.timeline.length - 1 ? '<span class="w-px flex-1 bg-outline mt-2"></span>' : ''}
+        </div>
+        <div class="${idx < data.timeline.length - 1 ? 'pb-gutter-md' : ''} space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-label text-label-sm uppercase tracking-widest ${t.latest ? 'text-primary' : 'text-on-surface-muted'} tabular-nums">${t.time}</span>
+            ${t.latest ? '<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-widest">Mới nhất</span>' : ''}
+          </div>
+          <p class="font-body text-body-md ${t.latest ? 'font-semibold' : 'font-medium'} text-deep-charcoal">${t.title}</p>
+          <p class="font-body text-body-sm text-on-surface-muted">${t.loc}</p>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('package-items-list').innerHTML = data.items.map(item => `
+      <div class="py-3 flex items-center gap-4">
+        <div class="relative w-16 aspect-[3/4] rounded-xs overflow-hidden bg-surface-container shrink-0">
+          <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">
+          <span class="absolute top-0 right-0 bg-primary text-on-primary font-label text-label-sm w-5 h-5 flex items-center justify-center rounded-bl-xs tabular-nums">${item.qty}</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-body text-body-md font-medium text-deep-charcoal">${item.name}</h3>
+          <p class="font-body text-body-sm text-on-surface-muted">${item.meta}</p>
+        </div>
+        <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">${item.price}</span>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.sample-order-btn').forEach(btn => {
+      const active = btn.dataset.sampleOrder === key;
+      btn.className = active
+        ? 'sample-order-btn px-3 py-1 rounded-full border border-primary bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-widest tabular-nums transition-colors'
+        : 'sample-order-btn px-3 py-1 rounded-full border border-outline bg-surface text-deep-charcoal hover:border-primary font-label text-label-sm uppercase tracking-widest tabular-nums transition-colors';
+    });
+  }
+
+  document.querySelectorAll('.sample-order-btn').forEach(btn => {
+    btn.addEventListener('click', () => renderOrder(btn.dataset.sampleOrder));
+  });
+
+  document.getElementById('tracking-lookup-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = (document.getElementById('lookup-order-id')?.value || '').trim();
+    const key = raw.includes('7910') ? '7910' : '8492';
+    renderOrder(key);
+    showToast(`Đã cập nhật trạng thái đơn hàng ${orders[key].code}.`);
+  });
+
+  document.getElementById('copy-tracking-btn')?.addEventListener('click', () => {
+    const code = document.getElementById('carrier-tracking-code')?.textContent || '';
+    navigator.clipboard?.writeText(code).catch(() => {});
+    showToast(`Đã sao chép mã vận đơn ${code}.`);
+  });
+
+  document.getElementById('concierge-support-btn')?.addEventListener('click', () => {
+    showToast('Chuyên viên Atelier sẽ liên hệ hỗ trợ qua hotline 1900 8868.');
+  });
+
+  document.getElementById('login-history-hint')?.addEventListener('click', () => {
+    showToast('Tính năng Đăng nhập & Lịch sử mua sắm sẽ nằm trong Trang Cá Nhân.');
+  });
+})();
+</script>
+
+
+</body></html>

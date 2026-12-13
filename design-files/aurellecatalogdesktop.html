@@ -1,0 +1,1717 @@
+<!DOCTYPE html><html lang="vi" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELLE — Danh Mục Sản Phẩm | Thời Trang Nữ Đương Đại</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F6F2',
+        'soft-cream': '#ECEAE4',
+        'deep-charcoal': '#181816',
+        'warm-gray': '#5E5B55',
+        'dark-burgundy': '#1B3B36',
+        'muted-brown': '#8A7662',
+        'divider': '#D8D5CD',
+        'background': '#F7F6F2',
+        'on-background': '#181816',
+        'surface': '#FFFFFF',
+        'on-surface': '#181816',
+        'surface-container': '#ECEAE4',
+        'on-surface-container': '#181816',
+        'surface-container-low': '#F7F6F2',
+        'surface-container-high': '#E2DFD7',
+        'primary': '#1B3B36',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E5EFEA',
+        'on-primary-container': '#0F2421',
+        'secondary': '#8A7662',
+        'on-secondary': '#0C0C0C',
+        'outline': '#D8D5CD',
+        'outline-variant': '#C9C5BC',
+        'on-surface-muted': '#5E5B55',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '6px',
+        'sm': '8px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+        'section-sm': '64px',
+        'section-lg': '88px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '500ms',
+        'surface-enter': '300ms',
+        'hero-slide': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'hero-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hero-slide': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Luxury Editorial Button & Interactive Hover */
+    a.bg-primary, button.bg-primary, a.bg-surface, a.border-deep-charcoal, button.border-deep-charcoal, button.quick-add-btn, .size-btn, .color-swatch, .cat-tab-btn {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 280ms ease, color 280ms ease, border-color 280ms ease, box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease;
+    }
+    a.bg-primary:hover, button.bg-primary:hover, a.border-deep-charcoal:hover, button.border-deep-charcoal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -10px rgba(27, 59, 54, 0.34);
+    }
+    a.bg-primary:active, button.bg-primary:active, a.border-deep-charcoal:active, button.border-deep-charcoal:active {
+      transform: translateY(0);
+    }
+
+    /* Smooth Card Hover Lift */
+    article.product-card {
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease, background-color 280ms ease;
+    }
+    article.product-card:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Smooth Accordion Open & Close */
+    details.luxury-accordion > *:not(summary) {
+      animation: aurelleFadeSlide 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    details.luxury-accordion > summary .accordion-icon {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    details.luxury-accordion[open] > summary .accordion-icon {
+      transform: rotate(180deg);
+    }
+    @keyframes aurelleFadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Luxury Text Input & Select Focus */
+    input[type="text"], input[type="email"], input[type="search"], select {
+      transition: border-color 260ms ease, box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, input[type="search"]:focus, select:focus {
+      outline: none !important;
+      border-color: #1B3B36 !important;
+      box-shadow: 0 0 0 3px rgba(27, 59, 54, 0.09) !important;
+      background-color: #FFFFFF;
+    }
+
+    /* Luxury Nav Link Underline Hover */
+    .nav-link-luxury {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link-luxury::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: #1B3B36;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link-luxury:hover::after,
+    .mega-trigger.is-active .nav-link-luxury::after {
+      transform: scaleX(1);
+    }
+    .mega-trigger .mega-chevron {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mega-trigger.is-active .mega-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Smooth Menu & Popover Glide */
+    #mega-menu-panel, #search-popover, #wishlist-popover, #cart-popover, #sort-menu {
+      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(6px);
+    }
+    #mega-menu-panel.is-open,
+    #mega-menu-panel.opacity-100,
+    #search-popover.opacity-100,
+    #wishlist-popover.opacity-100,
+    #cart-popover.opacity-100,
+    #sort-menu.opacity-100 {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #sort-chevron {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #sort-btn[aria-expanded="true"] #sort-chevron {
+      transform: rotate(180deg);
+    }
+    .mega-link {
+      display: inline-block;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+    }
+    .mega-link:hover {
+      transform: translateX(4px);
+      color: #1B3B36;
+    }
+
+    /* Smooth Modal & Toast Entrance */
+    #quick-view-modal:not([hidden]), #catalog-toast:not([hidden]) {
+      animation: aurelleModalIn 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes aurelleModalIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+<div class="min-h-[1024px] flex flex-col overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY EDITORIAL HEADER & MEGA MENU (Solid Warm Ivory)                -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="sticky top-0 left-0 right-0 z-50 bg-warm-ivory border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <button id="mobile-menu-btn" type="button" aria-label="Mở menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 text-deep-charcoal">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+      </button>
+
+      <a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html" class="font-display text-headline-md tracking-widest text-deep-charcoal uppercase whitespace-nowrap">
+        <span data-design-text-token="headline-md">AURELLE</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#new-arrivals" class="nav-link-luxury font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap">Hàng Mới Về</a>
+
+        <div class="relative mega-trigger is-active" data-mega="clothing">
+          <button type="button" aria-expanded="false" class="nav-link-luxury inline-flex items-center gap-1 font-label text-label-lg uppercase tracking-widest text-primary transition-colors whitespace-nowrap">
+            <span>Trang Phục</span>
+            <span class="mega-chevron material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <div class="relative mega-trigger" data-mega="collections">
+          <button type="button" aria-expanded="false" class="nav-link-luxury inline-flex items-center gap-1 font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap">
+            <span>Bộ Sưu Tập</span>
+            <span class="mega-chevron material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <a href="../aurelle-lookbook-desktop/AurelleLookbookDesktop.html" class="nav-link-luxury font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap">Gợi Ý Phối Đồ</a>
+        <a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#philosophy" class="nav-link-luxury font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap">Về Chúng Tôi</a>
+      </nav>
+
+      <!-- Right Utility Icons -->
+      <div class="flex items-center gap-3 md:gap-5">
+        <div id="search-dropdown-wrapper" class="relative" data-protonpass-form>
+          <button id="search-btn" type="button" aria-label="Tìm kiếm" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[21px]" aria-hidden="true">search</span>
+          </button>
+          <div id="search-popover" class="absolute right-0 top-full mt-2 w-[340px] bg-surface border border-outline rounded-md shadow-xl z-50 overflow-hidden opacity-0 pointer-events-none transition-opacity duration-200">
+            <div class="p-3.5 border-b border-outline bg-soft-cream">
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="header-search-input" type="search" placeholder="Tìm áo khoác, blazer, đầm lụa..." class="w-full pl-9 pr-3 py-2 bg-surface border border-outline rounded-sm font-body text-body-sm text-deep-charcoal placeholder:text-on-surface-muted focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+            </div>
+            <div id="search-results-list" class="max-h-[220px] overflow-y-auto divide-y divide-outline px-4"></div>
+          </div>
+        </div>
+
+        <a href="../aurelle-login-desktop/AurelleLoginDesktop.html" aria-label="Tài khoản" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[21px]" aria-hidden="true">person</span>
+        </a>
+
+        <div id="wishlist-dropdown-wrapper" class="relative hidden sm:block">
+          <button id="wishlist-btn" type="button" aria-label="Yêu thích" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors relative">
+            <span class="material-symbols-outlined text-[21px]" aria-hidden="true">favorite</span>
+            <span id="wishlist-badge" class="hidden absolute top-1 right-0.5 w-4 h-4 rounded-full bg-primary text-on-primary text-[10px] font-semibold flex items-center justify-center tabular-nums" hidden>0</span>
+          </button>
+          <div id="wishlist-popover" class="absolute right-0 top-full mt-2 w-[310px] bg-surface border border-outline rounded-md shadow-xl z-50 overflow-hidden opacity-0 pointer-events-none transition-opacity duration-200">
+            <div class="px-4 py-3 border-b border-outline bg-soft-cream flex items-center justify-between">
+              <span class="font-label text-label-md uppercase tracking-widest text-deep-charcoal">Yêu Thích (<span id="wishlist-popover-count" class="tabular-nums">0</span>)</span>
+            </div>
+            <div id="wishlist-popover-items" class="max-h-[220px] overflow-y-auto divide-y divide-outline px-4">
+              <p class="py-5 text-center font-body text-body-sm text-on-surface-muted">Chưa có thiết kế nào được lưu.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="cart-dropdown-wrapper" class="relative">
+          <a id="bag-btn" href="../aurelle-cart-desktop/AurelleCartDesktop.html" aria-label="Giỏ hàng" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[21px]" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" class="font-label text-label-md tabular-nums bg-primary text-on-primary rounded-full px-1.5 py-0.5 min-w-[20px] text-center">2</span>
+          </a>
+          <div id="cart-popover" class="absolute right-0 top-full mt-2 w-[340px] bg-surface border border-outline rounded-md shadow-xl z-50 overflow-hidden opacity-0 pointer-events-none transition-opacity duration-200">
+            <div class="px-4 py-3 border-b border-outline flex items-center justify-between bg-soft-cream">
+              <span class="font-label text-label-md uppercase tracking-widest text-deep-charcoal">Giỏ Hàng (<span id="cart-popover-count" class="tabular-nums">2</span>)</span>
+              <span class="font-body text-[11px] text-on-surface-muted">Miễn phí vận chuyển</span>
+            </div>
+            <div id="cart-popover-items" class="max-h-[240px] overflow-y-auto divide-y divide-outline px-4">
+              <div class="py-2.5 flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCa9y4CtSvOg_QwEuDJtc_fUeGxVQzlJco2RJJIYHMQlGCpWgInOOYRpZMLYUfZn-phCwayV44Ssevpa2UOrS4uL6APPnxJlvN0src-WuFNzbmJrdAn6J4fcymN3skkhv7M4b5KQNXRyhMhrPBbjA_Speev5RvHD9oEOjuqBHbSazwp5ZDRP8V-Yu3BbbxEKfhUVbLI-WUKfLTe2Jsc5IkbDQLM4MGsphmGHJsPhGOqdMnD88w" alt="Áo Khoác Dạ Dáng Suông Signature" class="w-12 h-14 object-cover rounded-xs shrink-0">
+                <div class="flex-1 min-w-0">
+                  <p class="font-body text-body-sm font-medium text-deep-charcoal truncate">Áo Khoác Dạ Dáng Suông Signature</p>
+                  <p class="font-body text-[11px] text-on-surface-muted tabular-nums">1 × 6.900.000₫</p>
+                </div>
+              </div>
+              <div class="py-2.5 flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ4UMv8zqXXJ6r1aId8kEqKJdNOWjCpMAygMoxwrKbtgzrugG7HTevPYh0JDUG99Ohzjlc2KLNkPaYWljMpV-ZAh_xudIm8vcKXsYP8H70ykpRhuGudKq2Zj4TedDR_DRea_saad_K8B6q0LpVt73cwSynw5hKPJDP4LAEGAZ0l50p7UJ58PWc0FhMRr_tVjZLQYGR458U1g8lGtXiuNcZuj2C8fE8l0dmtJx_M2KVblI_IA6UtsU3" alt="Blazer Lanh Trắng Ngà" class="w-12 h-14 object-cover rounded-xs shrink-0">
+                <div class="flex-1 min-w-0">
+                  <p class="font-body text-body-sm font-medium text-deep-charcoal truncate">Blazer Lanh Trắng Ngà</p>
+                  <p class="font-body text-[11px] text-on-surface-muted tabular-nums">1 × 4.850.000₫</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 border-t border-outline bg-soft-cream space-y-3">
+              <div class="flex items-center justify-between font-body text-body-sm">
+                <span class="text-on-surface-muted">Tạm tính</span>
+                <span id="cart-popover-subtotal" class="font-semibold text-deep-charcoal tabular-nums">11.750.000₫</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <a href="../aurelle-cart-desktop/AurelleCartDesktop.html" class="py-2.5 px-3 border border-deep-charcoal text-deep-charcoal text-center font-label text-[11px] tracking-wider uppercase rounded-sm">Xem Giỏ Hàng</a>
+                <a href="../aurelle-cart-desktop/AurelleCartDesktop.html" class="py-2.5 px-3 bg-primary text-on-primary text-center font-label text-[11px] tracking-wider uppercase rounded-sm">Thanh Toán</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEGA MENU PANEL (Solid Surface + Opacity) -->
+    <div id="mega-menu-panel" class="absolute left-0 right-0 top-full bg-surface border-t border-b border-outline shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+      <div id="mega-clothing-content" class="max-w-[1440px] mx-auto px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-3">
+          <p class="font-label text-label-md uppercase tracking-widest text-primary mb-gutter-md">Danh Mục Trang Phục</p>
+          <ul class="space-y-2.5 font-body text-body-md text-on-surface">
+            <li><button type="button" class="mega-link text-left mega-cat-jump" data-cat="blazer">Blazer &amp; Vest Công Sở</button></li>
+            <li><button type="button" class="mega-link text-left mega-cat-jump" data-cat="coat">Áo Khoác &amp; Trench Coat</button></li>
+            <li><button type="button" class="mega-link text-left mega-cat-jump" data-cat="top">Áo Dệt Kim Cao Cấp</button></li>
+            <li><button type="button" class="mega-link text-left mega-cat-jump" data-cat="top">Áo Sơ Mi Lụa &amp; Poplin</button></li>
+            <li><button type="button" class="mega-link text-left mega-cat-jump" data-cat="trouser">Quần Âu Ống Suông</button></li>
+            <li><button type="button" class="mega-link text-left mega-cat-jump" data-cat="dress">Đầm Lụa &amp; Đầm Midi</button></li>
+          </ul>
+        </div>
+        <div class="col-span-3">
+          <p class="font-label text-label-md uppercase tracking-widest text-primary mb-gutter-md">Chất Liệu &amp; Phom Dáng</p>
+          <ul class="space-y-2.5 font-body text-body-md text-on-surface">
+            <li><a href="#catalog-main" class="mega-link">Len Lông Cừu Merino</a></li>
+            <li><a href="#catalog-main" class="mega-link">Linen Pháp Thoáng Nhẹ</a></li>
+            <li><a href="#catalog-main" class="mega-link">Lụa Tơ Tằm Tự Nhiên</a></li>
+          </ul>
+        </div>
+        <div class="col-span-2">
+          <p class="font-label text-label-md uppercase tracking-widest text-primary mb-gutter-md">Nổi Bật</p>
+          <ul class="space-y-2.5 font-body text-body-md text-on-surface">
+            <li><a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html" class="mega-link">Áo Khoác Dạ Signature</a></li>
+            <li><a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html" class="mega-link">Bộ Sưu Tập Thu Đông</a></li>
+          </ul>
+        </div>
+        <div class="col-span-4">
+          <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html" class="group block relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCer-6IuMji7iFCERmyNa4t9c8kOb4xE3hDTlI9SuReffnYh2-WZvnDx-jVX14BjvceQ-GHcKS1xnuICDH7fvmFONUHexYbw0GfFQub5fdCQbX4nElKfNrA9E4weG5EZgpQAnrXs7TV0o8pRGMTKXIZxqqsHH-PY7-8_eoz_8oaAKew85KaAPDoWMY3IjzxW2Rqdq3rNkDV8zcW7CNBSgQABZlkdX2Y1aRjU-eQgC82ky7u03zm0w" alt="Trang phục cắt may tinh xảo AURELLE" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/30 to-transparent flex flex-col justify-end p-gutter-lg">
+              <span class="font-label text-label-md uppercase tracking-widest text-surface">TRANG PHỤC MÙA MỚI</span>
+              <span class="font-headline text-headline-sm text-surface mt-0.5">Đường Cắt May Tinh Xảo</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div id="mega-collections-content" hidden class="max-w-[1440px] mx-auto px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-4">
+          <p class="font-label text-label-md uppercase tracking-widest text-primary mb-gutter-md">Bộ Sưu Tập Nổi Bật</p>
+          <ul class="space-y-2.5 font-body text-body-md text-on-surface">
+            <li><a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html#collection-timeless" class="mega-link">01 — Vẻ Đẹp Vượt Thời Gian</a></li>
+            <li><a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html#collection-city" class="mega-link">02 — Nhịp Sống Đô Thị</a></li>
+            <li><a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html#collection-soft" class="mega-link">03 — Đường Nét Mềm Mại</a></li>
+          </ul>
+        </div>
+        <div class="col-span-4">
+          <p class="font-label text-label-md uppercase tracking-widest text-primary mb-gutter-md">Cảm Hứng</p>
+          <ul class="space-y-2.5 font-body text-body-md text-on-surface">
+            <li><a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#philosophy" class="mega-link">Vẻ Đẹp Của Sự Tối Giản</a></li>
+            <li><a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#journal" class="mega-link">Tạp Chí Thời Trang</a></li>
+          </ul>
+        </div>
+        <div class="col-span-4">
+          <a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html#collection-city" class="group block relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBFj8KzAAxrWv0x-qEIQnPJz0of8YzlEObRlURaxtN1xSGXo0hRzuTVkdPyh22goD19Qma4AkABZgyM1Buw-HrSj0RIavDygMXIqhul39JjwMcD2Z84PSdYMIB6P_8be25qV5DOjBc2stTbw7-4teo38W6W7ewyxSle18m47NcRX-j1xiBsqCE-eAU7KQpE55ehSXLlg9g5RgzUMuHQ36USl_vR40nFEh6N9pAmpQfdN8p" alt="Nhịp Sống Đô Thị" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/30 to-transparent flex flex-col justify-end p-gutter-lg">
+              <span class="font-label text-label-md uppercase tracking-widest text-surface">BỘ SƯU TẬP 02</span>
+              <span class="font-headline text-headline-sm text-surface mt-0.5">Nhịp Sống Đô Thị</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" hidden class="lg:hidden bg-warm-ivory border-t border-outline px-page-margin-mobile py-gutter-lg space-y-3">
+      <a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html" class="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1">Trang Chủ</a>
+      <a href="#catalog-main" class="block font-label text-label-lg uppercase tracking-widest text-primary py-1">Trang Phục</a>
+      <a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html" class="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1">Bộ Sưu Tập</a>
+      <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html" class="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1">Áo Khoác Signature</a>
+      <a href="../aurelle-cart-desktop/AurelleCartDesktop.html" class="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1">Giỏ Hàng</a>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 01 — BREADCRUMB & EDITORIAL CATEGORY HEADER                   -->
+    <!-- ===================================================================== -->
+    <section class="bg-warm-ivory border-b border-outline">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin pt-gutter-lg pb-gutter-xl">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-label text-label-sm uppercase tracking-widest text-on-surface-muted mb-gutter-md">
+          <a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html" class="hover:text-primary transition-colors">Trang Chủ</a>
+          <span>/</span>
+          <span class="text-primary">Trang Phục</span>
+          <span>/</span>
+          <span id="breadcrumb-current" class="text-deep-charcoal">Áo Khoác</span>
+        </nav>
+
+        <!-- Editorial Intro -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+          <div class="lg:col-span-8">
+            <span class="font-label text-label-md uppercase tracking-widest text-primary block mb-1.5">BỘ SƯU TẬP ĐƯƠNG ĐẠI 2026</span>
+            <h1 class="font-display text-headline-lg-mobile lg:text-display-lg text-deep-charcoal uppercase leading-tight">
+              TRANG PHỤC NỮ ĐƯƠNG ĐẠI
+            </h1>
+          </div>
+          <div class="lg:col-span-4">
+            
+          </div>
+        </div>
+
+        <!-- Horizontal Interactive Category Tabs -->
+        <div class="mt-gutter-xl flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Danh mục sản phẩm">
+          <button type="button" data-cat="all" class="cat-tab-btn shrink-0 px-4 py-2 rounded-xs font-label text-label-md uppercase tracking-widest border bg-surface text-deep-charcoal border-outline">
+            Tất Cả (12)
+          </button>
+          <button type="button" data-cat="coat" class="cat-tab-btn shrink-0 px-4 py-2 rounded-xs font-label text-label-md uppercase tracking-widest border hover:border-primary bg-primary text-on-primary border-primary">
+            Áo Khoác
+          </button>
+          <button type="button" data-cat="blazer" class="cat-tab-btn shrink-0 px-4 py-2 rounded-xs font-label text-label-md uppercase tracking-widest border hover:border-primary bg-surface text-deep-charcoal border-outline">
+            Blazer &amp; Vest
+          </button>
+          <button type="button" data-cat="dress" class="cat-tab-btn shrink-0 px-4 py-2 rounded-xs font-label text-label-md uppercase tracking-widest border hover:border-primary bg-surface text-deep-charcoal border-outline">
+            Đầm Lụa
+          </button>
+          <button type="button" data-cat="top" class="cat-tab-btn shrink-0 px-4 py-2 rounded-xs font-label text-label-md uppercase tracking-widest border hover:border-primary bg-surface text-deep-charcoal border-outline">
+            Áo &amp; Sơ Mi
+          </button>
+          <button type="button" data-cat="trouser" class="cat-tab-btn shrink-0 px-4 py-2 rounded-xs font-label text-label-md uppercase tracking-widest border hover:border-primary bg-surface text-deep-charcoal border-outline">
+            Quần Âu
+          </button>
+          <button type="button" data-cat="bag" class="cat-tab-btn shrink-0 px-4 py-2 rounded-xs font-label text-label-md uppercase tracking-widest border hover:border-primary bg-surface text-deep-charcoal border-outline">
+            Túi &amp; Phụ Kiện
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 02 — UTILITY BAR + FILTER SIDEBAR & PRODUCT GRID              -->
+    <!-- ===================================================================== -->
+    <section id="catalog-main" class="bg-warm-ivory py-gutter-xl lg:py-section-sm">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
+
+        <!-- Utility Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-gutter-lg mb-gutter-xl border-b border-outline">
+          <div class="flex items-center gap-3">
+            <button id="mobile-filter-toggle" type="button" class="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 bg-surface border border-outline rounded-xs font-label text-label-md uppercase tracking-widest text-deep-charcoal hover:border-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span>Bộ Lọc</span>
+            </button>
+            <p class="font-body text-body-sm text-on-surface-muted">
+              Hiển thị <span id="visible-count" class="font-semibold text-deep-charcoal tabular-nums">3</span> thiết kế
+            </p>
+            <span id="active-filter-pill" hidden class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-soft-cream border border-outline rounded-xs font-label text-[11px] uppercase tracking-wider text-primary">
+              <span id="active-filter-text">Đang lọc</span>
+              <button id="clear-filters-inline" type="button" aria-label="Xóa bộ lọc" class="hover:text-deep-charcoal">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+              </button>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <!-- Sort (Custom Luxury Dropdown) -->
+            <div class="flex items-center gap-2.5">
+              <span class="hidden sm:inline font-label text-label-sm uppercase tracking-widest text-on-surface-muted">Sắp xếp:</span>
+              <div id="sort-dropdown" class="relative">
+                <button id="sort-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="inline-flex items-center justify-between gap-3 min-w-[175px] bg-surface border border-outline hover:border-primary rounded-xs px-3.5 py-2 font-body text-body-sm text-deep-charcoal transition-colors">
+                  <span id="sort-label">Mới nhất</span>
+                  <span id="sort-chevron" class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+                </button>
+                <div id="sort-menu" role="listbox" aria-label="Sắp xếp sản phẩm" class="absolute right-0 top-full mt-2 w-52 bg-surface border border-outline rounded-sm shadow-xl z-40 py-1.5 opacity-0 pointer-events-none">
+                  <button type="button" role="option" aria-selected="false" data-value="featured" class="sort-option w-full text-left px-4 py-2 font-body text-body-sm flex items-center justify-between text-deep-charcoal">
+                    <span>Nổi bật nhất</span>
+                    <span class="sort-check material-symbols-outlined text-[16px] opacity-0" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="true" data-value="newest" class="sort-option w-full text-left px-4 py-2 font-body text-body-sm hover:bg-soft-cream hover:text-primary flex items-center justify-between transition-colors text-primary font-medium bg-soft-cream">
+                    <span>Mới nhất</span>
+                    <span class="sort-check material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-value="price-asc" class="sort-option w-full text-left px-4 py-2 font-body text-body-sm text-deep-charcoal hover:bg-soft-cream hover:text-primary flex items-center justify-between transition-colors">
+                    <span>Giá: Thấp đến Cao</span>
+                    <span class="sort-check material-symbols-outlined text-[16px] opacity-0" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-value="price-desc" class="sort-option w-full text-left px-4 py-2 font-body text-body-sm text-deep-charcoal hover:bg-soft-cream hover:text-primary flex items-center justify-between transition-colors">
+                    <span>Giá: Cao đến Thấp</span>
+                    <span class="sort-check material-symbols-outlined text-[16px] opacity-0" aria-hidden="true">check</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Desktop Grid Columns Toggle -->
+            <div class="hidden lg:flex items-center border border-outline rounded-xs bg-surface p-0.5" aria-label="Chế độ hiển thị lưới">
+              <button id="grid-3-btn" type="button" aria-label="Hiển thị 3 cột" class="px-2.5 py-1.5 rounded-xs bg-primary text-on-primary font-label text-[11px] uppercase tracking-wider transition-colors">
+                3 Cột
+              </button>
+              <button id="grid-4-btn" type="button" aria-label="Hiển thị 4 cột" class="px-2.5 py-1.5 rounded-xs text-deep-charcoal hover:text-primary font-label text-[11px] uppercase tracking-wider transition-colors">
+                4 Cột
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main 12-Col Layout: Left Filter Sidebar (3 Cols) + Product Grid (9 Cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Filter Sidebar -->
+          <aside id="filter-sidebar" class="hidden lg:block lg:col-span-3 space-y-1 border-t border-outline">
+            <div class="py-3 flex items-center justify-between border-b border-outline">
+              <span class="font-label text-label-md uppercase tracking-widest text-deep-charcoal">Bộ Lọc Thiết Kế</span>
+              <button id="reset-filters-btn" type="button" class="font-label text-[11px] uppercase tracking-wider text-on-surface-muted hover:text-primary underline underline-offset-4">
+                Xóa tất cả
+              </button>
+            </div>
+
+            <!-- Filter Group 1: Danh Mục -->
+            <details open class="luxury-accordion border-b border-outline py-3.5">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md uppercase tracking-widest text-deep-charcoal">
+                <span>Danh Mục</span>
+                <span class="accordion-icon material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 space-y-2.5 font-body text-body-sm text-on-surface">
+                <label class="flex items-center justify-between cursor-pointer hover:text-primary">
+                  <span class="flex items-center gap-2.5">
+                    <input type="checkbox" value="coat" class="filter-cat-cb rounded-xs border-outline text-primary focus:ring-primary">
+                    <span>Áo Khoác &amp; Trench</span>
+                  </span>
+                  <span class="text-on-surface-muted tabular-nums text-[12px]">3</span>
+                </label>
+                <label class="flex items-center justify-between cursor-pointer hover:text-primary">
+                  <span class="flex items-center gap-2.5">
+                    <input type="checkbox" value="blazer" class="filter-cat-cb rounded-xs border-outline text-primary focus:ring-primary">
+                    <span>Blazer &amp; Vest</span>
+                  </span>
+                  <span class="text-on-surface-muted tabular-nums text-[12px]">2</span>
+                </label>
+                <label class="flex items-center justify-between cursor-pointer hover:text-primary">
+                  <span class="flex items-center gap-2.5">
+                    <input type="checkbox" value="dress" class="filter-cat-cb rounded-xs border-outline text-primary focus:ring-primary">
+                    <span>Đầm Lụa</span>
+                  </span>
+                  <span class="text-on-surface-muted tabular-nums text-[12px]">2</span>
+                </label>
+                <label class="flex items-center justify-between cursor-pointer hover:text-primary">
+                  <span class="flex items-center gap-2.5">
+                    <input type="checkbox" value="top" class="filter-cat-cb rounded-xs border-outline text-primary focus:ring-primary">
+                    <span>Áo &amp; Sơ Mi</span>
+                  </span>
+                  <span class="text-on-surface-muted tabular-nums text-[12px]">2</span>
+                </label>
+                <label class="flex items-center justify-between cursor-pointer hover:text-primary">
+                  <span class="flex items-center gap-2.5">
+                    <input type="checkbox" value="trouser" class="filter-cat-cb rounded-xs border-outline text-primary focus:ring-primary">
+                    <span>Quần Âu</span>
+                  </span>
+                  <span class="text-on-surface-muted tabular-nums text-[12px]">2</span>
+                </label>
+                <label class="flex items-center justify-between cursor-pointer hover:text-primary">
+                  <span class="flex items-center gap-2.5">
+                    <input type="checkbox" value="bag" class="filter-cat-cb rounded-xs border-outline text-primary focus:ring-primary">
+                    <span>Túi &amp; Phụ Kiện</span>
+                  </span>
+                  <span class="text-on-surface-muted tabular-nums text-[12px]">1</span>
+                </label>
+              </div>
+            </details>
+
+            <!-- Filter Group 2: Màu Sắc (with unclipped ring padding) -->
+            <details open class="luxury-accordion border-b border-outline py-3.5">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md uppercase tracking-widest text-deep-charcoal">
+                <span>Màu Sắc</span>
+                <span class="accordion-icon material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 px-1 pb-2 flex flex-wrap gap-3">
+                <button type="button" data-color="camel" title="Nâu Lạc Đà" class="filter-color-btn color-swatch w-7 h-7 rounded-full bg-secondary border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Lọc màu Nâu Lạc Đà"></button>
+                <button type="button" data-color="black" title="Đen Tuyền" class="filter-color-btn color-swatch w-7 h-7 rounded-full bg-deep-charcoal border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Lọc màu Đen Tuyền"></button>
+                <button type="button" data-color="emerald" title="Xanh Ngọc Bích" class="filter-color-btn color-swatch w-7 h-7 rounded-full bg-primary border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Lọc màu Xanh Ngọc Bích"></button>
+                <button type="button" data-color="ivory" title="Trắng Ngà" class="filter-color-btn color-swatch w-7 h-7 rounded-full bg-surface border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Lọc màu Trắng Ngà"></button>
+                <button type="button" data-color="stone" title="Xám Đá" class="filter-color-btn color-swatch w-7 h-7 rounded-full bg-soft-cream border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Lọc màu Xám Đá"></button>
+                <button type="button" data-color="brown" title="Nâu Trầm" class="filter-color-btn color-swatch w-7 h-7 rounded-full bg-secondary border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Lọc màu Nâu Trầm"></button>
+              </div>
+            </details>
+
+            <!-- Filter Group 3: Kích Cỡ -->
+            <details open class="luxury-accordion border-b border-outline py-3.5">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md uppercase tracking-widest text-deep-charcoal">
+                <span>Kích Cỡ</span>
+                <span class="accordion-icon material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 flex flex-wrap gap-2">
+                <button type="button" data-size="XS" class="filter-size-btn size-btn px-3 py-1.5 rounded-xs border border-outline bg-surface font-label text-label-sm text-deep-charcoal hover:border-primary">XS</button>
+                <button type="button" data-size="S" class="filter-size-btn size-btn px-3 py-1.5 rounded-xs border border-outline bg-surface font-label text-label-sm text-deep-charcoal hover:border-primary">S</button>
+                <button type="button" data-size="M" class="filter-size-btn size-btn px-3 py-1.5 rounded-xs border border-outline bg-surface font-label text-label-sm text-deep-charcoal hover:border-primary">M</button>
+                <button type="button" data-size="L" class="filter-size-btn size-btn px-3 py-1.5 rounded-xs border border-outline bg-surface font-label text-label-sm text-deep-charcoal hover:border-primary">L</button>
+                <button type="button" data-size="XL" class="filter-size-btn size-btn px-3 py-1.5 rounded-xs border border-outline bg-surface font-label text-label-sm text-deep-charcoal hover:border-primary">XL</button>
+              </div>
+            </details>
+
+            <!-- Filter Group 4: Chất Liệu -->
+            <details class="luxury-accordion border-b border-outline py-3.5">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md uppercase tracking-widest text-deep-charcoal">
+                <span>Chất Liệu</span>
+                <span class="accordion-icon material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 space-y-2.5 font-body text-body-sm text-on-surface">
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-primary">
+                  <input type="checkbox" value="wool" class="filter-mat-cb rounded-xs border-outline text-primary focus:ring-primary">
+                  <span>Len Lông Cừu Merino</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-primary">
+                  <input type="checkbox" value="linen" class="filter-mat-cb rounded-xs border-outline text-primary focus:ring-primary">
+                  <span>Linen Pháp Hữu Cơ</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-primary">
+                  <input type="checkbox" value="silk" class="filter-mat-cb rounded-xs border-outline text-primary focus:ring-primary">
+                  <span>Lụa Tơ Tằm Tự Nhiên</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-primary">
+                  <input type="checkbox" value="cotton" class="filter-mat-cb rounded-xs border-outline text-primary focus:ring-primary">
+                  <span>Cotton Poplin &amp; Gabardine</span>
+                </label>
+              </div>
+            </details>
+
+            <!-- Filter Group 5: Khoảng Giá -->
+            <details class="luxury-accordion border-b border-outline py-3.5">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md uppercase tracking-widest text-deep-charcoal">
+                <span>Khoảng Giá</span>
+                <span class="accordion-icon material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 space-y-2.5 font-body text-body-sm text-on-surface">
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-primary">
+                  <input type="radio" name="priceRange" value="all" checked class="filter-price-rb border-outline text-primary focus:ring-primary">
+                  <span>Tất cả mức giá</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-primary">
+                  <input type="radio" name="priceRange" value="under-3" class="filter-price-rb border-outline text-primary focus:ring-primary">
+                  <span>Dưới 3.000.000₫</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-primary">
+                  <input type="radio" name="priceRange" value="3-6" class="filter-price-rb border-outline text-primary focus:ring-primary">
+                  <span>3.000.000₫ – 6.000.000₫</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-primary">
+                  <input type="radio" name="priceRange" value="over-6" class="filter-price-rb border-outline text-primary focus:ring-primary">
+                  <span>Trên 6.000.000₫</span>
+                </label>
+              </div>
+            </details>
+          </aside>
+
+          <!-- Right Product Grid -->
+          <div class="lg:col-span-9">
+            <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-x-gutter-md gap-y-gutter-xl">
+
+              <!-- Product 1 -->
+              
+
+              <!-- Product 2 -->
+              
+
+              <!-- Product 3 -->
+              
+
+              <!-- Product 4 -->
+              
+
+              <!-- Product 5 -->
+              
+
+              <!-- Product 6 -->
+              
+
+              <!-- Product 7 -->
+              
+
+              <!-- Product 8 -->
+              
+
+              <!-- Product 9 -->
+              
+
+              <!-- Product 10 -->
+              
+
+              <!-- Product 11 -->
+              
+
+              <!-- Product 12 -->
+              
+
+            <article class="product-card group flex flex-col" data-slug="signature-wool-coat" data-cat="coat" data-price="6900000" data-order="1" data-newest="1" data-colors="camel,black,emerald" data-mat="wool">
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=signature-wool-coat" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgJzi3jEts-abB1gXhvsqgiKUAce1uWiCFpA0n01s1hKwUy7EQKwTM2OT5niq6LbCTYbH43XsKVkOar8fTKUH0cfs6cMkdpAOQuD1vAgNH30F-jMIdcLZyDhPERAsKeIH_jkNI7RM6gOOKi8uls7wmEg7fMQhza7aRCFtx9_tjJTH-S4IL7KSnen3rk7fKa5Au99uZIu2gditHM_NKMlzuoNivpO5o0VM2aZcqNeADYfuxjFUBIX2QaOFUIEoBpn6HTFsN" alt="Áo Khoác Dạ Dáng Suông Signature" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 bg-warm-ivory text-primary font-label text-[10px] uppercase tracking-widest rounded-xs border border-outline">BÁN CHẠY</span>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Áo Khoác Dạ Dáng Suông Signature" data-price="6900000" data-img="../../images/products/signature_wool_coat_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="signature-wool-coat" data-name="Áo Khoác Dạ Dáng Suông Signature" data-price="6.900.000₫" data-mat="Len Lông Cừu Merino 100%" data-img="../../images/products/signature_wool_coat_cover.jpg" data-desc="Áo khoác dạ dáng suông hai mặt khâu tay tỉ mỉ, giữ ấm nhẹ nhàng với ve áo thanh thoát và đai thắt eo mềm mại.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=signature-wool-coat" class="hover:text-primary transition-colors">Áo Khoác Dạ Dáng Suông Signature</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">6.900.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Len Merino Hai Mặt · Nâu Lạc Đà</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/signature_wool_coat_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-secondary border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Nâu Lạc Đà"></button>
+                  <button type="button" data-swatch-img="../../images/products/signature_wool_coat_obsidian_black.jpg" class="card-swatch w-4 h-4 rounded-full bg-deep-charcoal border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Đen Tuyền"></button>
+                  <button type="button" data-swatch-img="../../images/products/signature_wool_coat_emerald_green.jpg" class="card-swatch w-4 h-4 rounded-full bg-primary border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Xanh Ngọc Bích"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="slate-trench-coat" data-cat="coat" data-price="5900000" data-order="3" data-newest="1" data-colors="stone,camel" data-mat="cotton">
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=slate-trench-coat" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUgrNOB4Dnh347CXvWbkpaFZCHM0zRRuRy48w3kBRFEfRqrXUoO1rCKEFp3QWsuo-UKscCbvdk-2VxT4ZOisLLnGle5VbcxV_wjsNlSXPS1_RmQ6EXOpfEDwH3uvnj7H3xWTbN94S9J30jqv9tZuyPBbyRMMPhWDd6KxVQcdHqhIgX2DZX59FRrBJL-LI5-pVFBBD1cm90uJ88my_cbNrgluKiMsE-awg95Ob3z3rJHAPH03vkXyri07EmRevTqYgBgQ" alt="Áo Khoác Trench Minh Thư" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 bg-surface text-primary font-label text-[10px] uppercase tracking-widest rounded-xs border border-outline">MỚI</span>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Áo Khoác Trench Minh Thư" data-price="5900000" data-img="../../images/products/slate_trench_coat_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="slate-trench-coat" data-name="Áo Khoác Trench Minh Thư" data-price="5.900.000₫" data-mat="Gabardine Cotton Chống Thấm Nhẹ" data-img="../../images/products/slate_trench_coat_cover.jpg" data-desc="Thiết kế trench coat cổ điển với đường cắt raglan linh hoạt, phù hợp cho những ngày giao mùa.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=slate-trench-coat" class="hover:text-primary transition-colors">Áo Khoác Trench Minh Thư</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">5.900.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Gabardine Cotton · Xám Đá</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/slate_trench_coat_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-soft-cream border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Xám Đá"></button>
+                  <button type="button" data-swatch-img="../../images/products/slate_trench_coat_warm_camel.jpg" class="card-swatch w-4 h-4 rounded-full bg-secondary border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Nâu Lạc Đà"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="organic-poplin-shirt" data-cat="top" data-price="2350000" data-order="5" data-newest="1" data-colors="ivory,stone" data-mat="cotton" hidden>
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=organic-poplin-shirt" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDg064W6WUvx6uQE56PzXuqPDSKHW4qJ1n2ZCDZ1G0cFUGzc__l8xnxeBoEYqtdTMuE_pVqHV-WjNvkld-UGvOjbOCvtgkbV9NLi1eS1UZRH381NZHU1HMeeKvnsOv0Q9MYvQLNHX_fXOysZMBxU1PhS3nn3Kv3oRiQnT0LyTyrkkafflcgY5Qi5IEyCDSS7Dhg2Teef8NUHFtNN-vcNMVe4b51oKHfYAsxkXdr1_2V1INR3eHRXXFpeMeIxz_mY3RibCT1" alt="Áo Sơ Mi Poplin Hữu Cơ" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 bg-surface text-primary font-label text-[10px] uppercase tracking-widest rounded-xs border border-outline">MỚI</span>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Áo Sơ Mi Poplin Hữu Cơ" data-price="2350000" data-img="../../images/products/organic_poplin_shirt_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="organic-poplin-shirt" data-name="Áo Sơ Mi Poplin Hữu Cơ" data-price="2.350.000₫" data-mat="Cotton Poplin Hữu Cơ" data-img="../../images/products/organic_poplin_shirt_cover.jpg" data-desc="Sơ mi phom suông tối giản với hàng khuy xà cừ tự nhiên và cổ áo sắc nét.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=organic-poplin-shirt" class="hover:text-primary transition-colors">Áo Sơ Mi Poplin Hữu Cơ</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">2.350.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Cotton Hữu Cơ · Trắng Ngà</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/organic_poplin_shirt_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-surface border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Trắng Ngà"></button>
+                  <button type="button" data-swatch-img="../../images/products/organic_poplin_shirt_stone_blue.jpg" class="card-swatch w-4 h-4 rounded-full bg-soft-cream border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Xanh Đá"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="merino-turtleneck-knit" data-cat="top" data-price="3150000" data-order="7" data-newest="1" data-colors="ivory,brown" data-mat="wool" hidden>
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=merino-turtleneck-knit" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxxAD8o6b5741AMVT-RlS-NzfgEFRfqcrON7oFN5kTmkL6hHwyPkw8flD88NmMeKsFckqh-vokxvvhpB9nHk-e63OaQxJyP8LMN6paxt0Itxw0dtgK8jcMVSu7j3icYKKZx-AaiOLHzUOxbom3v91yMMcQKEvQAMw51PrYZ6VJKZHuYhMAkV0S9OZj3_zyo7573tqwcdV3NKJ7HkPkgGN0pAZD9SOE_fvLymteJYZMn3-9-jbPK0hsRxMbsYDyn2iKrsGhd44_" alt="Áo Len Cổ Lọ Merino" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 bg-surface text-primary font-label text-[10px] uppercase tracking-widest rounded-xs border border-outline">MỚI</span>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Áo Len Cổ Lọ Merino" data-price="3150000" data-img="../../images/products/merino_turtleneck_knit_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="merino-turtleneck-knit" data-name="Áo Len Cổ Lọ Merino" data-price="3.150.000₫" data-mat="Len Lông Cừu Merino Siêu Mịn" data-img="../../images/products/merino_turtleneck_knit_cover.jpg" data-desc="Áo len dệt gân mịn ôm nhẹ cơ thể, hoàn hảo để phối lớp bên trong áo khoác dạ hoặc blazer.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=merino-turtleneck-knit" class="hover:text-primary transition-colors">Áo Len Cổ Lọ Merino</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">3.150.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Len Merino · Yến Mạch</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/merino_turtleneck_knit_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-soft-cream border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Yến Mạch"></button>
+                  <button type="button" data-swatch-img="../../images/products/merino_turtleneck_knit_espresso_brown.jpg" class="card-swatch w-4 h-4 rounded-full bg-secondary border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Nâu Espresso"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="cashmere-black-coat" data-cat="coat" data-price="7400000" data-order="10" data-newest="1" data-colors="black,emerald" data-mat="wool">
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=cashmere-black-coat" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjWObAmpduwtSlRYwJ2FC6t_vKTI0J9SdXgctIirrA4W8-_Nrrt6vq1dwVhPML-ECxSpVwpfxQUp6XkWd7L0SMqBp60EcPLs8nhZnujfVzF_YtxaQdFe280f0WJ4vBjiitb42j20IKHZQkPXadiMABM41VWeX2eLn-73HNs1q39p6Bjv8xWix_CmAJagL87AvrXPajF5Im9vSqsM5J6boca-7cvNEzOEn1s5AzWV6wu0riO4s2ES-OOq1ouZPxJ4cCir9k" alt="Áo Khoác Dạ Cashmere Đen" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 bg-surface text-primary font-label text-[10px] uppercase tracking-widest rounded-xs border border-outline">MỚI</span>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Áo Khoác Dạ Cashmere Đen" data-price="7400000" data-img="../../images/products/cashmere_black_coat_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="cashmere-black-coat" data-name="Áo Khoác Dạ Cashmere Đen" data-price="7.400.000₫" data-mat="Len Merino Pha Cashmere" data-img="../../images/products/cashmere_black_coat_cover.jpg" data-desc="Phiên bản áo khoác dạ dài gam đen tuyền quyền lực với bề mặt lông mượt và độ rủ chuẩn xác.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=cashmere-black-coat" class="hover:text-primary transition-colors">Áo Khoác Dạ Cashmere Đen</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">7.400.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Len Pha Cashmere · Đen Tuyền</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/cashmere_black_coat_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-deep-charcoal border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Đen Tuyền"></button>
+                  <button type="button" data-swatch-img="../../images/products/cashmere_black_coat_emerald_green.jpg" class="card-swatch w-4 h-4 rounded-full bg-primary border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Xanh Ngọc Bích"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="ivory-linen-blazer" data-cat="blazer" data-price="4850000" data-order="2" data-newest="2" data-colors="ivory,black" data-mat="linen" hidden>
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=ivory-linen-blazer" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrChugJNcwrl6Y0mt2TS2oanmKe9NQE1N0dTQg9mcZCFkIbXnLznrjWAT7M-qvz86ew3Xka2A-Ac_0GOD_qUBU2zzp2Q3Mj6OEbxTr3Mdbw3-ZF2gqoIhnnJ5fAoEvRQWUvj1IbazjDau1YBo--NLPtqpYKTPowtz5JXvTYSQmc8Ea3lHTXq6CUpieiaRIxjy0CstF1rFCQYwN6xW4OwdAn4A9oA2vpIC-3Z2UdJy1gmt42y0yxdwkLcNIdHzAxVjReP2DA" alt="Blazer Lanh Trắng Ngà" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 bg-warm-ivory text-primary font-label text-[10px] uppercase tracking-widest rounded-xs border border-outline">BÁN CHẠY</span>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Blazer Lanh Trắng Ngà" data-price="4850000" data-img="../../images/products/ivory_linen_blazer_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="ivory-linen-blazer" data-name="Blazer Lanh Trắng Ngà" data-price="4.850.000₫" data-mat="Linen Pháp Hữu Cơ" data-img="../../images/products/ivory_linen_blazer_cover.jpg" data-desc="Blazer một hàng khuy phom vai chuẩn mực, chất liệu linen dệt thoáng mát lý tưởng cho khí hậu nhiệt đới.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=ivory-linen-blazer" class="hover:text-primary transition-colors">Blazer Lanh Trắng Ngà</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">4.850.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Linen Pháp · Trắng Ngà</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/ivory_linen_blazer_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-surface border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Trắng Ngà"></button>
+                  <button type="button" data-swatch-img="../../images/products/ivory_linen_blazer_obsidian_black.jpg" class="card-swatch w-4 h-4 rounded-full bg-deep-charcoal border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Đen Tuyền"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="emerald-silk-dress" data-cat="dress" data-price="4200000" data-order="4" data-newest="2" data-colors="emerald,ivory" data-mat="silk" hidden>
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=emerald-silk-dress" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrASG7GQIhvV5CtL16ODFyqUC3bfu0I4akpv3rv6qsaFMq1Qgaibyi-YlLLUNEA9Sv_Tw7fL-GSMCAqKCWgEB0xrpgC44MR9n-V4Mx_4kqCcxpC3ItgT0ejWKUo75SpAXUU-hEYYfc7skHoAQhmltK5FsXvMQmP1pisRIRW5NYcHy0HJrX2ECi1PwlFw5WhZuf83-BN0rJ3boTSyWojQ259ZMH-fnMGZMwtcm2gmp8fkAvVAyUr2qmEeqGZkE2PY2jBjUo0" alt="Đầm Lụa Ngọc Bích" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 bg-warm-ivory text-primary font-label text-[10px] uppercase tracking-widest rounded-xs border border-outline">BÁN CHẠY</span>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Đầm Lụa Ngọc Bích" data-price="4200000" data-img="../../images/products/emerald_silk_dress_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="emerald-silk-dress" data-name="Đầm Lụa Ngọc Bích" data-price="4.200.000₫" data-mat="Lụa Tơ Tằm Tự Nhiên 100%" data-img="../../images/products/emerald_silk_dress_cover.jpg" data-desc="Đầm lụa cắt chéo canh vải rủ tự nhiên, tôn đường nét thanh mảnh với gam xanh ngọc bích trứ danh.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=emerald-silk-dress" class="hover:text-primary transition-colors">Đầm Lụa Ngọc Bích</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">4.200.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Lụa Tơ Tằm · Xanh Ngọc Bích</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/emerald_silk_dress_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-primary border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Xanh Ngọc Bích"></button>
+                  <button type="button" data-swatch-img="../../images/products/emerald_silk_dress_champagne_ivory.jpg" class="card-swatch w-4 h-4 rounded-full bg-surface border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Trắng Ngà"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="tailored-linen-blazer" data-cat="blazer" data-price="5150000" data-order="8" data-newest="2" data-colors="ivory,brown" data-mat="linen" hidden>
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=tailored-linen-blazer" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD027qZUTKxM1pD5XLXCFW6vQNBc70ttFWZEr8ak3df9PM_-_h4ICt5qW2L-0unxPvAFtz0DQZDH6aVduj3b_7tCNevn8SHXuUhZpVFeGCM3WqOvp1Qqb8mCTfa-IKGZEwhRXE_pkk1RZOX0UDytGfG4cDq_qpW-gSio2cSalvh29MKKF_Q3hqh0vA5QPlzwYf_dt-UEMIyfQc_h2qLdKbNV2GJvh-TjpGfdzqbg9AgqirO7qzM7DwW661dbx2mPDQAhl1gti8" alt="Áo Khoác Linen Cắt May" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Áo Khoác Linen Cắt May" data-price="5150000" data-img="../../images/products/tailored_linen_blazer_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="tailored-linen-blazer" data-name="Áo Khoác Linen Cắt May" data-price="5.150.000₫" data-mat="Linen Pha Len" data-img="../../images/products/tailored_linen_blazer_cover.jpg" data-desc="Phom blazer hai hàng khuy cổ điển với chi tiết chiết eo nhẹ tạo dáng thanh lịch cho môi trường công sở.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=tailored-linen-blazer" class="hover:text-primary transition-colors">Áo Khoác Linen Cắt May</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">5.150.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Linen Pha Len · Trắng Sứ</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/tailored_linen_blazer_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-surface border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Trắng Sứ"></button>
+                  <button type="button" data-swatch-img="../../images/products/tailored_linen_blazer_deep_espresso.jpg" class="card-swatch w-4 h-4 rounded-full bg-secondary border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Nâu Trầm"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="atelier-calfskin-bag" data-cat="bag" data-price="8500000" data-order="9" data-newest="2" data-colors="brown,camel" data-mat="leather" hidden>
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=atelier-calfskin-bag" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRdZOIqDZ_scDo0HkMEcFfQ88G5T2kguE7bv_rS2up5ep3YjZaEQ0IWD5QbQoWAsWOUKk0hixKGy0JRFstC-exU9FZa5K-coRlJjC0H_w7V4DzBvbDCg9j81DyOGU1X3_X3kpWxEChAshwlVzhtzB_Gpt7YIhPlEAo3DB2iIx_GrDXj4ZJRhbCrD0mZ4AKkQAC-_jL-rQ7k1HRPurLfi8EtJKPZHOilNKUFma1vjJxb5_3Q_V6W2T1x8vGGp9K1I9o3oXVEw" alt="Túi Da Bê Thủ Công" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 bg-warm-ivory text-primary font-label text-[10px] uppercase tracking-widest rounded-xs border border-outline">BÁN CHẠY</span>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Túi Da Bê Thủ Công" data-price="8500000" data-img="../../images/products/atelier_calfskin_bag_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="atelier-calfskin-bag" data-name="Túi Da Bê Thủ Công" data-price="8.500.000₫" data-mat="Da Bê Nguyên Tấm" data-img="../../images/products/atelier_calfskin_bag_cover.jpg" data-desc="Túi xách phom kiến trúc tối giản chế tác thủ công từ da bê Ý, lót da lộn mềm mại.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=atelier-calfskin-bag" class="hover:text-primary transition-colors">Túi Da Bê Thủ Công</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">8.500.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Da Bê Nguyên Tấm · Nâu Trầm</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/atelier_calfskin_bag_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-deep-charcoal border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Nâu Trầm"></button>
+                  <button type="button" data-swatch-img="../../images/products/atelier_calfskin_bag_cognac_tan.jpg" class="card-swatch w-4 h-4 rounded-full bg-secondary border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Nâu Da Bò"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="pleated-wide-trouser" data-cat="trouser" data-price="2850000" data-order="6" data-newest="3" data-colors="stone,black" data-mat="wool" hidden>
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=pleated-wide-trouser" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBifdMJyDGcPmWGregcToL0EKj0BuYLoPFgS4feZb9pNnUOVgllxBX_hpgVjKp1AE6kk3BgHgIJLGmdOkMaTLnLvtbTOTmtazf_2KxIQte9uoaVACEkdosFMsSHIbjk9upqT3q35dGdUzoXm679T--bt4C7bvtyNirSl_LJmQ14uzRZLjZXynmY9-13GkN6YOgYOTtEBwrLvrMEwNi9mHx-gaJ8m20PXUshsw4QidZxXJO0R6q_6rWl1cOQhtp3yyniksJXxg" alt="Quần Âu Ống Suông Xếp Ly" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Quần Âu Ống Suông Xếp Ly" data-price="2850000" data-img="../../images/products/pleated_wide_trouser_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="pleated-wide-trouser" data-name="Quần Âu Ống Suông Xếp Ly" data-price="2.850.000₫" data-mat="Len Pha Tencel Thoáng Nhẹ" data-img="../../images/products/pleated_wide_trouser_cover.jpg" data-desc="Quần cạp cao xếp ly đôi tạo hiệu ứng kéo dài đôi chân và độ rủ mềm mại theo từng bước đi.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=pleated-wide-trouser" class="hover:text-primary transition-colors">Quần Âu Ống Suông Xếp Ly</a>
+                  </h3>
+                  <div class="text-right shrink-0">
+                    <span class="font-body text-body-md text-deep-charcoal tabular-nums block">2.850.000₫</span>
+                    <span class="font-body text-[12px] text-on-surface-muted line-through tabular-nums block">3.100.000₫</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Len Pha Tencel · Xám Đá</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/pleated_wide_trouser_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-soft-cream border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Xám Đá"></button>
+                  <button type="button" data-swatch-img="../../images/products/pleated_wide_trouser_obsidian_black.jpg" class="card-swatch w-4 h-4 rounded-full bg-deep-charcoal border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Đen Tuyền"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="draped-silk-midi-dress" data-cat="dress" data-price="4650000" data-order="11" data-newest="3" data-colors="ivory,stone" data-mat="silk" hidden>
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=draped-silk-midi-dress" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzp1H5Q6HquFQBbre7MoF8RrXY1qkJnfP_UzuavPDLZL8GNBD5Cv8VpmEshavTDCeILtUcEX6qefupqV7BLBrtIo41xG5udSNyLOzAGehAEpe030Gk2291VH1jpfo89nu-DD-4-ZJUNc7LRxjDCjJ0A1tdttB-Z44h1ePDQVd3cLcubtWAucZPUzfk7sICXUonCfF2q9JtaGaXnV2tL2_kfWMiknjkV2a4is5SnUPmGj3JUBgnNb-P2e6ee7cdnR0tZXbaCoh0" alt="Đầm Midi Lụa Xếp Nếp" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs truncate" data-name="Đầm Midi Lụa Xếp Nếp" data-price="4650000" data-img="../../images/products/draped_silk_midi_dress_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 px-1.5 font-label text-[10px] sm:text-[11px] uppercase tracking-wider rounded-xs hover:border-primary truncate" data-slug="draped-silk-midi-dress" data-name="Đầm Midi Lụa Xếp Nếp" data-price="4.650.000₫" data-mat="Lụa Satin Cao Cấp" data-img="../../images/products/draped_silk_midi_dress_cover.jpg" data-desc="Đầm midi xếp nếp eo tinh tế dành cho những buổi tiệc tối hoặc sự kiện nghệ thuật.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=draped-silk-midi-dress" class="hover:text-primary transition-colors">Đầm Midi Lụa Xếp Nếp</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">4.650.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Lụa Satin · Trắng Ngà</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/draped_silk_midi_dress_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-surface border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Trắng Ngà"></button>
+                  <button type="button" data-swatch-img="../../images/products/draped_silk_midi_dress_slate_taupe.jpg" class="card-swatch w-4 h-4 rounded-full bg-soft-cream border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Xám Nâu Taupe"></button>
+                </div>
+              </article><article class="product-card group flex flex-col" data-slug="high-waist-tailored-trouser" data-cat="trouser" data-price="2650000" data-order="12" data-newest="3" data-colors="black,stone" data-mat="cotton" hidden>
+                <div class="relative aspect-[3/4] overflow-hidden bg-surface-container rounded-xs mb-3">
+                  <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=high-waist-tailored-trouser" class="block w-full h-full">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgBPyDCW0VEadhdjLBnRQYs813zsmjGnVxe4xV5OkT4N4xDJuv8N4vr_rbJkLRPIW4FVhi33aEvnvpn7kW0LQS-XKKsWF8b-nINLu5oJAdrBh72HeJAEE4BEhoASi-wlB5pZkyXArgQ5G4YDhCr5xIt1Q8dR1iBK6jvu4aHaa8-HK2rFTtZlHpKIdMPuoNw9G4lbELF0J2EGnwWPlu4R_7bq2aLygh5l25n-7cRXNLHf96EcKGm6D0jK8jdertX1FstBivfzFe7MGbHLjb" alt="Quần Âu Cạp Cao Thanh Lịch" class="card-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+                  </a>
+                  <button type="button" aria-label="Yêu thích" class="card-wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">favorite</span>
+                  </button>
+                  <div class="absolute inset-x-3 bottom-3 grid grid-cols-2 gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                    <button type="button" class="quick-add-btn bg-primary text-on-primary py-2 font-label text-[11px] uppercase tracking-wider rounded-xs" data-name="Quần Âu Cạp Cao Thanh Lịch" data-price="2650000" data-img="../../images/products/high_waist_tailored_trouser_cover.jpg">THÊM NHANH</button>
+                    <button type="button" class="quick-view-btn bg-surface text-deep-charcoal border border-outline py-2 font-label text-[11px] uppercase tracking-wider rounded-xs hover:border-primary" data-slug="high-waist-tailored-trouser" data-name="Quần Âu Cạp Cao Thanh Lịch" data-price="2.650.000₫" data-mat="Cotton Twill Đứng Phom" data-img="../../images/products/high_waist_tailored_trouser_cover.jpg" data-desc="Quần âu ống đứng thanh thoát với đường ly giữa sắc nét, dễ dàng kết hợp cùng sơ mi poplin hoặc blazer.">XEM NHANH</button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
+                  <h3 class="font-body text-body-md font-medium text-deep-charcoal leading-snug">
+                    <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=high-waist-tailored-trouser" class="hover:text-primary transition-colors">Quần Âu Cạp Cao Thanh Lịch</a>
+                  </h3>
+                  <span class="font-body text-body-md text-deep-charcoal tabular-nums shrink-0">2.650.000₫</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Cotton Twill · Đen Tuyền</p>
+                <div class="flex items-center gap-2 mt-2.5 py-0.5 pl-0.5">
+                  <button type="button" data-swatch-img="../../images/products/high_waist_tailored_trouser_cover.jpg" class="card-swatch w-4 h-4 rounded-full bg-deep-charcoal border border-outline ring-1 ring-deep-charcoal ring-offset-2 ring-offset-warm-ivory" aria-label="Đen Tuyền"></button>
+                  <button type="button" data-swatch-img="../../images/products/high_waist_tailored_trouser_slate_stone.jpg" class="card-swatch w-4 h-4 rounded-full bg-soft-cream border border-outline ring-offset-2 ring-offset-warm-ivory hover:ring-1 hover:ring-deep-charcoal" aria-label="Xám Đá"></button>
+                </div>
+              </article></div>
+
+            <!-- Empty Filter State -->
+            <div id="empty-catalog-state" hidden class="py-section-sm text-center border border-outline rounded-sm bg-surface">
+              <span class="material-symbols-outlined text-[36px] text-on-surface-muted mb-2" aria-hidden="true">checkroom</span>
+              <h3 class="font-headline text-headline-md text-deep-charcoal uppercase">Không tìm thấy thiết kế phù hợp</h3>
+              <p class="font-body text-body-md text-on-surface-muted mt-1 mb-5">Vui lòng điều chỉnh hoặc xóa bớt bộ lọc để xem toàn bộ bộ sưu tập.</p>
+              <button id="empty-reset-btn" type="button" class="px-6 py-2.5 bg-primary text-on-primary rounded-xs font-label text-label-md uppercase tracking-widest">
+                XEM TẤT CẢ THIẾT KẾ
+              </button>
+            </div>
+
+            <!-- Editorial Pagination Bar -->
+            <div id="pagination-bar" class="mt-section-sm pt-gutter-xl border-t border-outline flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p id="pagination-summary" class="font-body text-body-sm text-on-surface-muted tabular-nums">Trang 1 / 1 · Hiển thị 3 / 3 thiết kế</p>
+              <div id="pagination-controls" class="flex items-center gap-2">
+                <button id="page-prev-btn" type="button" class="w-9 h-9 rounded-xs border border-outline bg-surface text-on-surface-muted flex items-center justify-center cursor-not-allowed transition-colors" aria-label="Trang trước" disabled>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                </button>
+                <div id="page-numbers" class="flex items-center gap-2"><button type="button" data-page="1" class="page-num-btn w-9 h-9 rounded-xs bg-primary text-on-primary font-label text-label-md tabular-nums transition-colors">1</button></div>
+                <button id="page-next-btn" type="button" class="w-9 h-9 rounded-xs border border-outline bg-surface flex items-center justify-center transition-colors cursor-not-allowed text-on-surface-muted" aria-label="Trang sau" disabled>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 03 — CURATED CAPSULE STRIP                                    -->
+    <!-- ===================================================================== -->
+    <section id="curated-capsules" class="bg-soft-cream py-gutter-xl lg:py-section-sm border-t border-outline">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-gutter-xl">
+          <div>
+            <span class="font-label text-label-md uppercase tracking-widest text-primary block mb-1">CẢM HỨNG THEO BỘ SƯU TẬP</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-charcoal uppercase">KHÁM PHÁ CÁC DÒNG THIẾT KẾ</h2>
+          </div>
+          <a href="../aurelle-collections-desktop/AurelleCollectionsDesktop.html" class="font-label text-label-md uppercase tracking-widest text-deep-charcoal hover:text-primary underline underline-offset-4">
+            Xem Toàn Bộ Câu Chuyện
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html" class="group relative aspect-[4/3] overflow-hidden rounded-sm bg-surface-container block">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCer-6IuMji7iFCERmyNa4t9c8kOb4xE3hDTlI9SuReffnYh2-WZvnDx-jVX14BjvceQ-GHcKS1xnuICDH7fvmFONUHexYbw0GfFQub5fdCQbX4nElKfNrA9E4weG5EZgpQAnrXs7TV0o8pRGMTKXIZxqqsHH-PY7-8_eoz_8oaAKew85KaAPDoWMY3IjzxW2Rqdq3rNkDV8zcW7CNBSgQABZlkdX2Y1aRjU-eQgC82ky7u03zm0w" alt="Vẻ Đẹp Vượt Thời Gian" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal/90 via-deep-charcoal/45 to-transparent flex flex-col justify-end p-gutter-lg">
+              <span class="font-label text-label-sm uppercase tracking-widest text-surface">BỘ SƯU TẬP 01</span>
+              <h3 class="font-headline text-headline-md text-surface uppercase mt-0.5">Vẻ Đẹp Vượt Thời Gian</h3>
+            </div>
+          </a>
+
+          <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html" class="group relative aspect-[4/3] overflow-hidden rounded-sm bg-surface-container block">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBFj8KzAAxrWv0x-qEIQnPJz0of8YzlEObRlURaxtN1xSGXo0hRzuTVkdPyh22goD19Qma4AkABZgyM1Buw-HrSj0RIavDygMXIqhul39JjwMcD2Z84PSdYMIB6P_8be25qV5DOjBc2stTbw7-4teo38W6W7ewyxSle18m47NcRX-j1xiBsqCE-eAU7KQpE55ehSXLlg9g5RgzUMuHQ36USl_vR40nFEh6N9pAmpQfdN8p" alt="Nhịp Sống Đô Thị" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal/90 via-deep-charcoal/45 to-transparent flex flex-col justify-end p-gutter-lg">
+              <span class="font-label text-label-sm uppercase tracking-widest text-surface">BỘ SƯU TẬP 02</span>
+              <h3 class="font-headline text-headline-md text-surface uppercase mt-0.5">Nhịp Sống Đô Thị</h3>
+            </div>
+          </a>
+
+          <a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html" class="group relative aspect-[4/3] overflow-hidden rounded-sm bg-surface-container block">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnFQ5aFL-aXTg8tu5X6NuSVzbsH6TGg4SLY7UqqfU8JBywr2wK94h7TkaD3N6ZzQ-69E5jjMgA1E0-b4mig4_rm5HM-BlxPCLZm8nwQ6UU2b-T1IUW6hHtkulTLbf-ScK_SRx82xS3VslPIHhjHMJOTH5WfdaigiLiXjLiwfB30SzTd8Jkxe8r53wCIPbTTNwqmqnK30jBTjo2q2ZhoyjQxHBps9NXWvwg3b9Bmp2m7dyy" alt="Đường Nét Mềm Mại" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal/90 via-deep-charcoal/45 to-transparent flex flex-col justify-end p-gutter-lg">
+              <span class="font-label text-label-sm uppercase tracking-widest text-surface">BỘ SƯU TẬP 03</span>
+              <h3 class="font-headline text-headline-md text-surface uppercase mt-0.5">Đường Nét Mềm Mại</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 04 — NEWSLETTER & FOOTER (MATCHING HOMEPAGE & PDP)            -->
+  <!-- ===================================================================== -->
+  <footer class="bg-soft-cream text-deep-charcoal pt-section-sm pb-gutter-xl border-t border-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pb-section-sm border-b border-outline items-end">
+        <div class="lg:col-span-6">
+          <h2 class="font-display text-headline-lg-mobile lg:text-headline-lg text-deep-charcoal uppercase">
+            KHỞI ĐẦU TỦ ĐỒ TINH GIẢN CÙNG AURELLE.
+          </h2>
+          <p class="font-body text-body-md text-on-surface-muted mt-2">
+            Đăng ký để nhận thông tin về bộ sưu tập mới, gợi ý phối đồ và đặc quyền riêng tư.
+          </p>
+        </div>
+        <form id="catalog-newsletter-form" class="lg:col-span-6 flex flex-col sm:flex-row gap-3">
+          <label for="catalog-newsletter-email" class="sr-only">Địa chỉ email</label>
+          <input id="catalog-newsletter-email" type="email" required placeholder="Nhập địa chỉ email của bạn" class="flex-1 bg-surface border border-outline rounded-xs px-4 py-3 font-body text-body-md text-deep-charcoal placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+          <button type="submit" class="px-gutter-xl py-3.5 bg-primary text-on-primary rounded-xs font-label text-label-lg uppercase tracking-widest hover:bg-on-primary-container transition-colors whitespace-nowrap">
+            ĐĂNG KÝ
+          </button>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-gutter-xl py-section-sm border-b border-outline">
+        <div class="col-span-2 md:col-span-4">
+          <span class="font-display text-headline-md tracking-widest text-deep-charcoal uppercase block mb-4">AURELLE</span>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-xs">
+            Thời trang nữ đương đại tôn vinh tỷ lệ cơ thể, chất liệu tự nhiên và sự tự tin tĩnh lặng tại TP. Hồ Chí Minh &amp; Hà Nội.
+          </p>
+        </div>
+        <div class="md:col-span-2">
+          <p class="font-label text-label-md uppercase tracking-widest text-deep-charcoal mb-4">Chăm Sóc Khách Hàng</p>
+          <ul class="space-y-2.5 font-body text-body-sm text-on-surface-muted">
+            <li><a href="#top" class="hover:text-primary transition-colors">Liên Hệ</a></li>
+            <li><a href="#top" class="hover:text-primary transition-colors">Bảng Quy Đổi Kích Cỡ</a></li>
+            <li><a href="#top" class="hover:text-primary transition-colors">Hướng Dẫn Bảo Quản</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <p class="font-label text-label-md uppercase tracking-widest text-deep-charcoal mb-4">Về Aurelle</p>
+          <ul class="space-y-2.5 font-body text-body-sm text-on-surface-muted">
+            <li><a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#philosophy" class="hover:text-primary transition-colors">Triết Lý Thương Hiệu</a></li>
+            <li><a href="../aurelle-homepage-desktop/AurelleHomepageDesktop.html#philosophy" class="hover:text-primary transition-colors">Phát Triển Bền Vững</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <p class="font-label text-label-md uppercase tracking-widest text-deep-charcoal mb-4">Thông Tin Mua Sắm</p>
+          <ul class="space-y-2.5 font-body text-body-sm text-on-surface-muted">
+            <li><a href="../aurelle-cart-desktop/AurelleCartDesktop.html" class="hover:text-primary transition-colors">Giỏ Hàng &amp; Thanh Toán</a></li>
+            <li><a href="#top" class="hover:text-primary transition-colors">Chính Sách Đổi Trả</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <p class="font-label text-label-md uppercase tracking-widest text-deep-charcoal mb-4">Kết Nối</p>
+          <ul class="space-y-2.5 font-body text-body-sm text-on-surface-muted">
+            <li><a href="#top" class="hover:text-primary transition-colors">Instagram</a></li>
+            <li><a href="#top" class="hover:text-primary transition-colors">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-[12px] text-on-surface-muted">
+        <p>© 2026 AURELLE VIETNAM. Bảo lưu mọi quyền.</p>
+        <div class="flex items-center gap-4 uppercase tracking-widest">
+          <span>VNPAY</span><span>MOMO</span><span>VISA</span><span>MASTERCARD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Quick View Modal -->
+<div id="quick-view-modal" hidden class="fixed inset-0 z-50 bg-deep-charcoal/60 flex items-center justify-center p-4">
+  <div class="bg-surface border border-outline rounded-md max-w-2xl w-full overflow-hidden grid grid-cols-1 sm:grid-cols-2 shadow-2xl relative">
+    <button id="qv-close" type="button" aria-label="Đóng" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center text-deep-charcoal hover:text-primary">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+    </button>
+    <div class="aspect-[3/4] bg-surface-container">
+      <img id="qv-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCa9y4CtSvOg_QwEuDJtc_fUeGxVQzlJco2RJJIYHMQlGCpWgInOOYRpZMLYUfZn-phCwayV44Ssevpa2UOrS4uL6APPnxJlvN0src-WuFNzbmJrdAn6J4fcymN3skkhv7M4b5KQNXRyhMhrPBbjA_Speev5RvHD9oEOjuqBHbSazwp5ZDRP8V-Yu3BbbxEKfhUVbLI-WUKfLTe2Jsc5IkbDQLM4MGsphmGHJsPhGOqdMnD88w" alt class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div class="space-y-3">
+        <span class="font-label text-label-sm uppercase tracking-widest text-primary">AURELLE ATELIER</span>
+        <h3 id="qv-name" class="font-headline text-headline-md text-deep-charcoal"></h3>
+        <p id="qv-price" class="font-body text-body-lg font-semibold text-primary tabular-nums"></p>
+        <p id="qv-mat" class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted"></p>
+        <p id="qv-desc" class="font-body text-body-sm text-on-surface leading-relaxed pt-1"></p>
+      </div>
+      <div class="space-y-2.5 pt-6">
+        <button id="qv-add-btn" type="button" class="w-full py-3 bg-primary text-on-primary rounded-xs font-label text-label-md uppercase tracking-widest">THÊM VÀO GIỎ HÀNG</button>
+        <a id="qv-detail-link" href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=signature-wool-coat" class="block w-full py-2.5 text-center border border-deep-charcoal text-deep-charcoal rounded-xs font-label text-label-md uppercase tracking-widest hover:bg-soft-cream">XEM CHI TIẾT SẢN PHẨM</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="catalog-toast" hidden class="fixed bottom-6 right-6 z-50 bg-deep-charcoal text-surface px-5 py-3.5 rounded-sm shadow-xl flex items-center gap-3 max-w-sm">
+  <span class="material-symbols-outlined text-primary-container text-[20px]" aria-hidden="true">check_circle</span>
+  <span id="catalog-toast-msg" class="font-body text-body-sm">Đã cập nhật giỏ hàng.</span>
+</div>
+
+<script>
+  (function () {
+    const toast = document.getElementById('catalog-toast');
+    const toastMsg = document.getElementById('catalog-toast-msg');
+    let toastTimer;
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+    }
+
+    // --- Header Mega Menu & Popovers ---
+    const megaPanel = document.getElementById('mega-menu-panel');
+    const megaTriggers = document.querySelectorAll('.mega-trigger');
+    const megaClothing = document.getElementById('mega-clothing-content');
+    const megaCollections = document.getElementById('mega-collections-content');
+    const searchBtn = document.getElementById('search-btn');
+    const searchPop = document.getElementById('search-popover');
+    const wishBtn = document.getElementById('wishlist-btn');
+    const wishPop = document.getElementById('wishlist-popover');
+    const bagBtn = document.getElementById('bag-btn');
+    const cartPop = document.getElementById('cart-popover');
+
+    function closeAllPopovers() {
+      [searchPop, wishPop, cartPop].forEach(p => { if (p) { p.classList.remove('opacity-100'); p.classList.add('opacity-0', 'pointer-events-none'); } });
+      if (megaPanel) { megaPanel.classList.remove('is-open', 'opacity-100'); megaPanel.classList.add('opacity-0', 'pointer-events-none'); }
+    }
+
+    megaTriggers.forEach(tr => {
+      tr.querySelector('button').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const type = tr.dataset.mega;
+        const isOpen = megaPanel.classList.contains('is-open');
+        closeAllPopovers();
+        if (!isOpen) {
+          megaClothing.hidden = type !== 'clothing';
+          megaCollections.hidden = type !== 'collections';
+          megaPanel.classList.remove('opacity-0', 'pointer-events-none');
+          megaPanel.classList.add('is-open', 'opacity-100');
+        }
+      });
+    });
+
+    function togglePopover(pop) {
+      const open = pop.classList.contains('opacity-100');
+      closeAllPopovers();
+      if (!open) {
+        pop.classList.remove('opacity-0', 'pointer-events-none');
+        pop.classList.add('opacity-100');
+      }
+    }
+
+    if (searchBtn) searchBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePopover(searchPop); document.getElementById('header-search-input').focus(); });
+    if (wishBtn) wishBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePopover(wishPop); });
+    if (bagBtn) bagBtn.addEventListener('click', (e) => {
+      if (window.innerWidth >= 768) { e.preventDefault(); e.stopPropagation(); togglePopover(cartPop); }
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#site-header')) closeAllPopovers();
+    });
+
+    // Mobile drawer & filter toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    if (mobileMenuBtn && mobileDrawer) {
+      mobileMenuBtn.addEventListener('click', () => { mobileDrawer.hidden = !mobileDrawer.hidden; });
+    }
+    const mobileFilterBtn = document.getElementById('mobile-filter-toggle');
+    const filterSidebar = document.getElementById('filter-sidebar');
+    if (mobileFilterBtn && filterSidebar) {
+      mobileFilterBtn.addEventListener('click', () => {
+        filterSidebar.classList.toggle('hidden');
+      });
+    }
+
+    // --- Cart & Wishlist State ---
+    let bagCount = 2;
+    let subtotal = 11750000;
+    const wishItems = new Set();
+
+    document.querySelectorAll('.quick-add-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const price = parseInt(btn.dataset.price || '0', 10);
+        const img = btn.dataset.img;
+        bagCount += 1;
+        subtotal += price;
+        document.getElementById('bag-count').textContent = bagCount;
+        document.getElementById('cart-popover-count').textContent = bagCount;
+        document.getElementById('cart-popover-subtotal').textContent = subtotal.toLocaleString('vi-VN') + '₫';
+        const row = document.createElement('div');
+        row.className = 'py-2.5 flex items-center gap-3';
+        row.innerHTML = `<img src="${img}" alt="" class="w-12 h-14 object-cover rounded-xs shrink-0"><div class="flex-1 min-w-0"><p class="font-body text-body-sm font-medium text-deep-charcoal truncate">${name}</p><p class="font-body text-[11px] text-on-surface-muted tabular-nums">1 × ${price.toLocaleString('vi-VN')}₫</p></div>`;
+        document.getElementById('cart-popover-items').prepend(row);
+        showToast(`Đã thêm "${name}" vào giỏ hàng.`);
+      });
+    });
+
+    document.querySelectorAll('.card-wish-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('article');
+        const name = card.querySelector('h3').textContent.trim();
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (wishItems.has(name)) {
+          wishItems.delete(name);
+          btn.classList.remove('text-primary');
+          icon.style.fontVariationSettings = "'FILL' 0";
+        } else {
+          wishItems.add(name);
+          btn.classList.add('text-primary');
+          icon.style.fontVariationSettings = "'FILL' 1";
+          showToast(`Đã lưu "${name}" vào Yêu Thích.`);
+        }
+        const badge = document.getElementById('wishlist-badge');
+        const popCount = document.getElementById('wishlist-popover-count');
+        badge.textContent = wishItems.size;
+        popCount.textContent = wishItems.size;
+        badge.hidden = wishItems.size === 0;
+        badge.classList.toggle('hidden', wishItems.size === 0);
+        const list = document.getElementById('wishlist-popover-items');
+        if (wishItems.size === 0) {
+          list.innerHTML = '<p class="py-5 text-center font-body text-body-sm text-on-surface-muted">Chưa có thiết kế nào được lưu.</p>';
+        } else {
+          list.innerHTML = Array.from(wishItems).map(n => `<div class="py-2.5 font-body text-body-sm text-deep-charcoal">${n}</div>`).join('');
+        }
+      });
+    });
+
+    // --- Card Swatch Preview ---
+    document.querySelectorAll('.card-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        const card = sw.closest('article');
+        const mainImg = card.querySelector('.card-main-img');
+        if (mainImg && sw.dataset.swatchImg) mainImg.src = sw.dataset.swatchImg;
+        card.querySelectorAll('.card-swatch').forEach(s => s.classList.remove('ring-1', 'ring-deep-charcoal'));
+        sw.classList.add('ring-1', 'ring-deep-charcoal');
+      });
+    });
+
+    // --- Quick View Modal ---
+    const qvModal = document.getElementById('quick-view-modal');
+    const qvAddBtn = document.getElementById('qv-add-btn');
+    let currentQv = {};
+    document.querySelectorAll('.quick-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentQv = {
+          slug: btn.dataset.slug || btn.closest('article')?.dataset.slug || 'signature-wool-coat',
+          name: btn.dataset.name,
+          priceText: btn.dataset.price,
+          priceNum: parseInt(btn.closest('article').dataset.price || '0', 10),
+          img: btn.dataset.img,
+          mat: btn.dataset.mat,
+          desc: btn.dataset.desc
+        };
+        document.getElementById('qv-img').src = currentQv.img;
+        document.getElementById('qv-name').textContent = currentQv.name;
+        document.getElementById('qv-price').textContent = currentQv.priceText;
+        document.getElementById('qv-mat').textContent = currentQv.mat;
+        document.getElementById('qv-desc').textContent = currentQv.desc;
+        const qvDetailLink = document.getElementById('qv-detail-link');
+        if (qvDetailLink) qvDetailLink.href = `../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=${encodeURIComponent(currentQv.slug)}`;
+        qvModal.hidden = false;
+      });
+    });
+    document.getElementById('qv-close').addEventListener('click', () => { qvModal.hidden = true; });
+    qvModal.addEventListener('click', (e) => { if (e.target === qvModal) qvModal.hidden = true; });
+    qvAddBtn.addEventListener('click', () => {
+      bagCount += 1;
+      subtotal += currentQv.priceNum || 0;
+      document.getElementById('bag-count').textContent = bagCount;
+      document.getElementById('cart-popover-count').textContent = bagCount;
+      document.getElementById('cart-popover-subtotal').textContent = subtotal.toLocaleString('vi-VN') + '₫';
+      qvModal.hidden = true;
+      showToast(`Đã thêm "${currentQv.name}" vào giỏ hàng.`);
+    });
+
+    // --- Filtering, Custom Sort & Dynamic Pagination ---
+    const grid = document.getElementById('product-grid');
+    let cards = Array.from(grid.querySelectorAll('.product-card'));
+    const catTabs = document.querySelectorAll('.cat-tab-btn');
+    const catCbs = document.querySelectorAll('.filter-cat-cb');
+    const matCbs = document.querySelectorAll('.filter-mat-cb');
+    const colorBtns = document.querySelectorAll('.filter-color-btn');
+    const sizeBtns = document.querySelectorAll('.filter-size-btn');
+    const priceRbs = document.querySelectorAll('.filter-price-rb');
+    const visibleCount = document.getElementById('visible-count');
+    const emptyState = document.getElementById('empty-catalog-state');
+    const breadcrumbCurrent = document.getElementById('breadcrumb-current');
+
+    const sortBtn = document.getElementById('sort-btn');
+    const sortMenu = document.getElementById('sort-menu');
+    const sortLabel = document.getElementById('sort-label');
+    const sortOptions = document.querySelectorAll('.sort-option');
+
+    const paginationBar = document.getElementById('pagination-bar');
+    const paginationSummary = document.getElementById('pagination-summary');
+    const pageNumbersWrap = document.getElementById('page-numbers');
+    const pagePrevBtn = document.getElementById('page-prev-btn');
+    const pageNextBtn = document.getElementById('page-next-btn');
+
+    let activeTabCat = 'all';
+    let activeColor = null;
+    let currentSort = 'featured';
+    let currentPage = 1;
+    let pageSize = 9; // 9 items (3x3) in 3-col mode; 8 items (2x4) in 4-col mode
+
+    const catLabels = {
+      all: 'Tất Cả Thiết Kế',
+      coat: 'Áo Khoác',
+      blazer: 'Blazer & Vest',
+      dress: 'Đầm Lụa',
+      top: 'Áo & Sơ Mi',
+      trouser: 'Quần Âu',
+      bag: 'Túi & Phụ Kiện'
+    };
+
+    function closeSortMenu() {
+      if (sortMenu && sortBtn) {
+        sortMenu.classList.remove('opacity-100');
+        sortMenu.classList.add('opacity-0', 'pointer-events-none');
+        sortBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    if (sortBtn && sortMenu) {
+      sortBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = sortMenu.classList.contains('opacity-100');
+        closeAllPopovers();
+        if (!isOpen) {
+          sortMenu.classList.remove('opacity-0', 'pointer-events-none');
+          sortMenu.classList.add('opacity-100');
+          sortBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          closeSortMenu();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#sort-dropdown')) closeSortMenu();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSortMenu();
+      });
+
+      sortOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          currentSort = opt.dataset.value;
+          sortLabel.textContent = opt.querySelector('span').textContent;
+          sortOptions.forEach(o => {
+            const active = o === opt;
+            o.setAttribute('aria-selected', active ? 'true' : 'false');
+            o.classList.toggle('text-primary', active);
+            o.classList.toggle('font-medium', active);
+            o.classList.toggle('bg-soft-cream', active);
+            o.classList.toggle('text-deep-charcoal', !active);
+            o.querySelector('.sort-check').classList.toggle('opacity-0', !active);
+          });
+          closeSortMenu();
+          cards = [...cards].sort((a, b) => {
+            if (currentSort === 'price-asc') return parseInt(a.dataset.price, 10) - parseInt(b.dataset.price, 10);
+            if (currentSort === 'price-desc') return parseInt(b.dataset.price, 10) - parseInt(a.dataset.price, 10);
+            if (currentSort === 'newest') return parseInt(a.dataset.newest, 10) - parseInt(b.dataset.newest, 10);
+            return parseInt(a.dataset.order, 10) - parseInt(b.dataset.order, 10);
+          });
+          cards.forEach(c => grid.appendChild(c));
+          currentPage = 1;
+          applyFilters();
+        });
+      });
+    }
+
+    function renderPagination(totalMatched, shownOnPage) {
+      if (!paginationBar) return;
+      if (totalMatched === 0) {
+        paginationBar.hidden = true;
+        return;
+      }
+      paginationBar.hidden = false;
+      const totalPages = Math.max(1, Math.ceil(totalMatched / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      paginationSummary.textContent = `Trang ${currentPage} / ${totalPages} · Hiển thị ${shownOnPage} / ${totalMatched} thiết kế`;
+
+      pagePrevBtn.disabled = currentPage <= 1;
+      pagePrevBtn.classList.toggle('cursor-not-allowed', currentPage <= 1);
+      pagePrevBtn.classList.toggle('text-on-surface-muted', currentPage <= 1);
+      pagePrevBtn.classList.toggle('text-deep-charcoal', currentPage > 1);
+      pagePrevBtn.classList.toggle('hover:border-primary', currentPage > 1);
+
+      pageNextBtn.disabled = currentPage >= totalPages;
+      pageNextBtn.classList.toggle('cursor-not-allowed', currentPage >= totalPages);
+      pageNextBtn.classList.toggle('text-on-surface-muted', currentPage >= totalPages);
+      pageNextBtn.classList.toggle('text-deep-charcoal', currentPage < totalPages);
+      pageNextBtn.classList.toggle('hover:border-primary', currentPage < totalPages);
+
+      pageNumbersWrap.innerHTML = '';
+      for (let p = 1; p <= totalPages; p++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.page = String(p);
+        btn.textContent = String(p);
+        btn.className = p === currentPage
+          ? 'page-num-btn w-9 h-9 rounded-xs bg-primary text-on-primary font-label text-label-md tabular-nums transition-colors'
+          : 'page-num-btn w-9 h-9 rounded-xs border border-outline bg-surface text-deep-charcoal hover:border-primary font-label text-label-md tabular-nums transition-colors';
+        btn.addEventListener('click', () => {
+          if (currentPage === p) return;
+          currentPage = p;
+          applyFilters();
+          document.getElementById('catalog-main').scrollIntoView({ behavior: 'smooth' });
+        });
+        pageNumbersWrap.appendChild(btn);
+      }
+    }
+
+    if (pagePrevBtn) {
+      pagePrevBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage -= 1;
+          applyFilters();
+          document.getElementById('catalog-main').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+    if (pageNextBtn) {
+      pageNextBtn.addEventListener('click', () => {
+        currentPage += 1;
+        applyFilters();
+        document.getElementById('catalog-main').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    function applyFilters() {
+      const checkedCats = Array.from(catCbs).filter(c => c.checked).map(c => c.value);
+      const checkedMats = Array.from(matCbs).filter(m => m.checked).map(m => m.value);
+      const priceVal = Array.from(priceRbs).find(r => r.checked)?.value || 'all';
+
+      const matched = [];
+      cards.forEach(card => {
+        const cat = card.dataset.cat;
+        const price = parseInt(card.dataset.price, 10);
+        const colors = (card.dataset.colors || '').split(',');
+        const mat = card.dataset.mat;
+
+        let ok = true;
+        if (activeTabCat !== 'all' && cat !== activeTabCat) ok = false;
+        if (checkedCats.length && !checkedCats.includes(cat)) ok = false;
+        if (checkedMats.length && !checkedMats.includes(mat)) ok = false;
+        if (activeColor && !colors.includes(activeColor)) ok = false;
+        if (priceVal === 'under-3' && price >= 3000000) ok = false;
+        if (priceVal === '3-6' && (price < 3000000 || price > 6000000)) ok = false;
+        if (priceVal === 'over-6' && price <= 6000000) ok = false;
+
+        if (ok) matched.push(card);
+        card.hidden = true;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * pageSize;
+      const endIdx = startIdx + pageSize;
+      const pageItems = matched.slice(startIdx, endIdx);
+      pageItems.forEach(card => { card.hidden = false; });
+
+      visibleCount.textContent = matched.length;
+      emptyState.hidden = matched.length > 0;
+      renderPagination(matched.length, pageItems.length);
+    }
+
+    catTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeTabCat = tab.dataset.cat;
+        currentPage = 1;
+        breadcrumbCurrent.textContent = catLabels[activeTabCat] || 'Tất Cả Thiết Kế';
+        catTabs.forEach(t => {
+          t.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+          t.classList.add('bg-surface', 'text-deep-charcoal', 'border-outline');
+        });
+        tab.classList.remove('bg-surface', 'text-deep-charcoal', 'border-outline');
+        tab.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('.mega-cat-jump').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTab = document.querySelector(`.cat-tab-btn[data-cat="${btn.dataset.cat}"]`);
+        if (targetTab) targetTab.click();
+        closeAllPopovers();
+        document.getElementById('catalog-main').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    catCbs.forEach(c => c.addEventListener('change', () => { currentPage = 1; applyFilters(); }));
+    matCbs.forEach(m => m.addEventListener('change', () => { currentPage = 1; applyFilters(); }));
+    priceRbs.forEach(r => r.addEventListener('change', () => { currentPage = 1; applyFilters(); }));
+
+    colorBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const c = btn.dataset.color;
+        if (activeColor === c) {
+          activeColor = null;
+          btn.classList.remove('ring-2', 'ring-primary');
+        } else {
+          activeColor = c;
+          colorBtns.forEach(b => b.classList.remove('ring-2', 'ring-primary'));
+          btn.classList.add('ring-2', 'ring-primary');
+        }
+        currentPage = 1;
+        applyFilters();
+      });
+    });
+
+    sizeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('bg-primary');
+        btn.classList.toggle('text-on-primary');
+        btn.classList.toggle('border-primary');
+        btn.classList.toggle('bg-surface');
+        btn.classList.toggle('text-deep-charcoal');
+      });
+    });
+
+    function resetAll() {
+      activeTabCat = 'all';
+      activeColor = null;
+      currentPage = 1;
+      catCbs.forEach(c => c.checked = false);
+      matCbs.forEach(m => m.checked = false);
+      priceRbs.forEach(r => { r.checked = r.value === 'all'; });
+      colorBtns.forEach(b => b.classList.remove('ring-2', 'ring-primary'));
+      sizeBtns.forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+        b.classList.add('bg-surface', 'text-deep-charcoal');
+      });
+      catTabs[0].click();
+    }
+    document.getElementById('reset-filters-btn').addEventListener('click', resetAll);
+    document.getElementById('empty-reset-btn').addEventListener('click', resetAll);
+
+    // Grid Columns Toggle (3 vs 4) synced with pagination pageSize
+    const grid3Btn = document.getElementById('grid-3-btn');
+    const grid4Btn = document.getElementById('grid-4-btn');
+    grid3Btn.addEventListener('click', () => {
+      grid.classList.remove('lg:grid-cols-4');
+      grid.classList.add('lg:grid-cols-3');
+      grid3Btn.classList.add('bg-primary', 'text-on-primary');
+      grid3Btn.classList.remove('text-deep-charcoal');
+      grid4Btn.classList.remove('bg-primary', 'text-on-primary');
+      grid4Btn.classList.add('text-deep-charcoal');
+      pageSize = 9;
+      currentPage = 1;
+      applyFilters();
+    });
+    grid4Btn.addEventListener('click', () => {
+      grid.classList.remove('lg:grid-cols-3');
+      grid.classList.add('lg:grid-cols-4');
+      grid4Btn.classList.add('bg-primary', 'text-on-primary');
+      grid4Btn.classList.remove('text-deep-charcoal');
+      grid3Btn.classList.remove('bg-primary', 'text-on-primary');
+      grid3Btn.classList.add('text-deep-charcoal');
+      pageSize = 8;
+      currentPage = 1;
+      applyFilters();
+    });
+
+    // Initial render
+    applyFilters();
+
+    // Header Search live filter
+    const searchInput = document.getElementById('header-search-input');
+    const searchList = document.getElementById('search-results-list');
+    if (searchInput && searchList) {
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) { searchList.innerHTML = ''; return; }
+        const matches = cards.filter(c => c.querySelector('h3').textContent.toLowerCase().includes(q)).slice(0, 4);
+        searchList.innerHTML = matches.length
+          ? matches.map(m => `<a href="../aurelle-product-detail-desktop/AurelleProductDetailDesktop.html?product=${encodeURIComponent(m.dataset.slug || 'signature-wool-coat')}" class="block py-2.5 font-body text-body-sm text-deep-charcoal hover:text-primary">${m.querySelector('h3').textContent.trim()}</a>`).join('')
+          : '<p class="py-4 text-center font-body text-body-sm text-on-surface-muted">Không tìm thấy sản phẩm.</p>';
+      });
+    }
+
+    // Newsletter
+    document.getElementById('catalog-newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Cảm ơn bạn đã đăng ký nhận tin từ AURELLE.');
+      e.target.reset();
+    });
+  })();
+</script>
+
+
+</body></html>
