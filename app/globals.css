@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-ivory: #F7F6F2;
+  --color-soft-cream: #ECEAE4;
+  --color-deep-charcoal: #181816;
+  --color-warm-gray: #5E5B55;
+  --color-dark-burgundy: #1B3B36;
+  --color-muted-brown: #8A7662;
+  --color-divider: #D8D5CD;
+  --color-background: #F7F6F2;
+  --color-on-background: #181816;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #181816;
+  --color-surface-container: #ECEAE4;
+  --color-on-surface-container: #181816;
+  --color-surface-container-low: #F7F6F2;
+  --color-surface-container-high: #E2DFD7;
+  --color-primary: #1B3B36;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E5EFEA;
+  --color-on-primary-container: #0F2421;
+  --color-secondary: #8A7662;
+  --color-on-secondary: #0C0C0C;
+  --color-outline: #D8D5CD;
+  --color-outline-variant: #C9C5BC;
+  --color-on-surface-muted: #5E5B55;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  --radius-none: 0px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-page-margin: 48px;
+  --spacing-page-margin-mobile: 20px;
+  --spacing-section-sm: 64px;
+  --spacing-section-lg: 88px;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-headline: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-title: var(--font-manrope), "Manrope", sans-serif;
+  --font-body: var(--font-manrope), "Manrope", sans-serif;
+  --font-label: var(--font-manrope), "Manrope", sans-serif;
+
+  --text-display-xl: 72px;
+  --text-display-xl--line-height: 76px;
+  --text-display-xl--letter-spacing: -1.5px;
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 38px;
+  --text-display-xl-mobile--letter-spacing: -0.5px;
+
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.4px;
+
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 46px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.3px;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 34px;
+  --text-headline-md--letter-spacing: -0.2px;
+
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 28px;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 19px;
+
+  --text-label-lg: 12px;
+  --text-label-lg--line-height: 16px;
+  --text-label-lg--letter-spacing: 1.4px;
+
+  --text-label-md: 11px;
+  --text-label-md--line-height: 14px;
+  --text-label-md--letter-spacing: 1.2px;
+
+  --text-label-sm: 10px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 1px;
+
+  --transition-duration-state-change: 200ms;
+  --transition-duration-image-hover: 500ms;
+  --transition-duration-surface-enter: 300ms;
+  --transition-duration-hero-slide: 700ms;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.nav-link-luxury {
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-link-luxury::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: #1B3B36;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-luxury:hover::after,
+.nav-link-luxury.is-active::after {
+  transform: scaleX(1);
+}
+
+.mega-link {
+  display: inline-block;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+}
+.mega-link:hover {
+  transform: translateX(4px);
+  color: #1B3B36;
+}

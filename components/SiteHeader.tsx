@@ -1,0 +1,696 @@
+"use client";
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import {
+  ChevronDown,
+  Heart,
+  Menu,
+  Search,
+  ShoppingBag,
+  User,
+  X,
+} from "lucide-react";
+import { PRODUCT_LIST } from "@/data/products";
+import { EDITORIAL_IMAGES } from "@/data/editorial";
+import { formatVND, cn } from "@/lib/utils";
+import { useStore } from "@/components/StoreProvider";
+
+interface SiteHeaderProps {
+  transparentOnTop?: boolean;
+}
+
+export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps) {
+  const pathname = usePathname();
+  const { cart, wishlist, cartCount, cartSubtotal, user } = useStore();
+
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeMega, setActiveMega] = useState<"clothing" | "collections" | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [wishlistOpen, setWishlistOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+
+  const megaTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wishTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cartTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const closeAllMenus = () => {
+    setMobileOpen(false);
+    setActiveMega(null);
+    setSearchOpen(false);
+    setWishlistOpen(false);
+    setCartOpen(false);
+  };
+
+  const searchResults = useMemo(() => {
+    const kw = searchQuery.trim().toLowerCase();
+    return PRODUCT_LIST.filter(
+      (p) =>
+        !kw ||
+        p.name.toLowerCase().includes(kw) ||
+        p.categoryLabel.toLowerCase().includes(kw) ||
+        p.sku.toLowerCase().includes(kw) ||
+        p.material.toLowerCase().includes(kw)
+    ).slice(0, 5);
+  }, [searchQuery]);
+
+  const isTransparent = transparentOnTop && !scrolled && !activeMega && !mobileOpen;
+
+  const openMegaMenu = (type: "clothing" | "collections") => {
+    if (megaTimer.current) clearTimeout(megaTimer.current);
+    setActiveMega(type);
+  };
+
+  const closeMegaMenuDelayed = () => {
+    megaTimer.current = setTimeout(() => setActiveMega(null), 180);
+  };
+
+  const clothingPromoImg =
+    EDITORIAL_IMAGES["Trang phục cắt may tinh xảo AURELLE"] ||
+    "/catalog-productdetail-imgs/tailored_linen_blazer_cover.webp";
+  const collectionsPromoImg =
+    EDITORIAL_IMAGES["Nhịp Sống Đô Thị"] ||
+    "/catalog-productdetail-imgs/signature_wool_coat_front.webp";
+
+  return (
+    <header
+      id="site-header"
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
+        isTransparent
+          ? "bg-transparent"
+          : "bg-warm-ivory/95 backdrop-blur-md border-b border-outline"
+      )}
+    >
+      <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        {/* Mobile Menu Trigger */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label="Mở menu điều hướng"
+          aria-expanded={mobileOpen}
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-deep-charcoal"
+        >
+          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+
+        {/* Brand Logo */}
+        <Link
+          href="/"
+          className="font-display text-headline-md tracking-[0.22em] text-deep-charcoal uppercase whitespace-nowrap"
+        >
+          AURELLE
+        </Link>
+
+        {/* Center Navigation */}
+        <nav aria-label="Điều hướng chính" className="hidden lg:flex items-center gap-gutter-xl">
+          <Link
+            href="/#new-arrivals"
+            className="nav-link-luxury font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors duration-state-change whitespace-nowrap"
+          >
+            Hàng Mới Về
+          </Link>
+
+          <div
+            className="relative"
+            onMouseEnter={() => openMegaMenu("clothing")}
+            onMouseLeave={closeMegaMenuDelayed}
+          >
+            <Link
+              href="/catalog"
+              className={cn(
+                "nav-link-luxury inline-flex items-center gap-1 font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors duration-state-change whitespace-nowrap",
+                (activeMega === "clothing" || pathname.startsWith("/catalog")) && "is-active"
+              )}
+            >
+              <span>Trang Phục</span>
+              <ChevronDown
+                className={cn(
+                  "w-4 h-4 transition-transform duration-300",
+                  activeMega === "clothing" && "rotate-180"
+                )}
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+          <div
+            className="relative"
+            onMouseEnter={() => openMegaMenu("collections")}
+            onMouseLeave={closeMegaMenuDelayed}
+          >
+            <Link
+              href="/collections"
+              className={cn(
+                "nav-link-luxury inline-flex items-center gap-1 font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors duration-state-change whitespace-nowrap",
+                (activeMega === "collections" || pathname.startsWith("/collections")) && "is-active"
+              )}
+            >
+              <span>Bộ Sưu Tập</span>
+              <ChevronDown
+                className={cn(
+                  "w-4 h-4 transition-transform duration-300",
+                  activeMega === "collections" && "rotate-180"
+                )}
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+          <Link
+            href="/lookbook"
+            className={cn(
+              "nav-link-luxury font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors duration-state-change whitespace-nowrap",
+              pathname.startsWith("/lookbook") && "is-active"
+            )}
+          >
+            Gợi Ý Phối Đồ
+          </Link>
+
+          <Link
+            href="/#philosophy"
+            className="nav-link-luxury font-label text-label-lg uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors duration-state-change whitespace-nowrap"
+          >
+            Về Chúng Tôi
+          </Link>
+        </nav>
+
+        {/* Right Actions */}
+        <div className="flex items-center gap-1 sm:gap-2">
+          {/* Search Popover */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setSearchOpen((v) => !v)}
+              aria-label="Tìm kiếm"
+              aria-expanded={searchOpen}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors duration-state-change"
+            >
+              <Search className="w-[19px] h-[19px]" aria-hidden="true" />
+            </button>
+
+            {searchOpen && (
+              <div className="absolute right-0 top-full mt-2 w-[320px] sm:w-[360px] bg-surface border border-outline rounded-md shadow-xl p-4 z-50">
+                <div className="flex items-center justify-between gap-2 border-b border-outline pb-2.5">
+                  <div className="flex items-center gap-2 flex-1">
+                    <Search className="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true" />
+                    <input
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Tìm blazer, đầm lụa, len merino..."
+                      autoFocus
+                      className="w-full bg-transparent text-body-md text-deep-charcoal placeholder:text-on-surface-muted focus:outline-none border-0"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSearchOpen(false)}
+                    aria-label="Đóng tìm kiếm"
+                    className="text-on-surface-muted hover:text-deep-charcoal"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="mt-3 divide-y divide-outline max-h-[280px] overflow-y-auto">
+                  {searchResults.length === 0 ? (
+                    <p className="py-4 text-center font-body text-body-sm text-on-surface-muted">
+                      Không tìm thấy thiết kế phù hợp.
+                    </p>
+                  ) : (
+                    searchResults.map((p) => (
+                      <Link
+                        key={p.slug}
+                        href={`/products/${p.slug}`}
+                        onClick={() => setSearchOpen(false)}
+                        className="py-2.5 flex items-center gap-3 text-left hover:bg-soft-cream transition-colors rounded-xs px-1"
+                      >
+                        <div className="relative w-11 h-14 rounded-xs overflow-hidden border border-outline shrink-0 bg-surface-container">
+                          <Image
+                            src={p.cover}
+                            alt={p.name}
+                            fill
+                            sizes="44px"
+                            referrerPolicy="no-referrer"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-body text-body-sm font-medium text-deep-charcoal truncate">
+                            {p.name}
+                          </p>
+                          <p className="font-body text-[11px] text-on-surface-muted truncate">
+                            {p.materialShort}
+                          </p>
+                          <p className="font-body text-body-sm font-medium text-primary tabular-nums mt-0.5">
+                            {p.priceText}
+                          </p>
+                        </div>
+                      </Link>
+                    ))
+                  )}
+                </div>
+
+                <div className="pt-3 mt-2 border-t border-outline">
+                  <Link
+                    href="/catalog"
+                    onClick={() => setSearchOpen(false)}
+                    className="block text-center font-label text-label-md uppercase tracking-widest text-primary hover:underline"
+                  >
+                    Xem toàn bộ 12 thiết kế →
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Account */}
+          <Link
+            href={user ? "/account" : "/login"}
+            aria-label="Tài khoản"
+            className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors duration-state-change"
+          >
+            <User className="w-[19px] h-[19px]" aria-hidden="true" />
+          </Link>
+
+          {/* Wishlist Hover Popover */}
+          <div
+            className="relative hidden sm:block"
+            onMouseEnter={() => {
+              if (wishTimer.current) clearTimeout(wishTimer.current);
+              setWishlistOpen(true);
+            }}
+            onMouseLeave={() => {
+              wishTimer.current = setTimeout(() => setWishlistOpen(false), 180);
+            }}
+          >
+            <Link
+              href="/account?tab=wishlist"
+              aria-label="Yêu thích"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors duration-state-change relative"
+            >
+              <Heart className="w-[19px] h-[19px]" aria-hidden="true" />
+              {wishlist.length > 0 && (
+                <span className="absolute top-1 right-0.5 w-4 h-4 rounded-full bg-primary text-on-primary text-[10px] font-semibold flex items-center justify-center tabular-nums">
+                  {wishlist.length}
+                </span>
+              )}
+            </Link>
+
+            {wishlistOpen && (
+              <div className="absolute right-0 top-full mt-2 w-[330px] bg-surface border border-outline rounded-md shadow-xl z-50 overflow-hidden">
+                <div className="px-4 py-3 border-b border-outline flex items-center justify-between bg-soft-cream">
+                  <span className="font-label text-label-md uppercase tracking-widest text-deep-charcoal">
+                    Yêu Thích (<span className="tabular-nums">{wishlist.length}</span>)
+                  </span>
+                  <span className="font-body text-[11px] text-on-surface-muted">Danh sách lưu</span>
+                </div>
+                <div className="max-h-[250px] overflow-y-auto divide-y divide-outline px-4">
+                  {wishlist.length === 0 ? (
+                    <p className="py-6 text-center font-body text-body-sm text-on-surface-muted">
+                      Chưa có thiết kế nào được lưu.
+                    </p>
+                  ) : (
+                    wishlist.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.slug ? `/products/${item.slug}` : "/catalog"}
+                        className="py-3 flex items-center gap-3 hover:opacity-80 transition-opacity"
+                      >
+                        <div className="relative w-11 h-14 rounded-xs overflow-hidden border border-outline shrink-0 bg-surface-container">
+                          <Image
+                            src={item.img}
+                            alt={item.name}
+                            fill
+                            sizes="44px"
+                            referrerPolicy="no-referrer"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-body text-body-sm font-medium text-deep-charcoal truncate">
+                            {item.name}
+                          </p>
+                          <p className="font-body text-body-sm font-medium text-primary tabular-nums">
+                            {formatVND(item.price)}
+                          </p>
+                        </div>
+                      </Link>
+                    ))
+                  )}
+                </div>
+                <div className="p-3.5 border-t border-outline bg-soft-cream">
+                  <Link
+                    href="/catalog"
+                    className="block w-full py-2 px-3 border border-deep-charcoal text-deep-charcoal text-center font-label text-[11px] tracking-wider uppercase rounded-sm hover:bg-deep-charcoal hover:text-surface transition-colors"
+                  >
+                    Khám Phá Thiết Kế
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Cart Hover Popover & Link */}
+          <div
+            className="relative"
+            onMouseEnter={() => {
+              if (cartTimer.current) clearTimeout(cartTimer.current);
+              setCartOpen(true);
+            }}
+            onMouseLeave={() => {
+              cartTimer.current = setTimeout(() => setCartOpen(false), 180);
+            }}
+          >
+            <Link
+              href="/cart"
+              aria-label="Giỏ hàng"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors duration-state-change"
+            >
+              <ShoppingBag className="w-[19px] h-[19px]" aria-hidden="true" />
+              <span className="font-label text-label-md tabular-nums bg-primary text-on-primary rounded-full px-1.5 py-0.5 min-w-[20px] text-center">
+                {cartCount}
+              </span>
+            </Link>
+
+            {cartOpen && (
+              <div className="hidden sm:block absolute right-0 top-full mt-2 w-[340px] bg-surface border border-outline rounded-md shadow-xl z-50 overflow-hidden">
+                <div className="px-4 py-3 border-b border-outline flex items-center justify-between bg-soft-cream">
+                  <span className="font-label text-label-md uppercase tracking-widest text-deep-charcoal">
+                    Giỏ Hàng (<span className="tabular-nums">{cartCount}</span>)
+                  </span>
+                  <span className="font-body text-[11px] text-on-surface-muted">
+                    Miễn phí vận chuyển
+                  </span>
+                </div>
+                <div className="max-h-[260px] overflow-y-auto divide-y divide-outline px-4">
+                  {cart.length === 0 ? (
+                    <p className="py-6 text-center font-body text-body-sm text-on-surface-muted">
+                      Giỏ hàng đang trống.
+                    </p>
+                  ) : (
+                    cart.map((item, idx) => (
+                      <div key={`${item.name}-${idx}`} className="py-3 flex items-center gap-3">
+                        <div className="relative w-12 h-16 rounded-xs overflow-hidden border border-outline shrink-0 bg-surface-container">
+                          <Image
+                            src={item.img}
+                            alt={item.name}
+                            fill
+                            sizes="48px"
+                            referrerPolicy="no-referrer"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-body text-body-sm font-medium text-deep-charcoal truncate">
+                            {item.name}
+                          </p>
+                          <p className="font-body text-[11px] text-on-surface-muted">
+                            {item.meta} · SL: {item.qty}
+                          </p>
+                          <p className="font-body text-body-sm font-medium text-primary tabular-nums mt-0.5">
+                            {formatVND(item.price)}
+                          </p>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+                <div className="p-4 border-t border-outline bg-soft-cream space-y-3">
+                  <div className="flex items-center justify-between font-body text-body-md">
+                    <span className="text-on-surface-muted">Tạm tính</span>
+                    <span className="font-semibold text-deep-charcoal tabular-nums">
+                      {formatVND(cartSubtotal)}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      href="/cart"
+                      className="py-2.5 px-3 border border-deep-charcoal text-deep-charcoal text-center font-label text-[11px] tracking-wider uppercase rounded-sm hover:bg-deep-charcoal hover:text-surface transition-colors"
+                    >
+                      Xem Giỏ Hàng
+                    </Link>
+                    <Link
+                      href="/checkout"
+                      className="py-2.5 px-3 bg-primary text-on-primary text-center font-label text-[11px] tracking-wider uppercase rounded-sm hover:bg-on-primary-container transition-colors"
+                    >
+                      Thanh Toán
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop Mega Menu Panel */}
+      {activeMega && (
+        <div
+          onMouseEnter={() => {
+            if (megaTimer.current) clearTimeout(megaTimer.current);
+          }}
+          onMouseLeave={closeMegaMenuDelayed}
+          onClick={closeAllMenus}
+          className="hidden lg:block absolute left-0 right-0 top-20 bg-warm-ivory border-b border-outline shadow-lg"
+        >
+          {activeMega === "clothing" && (
+            <div className="max-w-[1440px] mx-auto px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+              <div className="col-span-3 space-y-3">
+                <p className="font-label text-label-md uppercase tracking-widest text-on-surface-muted">
+                  Danh Mục
+                </p>
+                <ul className="space-y-2.5 font-body text-body-md">
+                  <li>
+                    <Link href="/catalog" className="mega-link">
+                      Tất Cả Thiết Kế
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/catalog?cat=blazer" className="mega-link">
+                      Blazer &amp; Vest Công Sở
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/catalog?cat=coat" className="mega-link">
+                      Áo Khoác &amp; Trench Coat
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/catalog?cat=dress" className="mega-link">
+                      Đầm Lụa &amp; Đầm Midi
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/catalog?cat=trouser" className="mega-link">
+                      Quần Âu Ống Suông
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+              <div className="col-span-3 space-y-3">
+                <p className="font-label text-label-md uppercase tracking-widest text-on-surface-muted">
+                  Chất Liệu Cao Cấp
+                </p>
+                <ul className="space-y-2.5 font-body text-body-md">
+                  <li>
+                    <Link href="/catalog?mat=wool" className="mega-link">
+                      Len Lông Cừu Merino
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/catalog?mat=linen" className="mega-link">
+                      Linen Pháp Thoáng Nhẹ
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/catalog?mat=silk" className="mega-link">
+                      Lụa Tơ Tằm Tự Nhiên
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/catalog?mat=cotton" className="mega-link">
+                      Cotton Poplin Hữu Cơ
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+              <div className="col-span-2 space-y-3">
+                <p className="font-label text-label-md uppercase tracking-widest text-on-surface-muted">
+                  Nổi Bật
+                </p>
+                <ul className="space-y-2.5 font-body text-body-md">
+                  <li>
+                    <Link href="/products/signature-wool-coat" className="mega-link">
+                      Áo Khoác Dạ Signature
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/collections" className="mega-link">
+                      Bộ Sưu Tập Thu Đông
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/lookbook" className="mega-link">
+                      Tủ Đồ Tinh Giản
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+              <div className="col-span-4">
+                <Link
+                  href="/catalog"
+                  className="group block relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-container"
+                >
+                  <Image
+                    src={clothingPromoImg}
+                    alt="Trang phục cắt may tinh xảo AURELLE"
+                    fill
+                    sizes="400px"
+                    referrerPolicy="no-referrer"
+                    className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/70 via-deep-charcoal/20 to-transparent flex flex-col justify-end p-5">
+                    <span className="font-label text-label-sm uppercase tracking-widest text-surface/80">
+                      BỘ SƯU TẬP MỚI
+                    </span>
+                    <span className="font-headline text-headline-sm text-surface">
+                      Nghệ Thuật Cắt May
+                    </span>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {activeMega === "collections" && (
+            <div className="max-w-[1440px] mx-auto px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+              <div className="col-span-4 space-y-3">
+                <p className="font-label text-label-md uppercase tracking-widest text-on-surface-muted">
+                  Tuyển Tập Theo Mùa
+                </p>
+                <ul className="space-y-2.5 font-body text-body-md">
+                  <li>
+                    <Link href="/collections#collection-timeless" className="mega-link">
+                      01 — Vẻ Đẹp Vượt Thời Gian
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/collections#collection-city" className="mega-link">
+                      02 — Nhịp Sống Đô Thị
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/collections#collection-soft" className="mega-link">
+                      03 — Đường Nét Mềm Mại
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+              <div className="col-span-4 space-y-3">
+                <p className="font-label text-label-md uppercase tracking-widest text-on-surface-muted">
+                  Câu Chuyện
+                </p>
+                <ul className="space-y-2.5 font-body text-body-md">
+                  <li>
+                    <Link href="/#philosophy" className="mega-link">
+                      Vẻ Đẹp Của Sự Tối Giản
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/lookbook" className="mega-link">
+                      Cẩm Nang Phối Đồ
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+              <div className="col-span-4">
+                <Link
+                  href="/collections#collection-city"
+                  className="group block relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-container"
+                >
+                  <Image
+                    src={collectionsPromoImg}
+                    alt="Bộ sưu tập Nhịp Sống Đô Thị"
+                    fill
+                    sizes="400px"
+                    referrerPolicy="no-referrer"
+                    className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/70 via-deep-charcoal/20 to-transparent flex flex-col justify-end p-5">
+                    <span className="font-label text-label-sm uppercase tracking-widest text-surface/80">
+                      02 — CHIẾN DỊCH
+                    </span>
+                    <span className="font-headline text-headline-sm text-surface">
+                      Nhịp Sống Đô Thị
+                    </span>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-warm-ivory border-t border-outline px-page-margin-mobile py-6 space-y-4">
+          <Link
+            href="/#new-arrivals"
+            onClick={() => setMobileOpen(false)}
+            className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1.5"
+          >
+            Hàng Mới Về
+          </Link>
+          <Link
+            href="/catalog"
+            onClick={() => setMobileOpen(false)}
+            className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1.5"
+          >
+            Trang Phục
+          </Link>
+          <Link
+            href="/collections"
+            onClick={() => setMobileOpen(false)}
+            className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1.5"
+          >
+            Bộ Sưu Tập
+          </Link>
+          <Link
+            href="/lookbook"
+            onClick={() => setMobileOpen(false)}
+            className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1.5"
+          >
+            Gợi Ý Phối Đồ
+          </Link>
+          <Link
+            href="/cart"
+            onClick={() => setMobileOpen(false)}
+            className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1.5"
+          >
+            Giỏ Hàng ({cartCount})
+          </Link>
+          <Link
+            href={user ? "/account" : "/login"}
+            onClick={() => setMobileOpen(false)}
+            className="block font-label text-label-lg uppercase tracking-widest text-primary py-1.5"
+          >
+            {user ? `Tài Khoản (${user.name})` : "Đăng Nhập / Tài Khoản"}
+          </Link>
+        </div>
+      )}
+    </header>
+  );
+}

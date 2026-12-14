@@ -3,15 +3,27 @@
   "version": "1.0.0",
   "private": true,
   "description": "AURELLE — Modern Editorial Women's Fashion",
-  "main": "server.js",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
-    "build": "node -e \"console.log('AURELLE static storefront ready')\"",
-    "lint": "node --check server.js"
+    "dev": "next dev -p 3000 -H 0.0.0.0",
+    "start": "next start -p 3000 -H 0.0.0.0",
+    "build": "next build",
+    "lint": "eslint ."
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.1",
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
+    "next": "^16.5.1",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": ">=18.0.0"
