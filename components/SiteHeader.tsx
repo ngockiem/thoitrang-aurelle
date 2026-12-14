@@ -88,9 +88,9 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
     <header
       id="site-header"
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
+        "sticky top-0 left-0 right-0 z-50 transition-colors duration-300",
         isTransparent
-          ? "bg-transparent"
+          ? "bg-soft-cream"
           : "bg-warm-ivory/95 backdrop-blur-md border-b border-outline"
       )}
     >
@@ -194,7 +194,7 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
         {/* Right Actions */}
         <div className="flex items-center gap-1 sm:gap-2">
           {/* Search Popover */}
-          <div className="relative">
+          <div className="sm:relative">
             <button
               type="button"
               onClick={() => {
@@ -217,14 +217,14 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.18 }}
                     onClick={() => setSearchOpen(false)}
-                    className="sm:hidden fixed inset-0 top-16 bg-deep-charcoal/30 backdrop-blur-[2px] z-40"
+                    className="sm:hidden absolute inset-x-0 top-full h-[100dvh] bg-deep-charcoal/30 backdrop-blur-[2px] z-40"
                   />
                   <motion.div
                     initial={{ opacity: 0, y: -6, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.98 }}
                     transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="fixed left-4 right-4 top-[72px] sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[360px] bg-surface border border-outline rounded-md shadow-xl p-4 z-50"
+                    className="absolute left-4 right-4 top-full mt-2 sm:left-auto sm:right-0 sm:w-[360px] bg-surface border border-outline rounded-md shadow-xl p-4 z-50"
                   >
                     <div className="flex items-center justify-between gap-2 border-b border-outline pb-2.5">
                       <div className="flex items-center gap-2 flex-1 min-w-0">
@@ -487,7 +487,7 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
           }}
           onMouseLeave={closeMegaMenuDelayed}
           onClick={closeAllMenus}
-          className="hidden lg:block absolute left-0 right-0 top-16 sm:top-20 bg-warm-ivory border-b border-outline shadow-lg"
+          className="hidden lg:block absolute left-0 right-0 top-full bg-warm-ivory border-b border-outline shadow-lg"
         >
           {activeMega === "clothing" && (
             <div className="max-w-[1440px] mx-auto px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
@@ -680,14 +680,14 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
               exit={{ opacity: 0 }}
               transition={{ duration: 0.24 }}
               onClick={() => setMobileOpen(false)}
-              className="lg:hidden fixed inset-x-0 top-16 sm:top-20 bottom-0 bg-deep-charcoal/35 backdrop-blur-[2px] z-40"
+              className="lg:hidden absolute inset-x-0 top-full h-[100dvh] bg-deep-charcoal/35 backdrop-blur-[2px] z-40"
             />
             <motion.div
               initial={{ opacity: 0, y: -10, clipPath: "inset(0 0 100% 0)" }}
               animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
               exit={{ opacity: 0, y: -8, clipPath: "inset(0 0 100% 0)" }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:hidden fixed inset-x-0 top-16 sm:top-20 z-50 bg-warm-ivory border-t border-b border-outline px-4 py-5 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto"
+              className="lg:hidden absolute inset-x-0 top-full z-50 bg-warm-ivory border-t border-b border-outline px-4 py-5 shadow-xl max-h-[calc(100dvh-4rem)] overflow-y-auto"
             >
               <nav aria-label="Điều hướng di động" className="divide-y divide-outline/70">
                 <Link

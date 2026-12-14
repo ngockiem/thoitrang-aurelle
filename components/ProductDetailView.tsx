@@ -210,7 +210,7 @@ function ProductDetailContent({ product }: { product: Product }) {
     <div className="min-h-screen flex flex-col bg-warm-ivory">
       <SiteHeader />
 
-      <main className="flex-1 pt-16 sm:pt-20 pb-20 lg:pb-0">
+      <main className="flex-1 pb-20 lg:pb-0">
         {/* Breadcrumb & Prev/Next */}
         <section className="border-b border-outline bg-warm-ivory">
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">

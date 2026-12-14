@@ -199,7 +199,7 @@ function CatalogContent({
     <div className="min-h-screen flex flex-col bg-warm-ivory overflow-x-clip">
       <SiteHeader />
 
-      <main className="flex-1 pt-16 sm:pt-20">
+      <main className="flex-1">
         {/* Breadcrumb & Page Title */}
         <section className="border-b border-outline bg-soft-cream/60">
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-6 sm:py-gutter-xl text-center md:text-left">

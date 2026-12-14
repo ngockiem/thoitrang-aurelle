@@ -1,10 +1,19 @@
+"use client";
+
+import React, { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import ProductDetailView from "@/components/ProductDetailView";
 
-export default async function ProductDetailQueryPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ product?: string }>;
-}) {
-  const { product } = await searchParams;
-  return <ProductDetailView slug={product || "signature-wool-coat"} />;
+function ProductDetailQueryInner() {
+  const searchParams = useSearchParams();
+  const slug = searchParams.get("product") || "signature-wool-coat";
+  return <ProductDetailView slug={slug} />;
+}
+
+export default function ProductDetailQueryPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-warm-ivory" />}>
+      <ProductDetailQueryInner />
+    </Suspense>
+  );
 }

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Be_Vietnam_Pro, Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/components/StoreProvider";
 import QuickViewModal from "@/components/QuickViewModal";
 import PageTransition from "@/components/PageTransition";
+import DemoNotice from "@/components/DemoNotice";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin", "vietnamese"],
@@ -20,7 +21,15 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "700"],
+  variable: "--font-be-vietnam-pro",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://thoitrang.nklamweb.com"),
   title: "AURELLE — Modern Editorial Women's Fashion",
   description:
     "Modern editorial women's fashion storefront, catalog, lookbook, and checkout experience for AURELLE.",
@@ -62,9 +71,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={`${cormorant.variable} ${manrope.variable} scroll-smooth`}>
+    <html
+      lang="vi"
+      className={`${cormorant.variable} ${manrope.variable} ${beVietnamPro.variable} scroll-smooth`}
+    >
       <body className="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
         <StoreProvider>
+          <DemoNotice />
           <PageTransition>{children}</PageTransition>
           <QuickViewModal />
         </StoreProvider>

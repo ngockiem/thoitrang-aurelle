@@ -157,7 +157,7 @@ export default function OrderTrackingPage() {
     <div className="min-h-screen flex flex-col bg-background text-on-background overflow-x-clip">
       <SiteHeader />
 
-      <main id="top" className="flex-1 pt-16 sm:pt-20">
+      <main id="top" className="flex-1">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-6 sm:py-gutter-xl lg:py-section-sm space-y-6 sm:space-y-gutter-xl">
           {/* Page Header & Lookup Bar */}
           <section className="pb-6 sm:pb-gutter-xl border-b border-outline flex flex-col gap-5 sm:gap-gutter-lg">
