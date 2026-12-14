@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ShoppingBag, X } from "lucide-react";
+import EditorialImage from "@/components/EditorialImage";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useStore } from "@/components/StoreProvider";
@@ -56,20 +56,20 @@ export default function LookbookPage() {
     <div className="min-h-screen flex flex-col bg-warm-ivory">
       <SiteHeader />
 
-      <main className="flex-1 pt-20">
+      <main className="flex-1 pt-16 sm:pt-20">
         {/* Page Header */}
         <section className="border-b border-outline bg-soft-cream/70">
-          <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-gutter-xl">
-            <span className="font-label text-label-md uppercase tracking-widest text-primary block mb-2">
+          <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-6 sm:py-gutter-xl text-center sm:text-left">
+            <span className="font-label text-label-md uppercase tracking-widest text-primary block mb-1.5 sm:mb-2">
               AURELLE LOOKBOOK 2026
             </span>
             <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-deep-charcoal uppercase">
               GỢI Ý PHỐI ĐỒ
             </h1>
-            <p className="font-body text-body-md text-on-surface-muted mt-2 max-w-2xl">
+            <p className="font-body text-body-sm sm:text-body-md text-on-surface-muted mt-1.5 sm:mt-2 max-w-2xl mx-auto sm:mx-0">
               Khám phá các bản phối trang phục theo từng dịp — chọn bất kỳ bộ phối nào để xem chi tiết từng thiết kế và thêm trọn bộ vào giỏ hàng.
             </p>
-            <div className="flex flex-wrap gap-2 mt-6" role="tablist" aria-label="Lọc dịp phối đồ">
+            <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 sm:gap-2 mt-4 sm:mt-6" role="tablist" aria-label="Lọc dịp phối đồ">
               {[
                 { key: "all", label: "Tất Cả Dịp" },
                 { key: "look-office-", label: "Công Sở" },
@@ -84,7 +84,7 @@ export default function LookbookPage() {
                   aria-selected={filterPrefix === t.key}
                   onClick={() => setFilterPrefix(t.key)}
                   className={cn(
-                    "px-4 py-2 rounded-xs font-label text-label-md uppercase tracking-widest border transition-colors cursor-pointer",
+                    "px-3 sm:px-4 py-1.5 sm:py-2 rounded-xs font-label text-[10px] sm:text-label-md uppercase tracking-widest border transition-colors cursor-pointer",
                     filterPrefix === t.key
                       ? "bg-primary text-on-primary border-primary"
                       : "bg-surface text-deep-charcoal border-outline hover:border-deep-charcoal"
@@ -106,29 +106,28 @@ export default function LookbookPage() {
               id={group.id}
               className="py-section-sm lg:py-section-lg border-b border-outline"
             >
-              <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin space-y-gutter-xl">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
-                  <div className="lg:col-span-5">
-                    <span className="font-label text-label-md uppercase tracking-widest text-primary block mb-2">
+              <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin space-y-6 sm:space-y-gutter-xl">
+                {/* 16:4 Full-Width Editorial Occasion Banner */}
+                <div className="relative aspect-[16/7] sm:aspect-[16/5] md:aspect-[16/4] w-full rounded-xs overflow-hidden bg-surface-container border border-outline">
+                  <EditorialImage
+                    src={group.banner}
+                    alt={group.title}
+                    fill
+                    priority={group.id === "look-office"}
+                    sizes="100vw"
+                    className="object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/35 via-[35%] to-transparent p-4 sm:p-7 lg:p-8 flex flex-col justify-end items-center sm:items-start text-center sm:text-left">
+                    <span className="font-label text-[10px] sm:text-label-md uppercase tracking-widest text-surface/85">
                       {group.eyebrow}
                     </span>
-                    <h2 className="font-headline text-headline-lg text-deep-charcoal uppercase">
+                    <h2 className="font-headline text-[20px] leading-[1.2] sm:text-headline-lg text-surface uppercase mt-0.5 sm:mt-1">
                       {group.title}
                     </h2>
                   </div>
-                  <div className="lg:col-span-7 relative aspect-[21/7] rounded-xs overflow-hidden bg-surface-container">
-                    <Image
-                      src={group.banner}
-                      alt={group.title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 60vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover"
-                    />
-                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-gutter-lg">
                   {looks.map((look) => {
                     const total = look.items.reduce((s, i) => s + i.price, 0);
                     return (
@@ -138,37 +137,36 @@ export default function LookbookPage() {
                         onClick={() => setActiveLook(look)}
                       >
                         <div className="relative aspect-[3/4] bg-surface-container overflow-hidden">
-                          <Image
+                          <EditorialImage
                             src={look.img}
                             alt={look.title}
                             fill
-                            sizes="(max-width: 640px) 100vw, 25vw"
-                            referrerPolicy="no-referrer"
-                            className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
+                            sizes="(max-width: 640px) 50vw, 25vw"
+                            className="object-cover object-top transition-transform duration-image-hover group-hover:scale-[1.03]"
                           />
-                          <div className="absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-state-change">
+                          <div className="hidden sm:block absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-state-change">
                             <span className="block w-full bg-surface/95 text-deep-charcoal text-center py-2.5 rounded-xs font-label text-label-md uppercase tracking-widest">
                               MUA BỘ PHỐI ({look.items.length} MÓN)
                             </span>
                           </div>
                         </div>
-                        <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
+                        <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
                           <div>
-                            <span className="font-label text-[10px] uppercase tracking-widest text-primary block">
+                            <span className="font-label text-[9px] sm:text-[10px] uppercase tracking-widest text-primary block">
                               {look.occasion}
                             </span>
-                            <h3 className="font-headline text-headline-sm text-deep-charcoal mt-0.5">
+                            <h3 className="font-headline text-[16px] sm:text-headline-sm text-deep-charcoal mt-0.5 line-clamp-1 sm:line-clamp-none">
                               {look.title}
                             </h3>
-                            <p className="font-body text-body-sm text-on-surface-muted mt-1 line-clamp-2">
+                            <p className="font-body text-[12px] sm:text-body-sm text-on-surface-muted mt-1 line-clamp-2">
                               {look.desc}
                             </p>
                           </div>
-                          <div className="pt-2 border-t border-outline flex items-center justify-between">
-                            <span className="font-body text-body-md font-semibold text-primary tabular-nums">
+                          <div className="pt-2 border-t border-outline flex items-center justify-between gap-1">
+                            <span className="font-body text-body-sm sm:text-body-md font-semibold text-primary tabular-nums">
                               {formatVND(total)}
                             </span>
-                            <span className="font-label text-[11px] uppercase tracking-widest text-deep-charcoal">
+                            <span className="font-label text-[10px] sm:text-[11px] uppercase tracking-widest text-deep-charcoal shrink-0">
                               Chi tiết →
                             </span>
                           </div>
@@ -224,13 +222,12 @@ export default function LookbookPage() {
 
               <div className="flex-1 overflow-y-auto p-6 space-y-5">
                 <div className="relative aspect-[4/3] rounded-xs overflow-hidden bg-surface-container">
-                  <Image
+                  <EditorialImage
                     src={activeLook.img}
                     alt={activeLook.title}
                     fill
                     sizes="400px"
-                    referrerPolicy="no-referrer"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
                 <p className="font-body text-body-md text-on-surface-muted">{activeLook.desc}</p>
@@ -245,12 +242,11 @@ export default function LookbookPage() {
                       className="p-3 bg-surface border border-outline rounded-xs flex items-center gap-3"
                     >
                       <div className="relative w-16 h-20 rounded-xs overflow-hidden bg-surface-container shrink-0">
-                        <Image
+                        <EditorialImage
                           src={item.img}
                           alt={item.name}
                           fill
                           sizes="64px"
-                          referrerPolicy="no-referrer"
                           className="object-cover"
                         />
                       </div>

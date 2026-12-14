@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
+import EditorialImage from "@/components/EditorialImage";
 import { type QuickViewPayload, useStore } from "@/components/StoreProvider";
 import { cn } from "@/lib/utils";
 
@@ -38,12 +38,11 @@ function QuickViewContent({
       </button>
 
       <div className="relative aspect-[3/4] bg-surface-container">
-        <Image
+        <EditorialImage
           src={item.img}
           alt={item.name}
           fill
           sizes="(max-width: 768px) 100vw, 384px"
-          referrerPolicy="no-referrer"
           className="object-cover"
         />
       </div>

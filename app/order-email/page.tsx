@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
+import EditorialImage from "@/components/EditorialImage";
 import {
   AlertOctagon,
   Archive,
@@ -262,12 +262,11 @@ export default function OrderEmailPage() {
 
                 {/* Editorial Visual Banner */}
                 <div className="relative w-full h-[220px] overflow-hidden bg-soft-cream">
-                  <Image
+                  <EditorialImage
                     src={packagingImg}
                     alt="AURELLE Atelier Packaging"
                     fill
                     sizes="640px"
-                    referrerPolicy="no-referrer"
                     className="object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/45 to-deep-charcoal/5" />
@@ -358,12 +357,11 @@ export default function OrderEmailPage() {
                   {/* Item 1 */}
                   <div className="flex items-center gap-4 py-4 border-b border-soft-cream">
                     <div className="relative w-[68px] h-[90px] rounded-xs overflow-hidden bg-soft-cream shrink-0">
-                      <Image
+                      <EditorialImage
                         src={blazerImg}
                         alt="Blazer Lanh Trắng Ngà"
                         fill
                         sizes="68px"
-                        referrerPolicy="no-referrer"
                         className="object-cover"
                       />
                     </div>
@@ -381,12 +379,11 @@ export default function OrderEmailPage() {
                   {/* Item 2 */}
                   <div className="flex items-center gap-4 py-4 border-b border-outline">
                     <div className="relative w-[68px] h-[90px] rounded-xs overflow-hidden bg-soft-cream shrink-0">
-                      <Image
+                      <EditorialImage
                         src={dressImg}
                         alt="Đầm Lụa Ngọc Bích"
                         fill
                         sizes="68px"
-                        referrerPolicy="no-referrer"
                         className="object-cover"
                       />
                     </div>
