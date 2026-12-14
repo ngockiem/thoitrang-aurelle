@@ -33,6 +33,14 @@ export const metadata: Metadata = {
   title: "AURELLE — Modern Editorial Women's Fashion",
   description:
     "Modern editorial women's fashion storefront, catalog, lookbook, and checkout experience for AURELLE.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   keywords: [
     "AURELLE",
     "thời trang nữ thiết kế",
