@@ -596,7 +596,7 @@ export default function HomeView() {
             }
             heroTouchStartX.current = null;
           }}
-          className="relative w-full bg-soft-cream pt-16 sm:pt-20 overflow-hidden focus:outline-none"
+          className="relative w-full bg-soft-cream pt-2 lg:pt-0 overflow-hidden focus:outline-none"
         >
           <div className="max-w-[1440px] mx-auto relative min-h-[540px] md:min-h-[640px] lg:min-h-[700px]">
             {HERO_SLIDES.map((s, idx) => {

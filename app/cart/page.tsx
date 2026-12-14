@@ -33,7 +33,7 @@ export default function CartPage() {
     <div className="min-h-screen flex flex-col bg-warm-ivory overflow-x-clip">
       <SiteHeader />
 
-      <main className="flex-1 pt-16 sm:pt-20">
+      <main className="flex-1">
         <section className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-6 sm:py-gutter-xl lg:py-section-sm">
           <nav aria-label="Breadcrumb" className="font-label text-label-sm uppercase tracking-widest text-on-surface-muted mb-2.5 sm:mb-3">
             <Link href="/" className="hover:text-primary">

@@ -88,7 +88,7 @@ export default function CollectionsPage() {
     <div className="min-h-screen flex flex-col bg-warm-ivory">
       <SiteHeader />
 
-      <main className="flex-1 pt-16 sm:pt-20">
+      <main className="flex-1">
         {/* Campaign Hero */}
         <section className="relative bg-[#0B2920] text-on-primary overflow-hidden">
           {/* Desktop seamless emerald blend left-to-right */}

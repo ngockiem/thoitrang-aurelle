@@ -179,7 +179,7 @@ export default function CheckoutPage() {
     <div className="min-h-screen flex flex-col bg-warm-ivory overflow-x-clip">
       <SiteHeader />
 
-      <main className="flex-1 pt-16 sm:pt-20">
+      <main className="flex-1">
         <section className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-6 sm:py-gutter-xl lg:py-section-sm">
           {/* Header & Progress */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 border-b border-outline">

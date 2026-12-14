@@ -56,7 +56,7 @@ export default function LookbookPage() {
     <div className="min-h-screen flex flex-col bg-warm-ivory">
       <SiteHeader />
 
-      <main className="flex-1 pt-16 sm:pt-20">
+      <main className="flex-1">
         {/* Page Header */}
         <section className="border-b border-outline bg-soft-cream/70">
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-6 sm:py-gutter-xl text-center sm:text-left">

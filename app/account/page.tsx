@@ -181,7 +181,7 @@ function AccountWorkspace({ initialTab }: { initialTab: AccountTab }) {
     <div className="min-h-screen flex flex-col bg-background text-on-background overflow-x-clip">
       <SiteHeader />
 
-      <main id="top" className="flex-1 pt-16 sm:pt-20">
+      <main id="top" className="flex-1">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-6 sm:py-gutter-xl lg:py-section-sm space-y-6 sm:space-y-gutter-xl">
           {/* Member Identity Header Card */}
           <section className="bg-soft-cream border border-outline rounded-sm p-4 sm:p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-gutter-lg">
