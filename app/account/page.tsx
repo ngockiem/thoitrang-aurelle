@@ -1,10 +1,10 @@
 "use client";
 
 import React, { Suspense, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Heart, MapPin, ReceiptText, Trash2, User } from "lucide-react";
+import EditorialImage from "@/components/EditorialImage";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import LuxurySelect, { type LuxurySelectOption } from "@/components/LuxurySelect";
@@ -181,24 +181,24 @@ function AccountWorkspace({ initialTab }: { initialTab: AccountTab }) {
     <div className="min-h-screen flex flex-col bg-background text-on-background overflow-x-clip">
       <SiteHeader />
 
-      <main id="top" className="flex-1 pt-20">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-gutter-xl lg:py-section-sm space-y-gutter-xl">
+      <main id="top" className="flex-1 pt-16 sm:pt-20">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-6 sm:py-gutter-xl lg:py-section-sm space-y-6 sm:space-y-gutter-xl">
           {/* Member Identity Header Card */}
-          <section className="bg-soft-cream border border-outline rounded-sm p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
-            <div className="flex items-center gap-gutter-lg">
-              <div className="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-display text-headline-md shrink-0">
+          <section className="bg-soft-cream border border-outline rounded-sm p-4 sm:p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-gutter-lg">
+            <div className="flex items-center gap-3.5 sm:gap-gutter-lg">
+              <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-display text-[20px] sm:text-headline-md shrink-0">
                 {initials || "MC"}
               </div>
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h1 className="font-display text-headline-md text-deep-charcoal uppercase">
+              <div className="space-y-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                  <h1 className="font-display text-[20px] sm:text-headline-md text-deep-charcoal uppercase">
                     {profileName.toUpperCase()}
                   </h1>
-                  <span className="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-widest">
+                  <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-primary-container text-on-primary-container font-label text-[10px] sm:text-label-sm uppercase tracking-widest">
                     {user?.tier || "AURELLE PRIVÉ"} · HẠNG VÀNG
                   </span>
                 </div>
-                <p className="font-body text-body-sm text-on-surface-muted tabular-nums">
+                <p className="font-body text-[12px] sm:text-body-sm text-on-surface-muted tabular-nums break-all">
                   {profileEmail} &nbsp;·&nbsp; {profilePhone}
                 </p>
               </div>
@@ -365,16 +365,16 @@ function AccountWorkspace({ initialTab }: { initialTab: AccountTab }) {
                   {filteredOrders.map((order) => (
                     <article
                       key={order.id}
-                      className="bg-surface border border-outline rounded-sm p-gutter-xl space-y-gutter-lg"
+                      className="bg-surface border border-outline rounded-sm p-4 sm:p-gutter-xl space-y-4 sm:space-y-gutter-lg"
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-gutter-md border-b border-outline">
-                        <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pb-3 sm:pb-gutter-md border-b border-outline">
+                        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                           <span className="font-headline text-headline-sm text-deep-charcoal tabular-nums">
                             {order.id}
                           </span>
                           <span
                             className={cn(
-                              "px-3 py-1 rounded-full font-label text-label-sm uppercase tracking-widest",
+                              "px-2.5 sm:px-3 py-1 rounded-full font-label text-[10px] sm:text-label-sm uppercase tracking-widest",
                               order.badgeStyle
                             )}
                           >
@@ -386,17 +386,16 @@ function AccountWorkspace({ initialTab }: { initialTab: AccountTab }) {
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+                      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-gutter-lg items-center">
                         <div className="md:col-span-8 space-y-3">
                           {order.items.map((item) => (
-                            <div key={item.name} className="flex items-center gap-4">
+                            <div key={item.name} className="flex items-center gap-3.5 sm:gap-4">
                               <div className="relative w-14 aspect-[3/4] rounded-xs overflow-hidden bg-surface-container shrink-0">
-                                <Image
+                                <EditorialImage
                                   src={item.img}
                                   alt={item.name}
                                   fill
                                   sizes="56px"
-                                  referrerPolicy="no-referrer"
                                   className="object-cover"
                                 />
                               </div>
@@ -658,15 +657,14 @@ function AccountWorkspace({ initialTab }: { initialTab: AccountTab }) {
                       {wishlist.map((item) => (
                         <div
                           key={item.name}
-                          className="bg-surface border border-outline rounded-sm p-gutter-lg flex items-center gap-4"
+                          className="bg-surface border border-outline rounded-sm p-4 sm:p-gutter-lg flex items-center gap-4"
                         >
                           <div className="relative w-20 aspect-[3/4] rounded-xs overflow-hidden bg-surface-container shrink-0">
-                            <Image
+                            <EditorialImage
                               src={item.img}
                               alt={item.name}
                               fill
                               sizes="80px"
-                              referrerPolicy="no-referrer"
                               className="object-cover"
                             />
                           </div>

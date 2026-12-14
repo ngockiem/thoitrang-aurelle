@@ -2,8 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ChevronDown,
   Heart,
@@ -13,6 +13,7 @@ import {
   User,
   X,
 } from "lucide-react";
+import EditorialImage from "@/components/EditorialImage";
 import { PRODUCT_LIST } from "@/data/products";
 import { EDITORIAL_IMAGES } from "@/data/editorial";
 import { formatVND, cn } from "@/lib/utils";
@@ -78,10 +79,10 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
 
   const clothingPromoImg =
     EDITORIAL_IMAGES["Trang phục cắt may tinh xảo AURELLE"] ||
-    "/catalog-productdetail-imgs/tailored_linen_blazer_cover.webp";
+    "/images/static/collection_timeless_heritage.webp";
   const collectionsPromoImg =
     EDITORIAL_IMAGES["Nhịp Sống Đô Thị"] ||
-    "/catalog-productdetail-imgs/signature_wool_coat_front.webp";
+    "/images/static/collection_city_tailoring.webp";
 
   return (
     <header
@@ -93,22 +94,26 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
           : "bg-warm-ivory/95 backdrop-blur-md border-b border-outline"
       )}
     >
-      <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-page-margin h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-gutter-md">
         {/* Mobile Menu Trigger */}
         <button
           type="button"
-          onClick={() => setMobileOpen((v) => !v)}
+          onClick={() => {
+            setSearchOpen(false);
+            setMobileOpen((v) => !v);
+          }}
           aria-label="Mở menu điều hướng"
           aria-expanded={mobileOpen}
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-deep-charcoal"
+          className="lg:hidden inline-flex items-center justify-center w-9 h-9 text-deep-charcoal shrink-0 rounded-full hover:bg-surface-container/70 transition-colors"
         >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
 
         {/* Brand Logo */}
         <Link
           href="/"
-          className="font-display text-headline-md tracking-[0.22em] text-deep-charcoal uppercase whitespace-nowrap"
+          onClick={closeAllMenus}
+          className="font-display text-[21px] sm:text-headline-md tracking-[0.18em] sm:tracking-[0.22em] text-deep-charcoal uppercase whitespace-nowrap shrink-0"
         >
           AURELLE
         </Link>
@@ -192,88 +197,108 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
           <div className="relative">
             <button
               type="button"
-              onClick={() => setSearchOpen((v) => !v)}
+              onClick={() => {
+                setMobileOpen(false);
+                setSearchOpen((v) => !v);
+              }}
               aria-label="Tìm kiếm"
               aria-expanded={searchOpen}
               className="inline-flex items-center justify-center w-9 h-9 rounded-full text-deep-charcoal hover:text-primary hover:bg-surface-container transition-colors duration-state-change"
             >
-              <Search className="w-[19px] h-[19px]" aria-hidden="true" />
+              <Search className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" aria-hidden="true" />
             </button>
 
-            {searchOpen && (
-              <div className="absolute right-0 top-full mt-2 w-[320px] sm:w-[360px] bg-surface border border-outline rounded-md shadow-xl p-4 z-50">
-                <div className="flex items-center justify-between gap-2 border-b border-outline pb-2.5">
-                  <div className="flex items-center gap-2 flex-1">
-                    <Search className="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true" />
-                    <input
-                      type="search"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Tìm blazer, đầm lụa, len merino..."
-                      autoFocus
-                      className="w-full bg-transparent text-body-md text-deep-charcoal placeholder:text-on-surface-muted focus:outline-none border-0"
-                    />
-                  </div>
-                  <button
-                    type="button"
+            <AnimatePresence>
+              {searchOpen && (
+                <>
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18 }}
                     onClick={() => setSearchOpen(false)}
-                    aria-label="Đóng tìm kiếm"
-                    className="text-on-surface-muted hover:text-deep-charcoal"
+                    className="sm:hidden fixed inset-0 top-16 bg-deep-charcoal/30 backdrop-blur-[2px] z-40"
+                  />
+                  <motion.div
+                    initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="fixed left-4 right-4 top-[72px] sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[360px] bg-surface border border-outline rounded-md shadow-xl p-4 z-50"
                   >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <div className="mt-3 divide-y divide-outline max-h-[280px] overflow-y-auto">
-                  {searchResults.length === 0 ? (
-                    <p className="py-4 text-center font-body text-body-sm text-on-surface-muted">
-                      Không tìm thấy thiết kế phù hợp.
-                    </p>
-                  ) : (
-                    searchResults.map((p) => (
-                      <Link
-                        key={p.slug}
-                        href={`/products/${p.slug}`}
+                    <div className="flex items-center justify-between gap-2 border-b border-outline pb-2.5">
+                      <div className="flex items-center gap-2 flex-1 min-w-0">
+                        <Search className="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true" />
+                        <input
+                          type="search"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          placeholder="Tìm blazer, đầm lụa, len merino..."
+                          autoFocus
+                          className="w-full min-w-0 bg-transparent text-body-md text-deep-charcoal placeholder:text-on-surface-muted focus:outline-none border-0"
+                        />
+                      </div>
+                      <button
+                        type="button"
                         onClick={() => setSearchOpen(false)}
-                        className="py-2.5 flex items-center gap-3 text-left hover:bg-soft-cream transition-colors rounded-xs px-1"
+                        aria-label="Đóng tìm kiếm"
+                        className="text-on-surface-muted hover:text-deep-charcoal shrink-0 p-1"
                       >
-                        <div className="relative w-11 h-14 rounded-xs overflow-hidden border border-outline shrink-0 bg-surface-container">
-                          <Image
-                            src={p.cover}
-                            alt={p.name}
-                            fill
-                            sizes="44px"
-                            referrerPolicy="no-referrer"
-                            className="object-cover"
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="font-body text-body-sm font-medium text-deep-charcoal truncate">
-                            {p.name}
-                          </p>
-                          <p className="font-body text-[11px] text-on-surface-muted truncate">
-                            {p.materialShort}
-                          </p>
-                          <p className="font-body text-body-sm font-medium text-primary tabular-nums mt-0.5">
-                            {p.priceText}
-                          </p>
-                        </div>
-                      </Link>
-                    ))
-                  )}
-                </div>
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
 
-                <div className="pt-3 mt-2 border-t border-outline">
-                  <Link
-                    href="/catalog"
-                    onClick={() => setSearchOpen(false)}
-                    className="block text-center font-label text-label-md uppercase tracking-widest text-primary hover:underline"
-                  >
-                    Xem toàn bộ 12 thiết kế →
-                  </Link>
-                </div>
-              </div>
-            )}
+                    <div className="mt-3 divide-y divide-outline max-h-[52vh] sm:max-h-[280px] overflow-y-auto">
+                      {searchResults.length === 0 ? (
+                        <p className="py-4 text-center font-body text-body-sm text-on-surface-muted">
+                          Không tìm thấy thiết kế phù hợp.
+                        </p>
+                      ) : (
+                        searchResults.map((p) => (
+                          <Link
+                            key={p.slug}
+                            href={`/products/${p.slug}`}
+                            onClick={() => setSearchOpen(false)}
+                            className="py-2.5 flex items-center gap-3 text-left hover:bg-soft-cream transition-colors rounded-xs px-1"
+                          >
+                            <div className="relative w-11 h-14 rounded-xs overflow-hidden border border-outline shrink-0 bg-surface-container">
+                              <EditorialImage
+                                src={p.cover}
+                                alt={p.name}
+                                fill
+                                sizes="44px"
+                                className="object-cover"
+                              />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="font-body text-body-sm font-medium text-deep-charcoal truncate">
+                                {p.name}
+                              </p>
+                              <p className="font-body text-[11px] text-on-surface-muted truncate">
+                                {p.materialShort}
+                              </p>
+                              <p className="font-body text-body-sm font-medium text-primary tabular-nums mt-0.5">
+                                {p.priceText}
+                              </p>
+                            </div>
+                          </Link>
+                        ))
+                      )}
+                    </div>
+
+                    <div className="pt-3 mt-2 border-t border-outline">
+                      <Link
+                        href="/catalog"
+                        onClick={() => setSearchOpen(false)}
+                        className="block text-center font-label text-label-md uppercase tracking-widest text-primary hover:underline"
+                      >
+                        Xem toàn bộ 12 thiết kế →
+                      </Link>
+                    </div>
+                  </motion.div>
+                </>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Account */}
@@ -330,12 +355,11 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
                         className="py-3 flex items-center gap-3 hover:opacity-80 transition-opacity"
                       >
                         <div className="relative w-11 h-14 rounded-xs overflow-hidden border border-outline shrink-0 bg-surface-container">
-                          <Image
+                          <EditorialImage
                             src={item.img}
                             alt={item.name}
                             fill
                             sizes="44px"
-                            referrerPolicy="no-referrer"
                             className="object-cover"
                           />
                         </div>
@@ -404,12 +428,11 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
                     cart.map((item, idx) => (
                       <div key={`${item.name}-${idx}`} className="py-3 flex items-center gap-3">
                         <div className="relative w-12 h-16 rounded-xs overflow-hidden border border-outline shrink-0 bg-surface-container">
-                          <Image
+                          <EditorialImage
                             src={item.img}
                             alt={item.name}
                             fill
                             sizes="48px"
-                            referrerPolicy="no-referrer"
                             className="object-cover"
                           />
                         </div>
@@ -464,7 +487,7 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
           }}
           onMouseLeave={closeMegaMenuDelayed}
           onClick={closeAllMenus}
-          className="hidden lg:block absolute left-0 right-0 top-20 bg-warm-ivory border-b border-outline shadow-lg"
+          className="hidden lg:block absolute left-0 right-0 top-16 sm:top-20 bg-warm-ivory border-b border-outline shadow-lg"
         >
           {activeMega === "clothing" && (
             <div className="max-w-[1440px] mx-auto px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
@@ -554,12 +577,11 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
                   href="/catalog"
                   className="group block relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-container"
                 >
-                  <Image
+                  <EditorialImage
                     src={clothingPromoImg}
                     alt="Trang phục cắt may tinh xảo AURELLE"
                     fill
                     sizes="400px"
-                    referrerPolicy="no-referrer"
                     className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/70 via-deep-charcoal/20 to-transparent flex flex-col justify-end p-5">
@@ -614,6 +636,11 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
                       Cẩm Nang Phối Đồ
                     </Link>
                   </li>
+                  <li>
+                    <Link href="/order-tracking" className="mega-link">
+                      Tra Cứu Đơn Hàng
+                    </Link>
+                  </li>
                 </ul>
               </div>
               <div className="col-span-4">
@@ -621,12 +648,11 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
                   href="/collections#collection-city"
                   className="group block relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-container"
                 >
-                  <Image
+                  <EditorialImage
                     src={collectionsPromoImg}
                     alt="Bộ sưu tập Nhịp Sống Đô Thị"
                     fill
                     sizes="400px"
-                    referrerPolicy="no-referrer"
                     className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/70 via-deep-charcoal/20 to-transparent flex flex-col justify-end p-5">
@@ -644,53 +670,89 @@ export default function SiteHeader({ transparentOnTop = false }: SiteHeaderProps
         </div>
       )}
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden bg-warm-ivory border-t border-outline px-page-margin-mobile py-6 space-y-4">
-          <Link
-            href="/#new-arrivals"
-            onClick={() => setMobileOpen(false)}
-            className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1.5"
-          >
-            Hàng Mới Về
-          </Link>
-          <Link
-            href="/catalog"
-            onClick={() => setMobileOpen(false)}
-            className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1.5"
-          >
-            Trang Phục
-          </Link>
-          <Link
-            href="/collections"
-            onClick={() => setMobileOpen(false)}
-            className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1.5"
-          >
-            Bộ Sưu Tập
-          </Link>
-          <Link
-            href="/lookbook"
-            onClick={() => setMobileOpen(false)}
-            className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1.5"
-          >
-            Gợi Ý Phối Đồ
-          </Link>
-          <Link
-            href="/cart"
-            onClick={() => setMobileOpen(false)}
-            className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-1.5"
-          >
-            Giỏ Hàng ({cartCount})
-          </Link>
-          <Link
-            href={user ? "/account" : "/login"}
-            onClick={() => setMobileOpen(false)}
-            className="block font-label text-label-lg uppercase tracking-widest text-primary py-1.5"
-          >
-            {user ? `Tài Khoản (${user.name})` : "Đăng Nhập / Tài Khoản"}
-          </Link>
-        </div>
-      )}
+      {/* Mobile Drawer with Smooth Animation */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.24 }}
+              onClick={() => setMobileOpen(false)}
+              className="lg:hidden fixed inset-x-0 top-16 sm:top-20 bottom-0 bg-deep-charcoal/35 backdrop-blur-[2px] z-40"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -10, clipPath: "inset(0 0 100% 0)" }}
+              animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+              exit={{ opacity: 0, y: -8, clipPath: "inset(0 0 100% 0)" }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden fixed inset-x-0 top-16 sm:top-20 z-50 bg-warm-ivory border-t border-b border-outline px-4 py-5 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto"
+            >
+              <nav aria-label="Điều hướng di động" className="divide-y divide-outline/70">
+                <Link
+                  href="/#new-arrivals"
+                  onClick={() => setMobileOpen(false)}
+                  className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-3"
+                >
+                  Hàng Mới Về
+                </Link>
+                <Link
+                  href="/catalog"
+                  onClick={() => setMobileOpen(false)}
+                  className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-3"
+                >
+                  Trang Phục (12 Thiết Kế)
+                </Link>
+                <Link
+                  href="/collections"
+                  onClick={() => setMobileOpen(false)}
+                  className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-3"
+                >
+                  Bộ Sưu Tập 2026
+                </Link>
+                <Link
+                  href="/lookbook"
+                  onClick={() => setMobileOpen(false)}
+                  className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-3"
+                >
+                  Gợi Ý Phối Đồ
+                </Link>
+                <Link
+                  href="/#philosophy"
+                  onClick={() => setMobileOpen(false)}
+                  className="block font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-3"
+                >
+                  Triết Lý Thương Hiệu
+                </Link>
+                <Link
+                  href="/account?tab=wishlist"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-3"
+                >
+                  <span>Yêu Thích</span>
+                  <span className="tabular-nums text-primary">{wishlist.length}</span>
+                </Link>
+                <Link
+                  href="/cart"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between font-label text-label-lg uppercase tracking-widest text-deep-charcoal py-3"
+                >
+                  <span>Giỏ Hàng</span>
+                  <span className="tabular-nums text-primary">{cartCount}</span>
+                </Link>
+                <Link
+                  href={user ? "/account" : "/login"}
+                  onClick={() => setMobileOpen(false)}
+                  className="block font-label text-label-lg uppercase tracking-widest text-primary py-3"
+                >
+                  {user ? `Tài Khoản (${user.name})` : "Đăng Nhập / Tài Khoản"}
+                </Link>
+              </nav>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

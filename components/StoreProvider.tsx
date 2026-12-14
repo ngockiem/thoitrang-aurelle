@@ -130,11 +130,35 @@ function readLocalKey(key: string): string | null {
   }
 }
 
+function normalizeAssetPath(src: string, slug?: string): string {
+  if (!src) return slug && PRODUCTS[slug] ? PRODUCTS[slug].cover : "/images/products/ivory_linen_blazer_cover.webp";
+  if (src.startsWith("/catalog-productdetail-imgs/")) {
+    const file = src.slice("/catalog-productdetail-imgs/".length);
+    if (
+      file.startsWith("editorial_") ||
+      file.startsWith("collection_") ||
+      file.startsWith("category_") ||
+      file.startsWith("auth_")
+    ) {
+      return `/images/static/${file}`;
+    }
+    return `/images/products/${file}`;
+  }
+  if (src.startsWith("/images/editorial/") && slug && PRODUCTS[slug]) {
+    return PRODUCTS[slug].cover;
+  }
+  return src;
+}
+
 function parseCart(raw: string | null): CartItem[] {
   if (!raw) return DEFAULT_CART;
   try {
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : DEFAULT_CART;
+    if (!Array.isArray(parsed)) return DEFAULT_CART;
+    return parsed.map((item) => ({
+      ...item,
+      img: normalizeAssetPath(item.img, item.slug),
+    }));
   } catch {
     return DEFAULT_CART;
   }
@@ -144,7 +168,11 @@ function parseWishlist(raw: string | null): WishlistItem[] {
   if (!raw) return DEFAULT_WISHLIST;
   try {
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : DEFAULT_WISHLIST;
+    if (!Array.isArray(parsed)) return DEFAULT_WISHLIST;
+    return parsed.map((item) => ({
+      ...item,
+      img: normalizeAssetPath(item.img, item.slug),
+    }));
   } catch {
     return DEFAULT_WISHLIST;
   }

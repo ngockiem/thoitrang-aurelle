@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -18,9 +17,11 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
+import EditorialImage from "@/components/EditorialImage";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useStore } from "@/components/StoreProvider";
+import { EDITORIAL_IMAGES } from "@/data/editorial";
 import {
   DEFAULT_REVIEWS,
   PRODUCT_LIST,
@@ -125,9 +126,12 @@ function ProductDetailContent({ product }: { product: Product }) {
     const el = recTrackRef.current;
     if (!el) return;
     const max = Math.max(0, el.scrollWidth - el.clientWidth);
-    const step = Math.max(280, Math.round(el.clientWidth * 0.65));
+    const firstCard = el.querySelector("article") as HTMLElement | null;
+    const gap = typeof window !== "undefined" && window.innerWidth >= 640 ? 24 : 16;
+    const unitStep = firstCard ? firstCard.offsetWidth + gap : Math.max(240, el.clientWidth);
     const base = recTargetRef.current ?? el.scrollLeft;
-    const target = Math.min(max, Math.max(0, base + dir * step));
+    const snappedSlot = Math.round(base / unitStep) + dir;
+    const target = Math.min(max, Math.max(0, Math.round(snappedSlot * unitStep)));
     recTargetRef.current = target;
     el.scrollTo({ left: target, behavior: "smooth" });
     setRecCanPrev(target > 8);
@@ -206,10 +210,10 @@ function ProductDetailContent({ product }: { product: Product }) {
     <div className="min-h-screen flex flex-col bg-warm-ivory">
       <SiteHeader />
 
-      <main className="flex-1 pt-20 pb-20 lg:pb-0">
+      <main className="flex-1 pt-16 sm:pt-20 pb-20 lg:pb-0">
         {/* Breadcrumb & Prev/Next */}
         <section className="border-b border-outline bg-warm-ivory">
-          <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <nav aria-label="Breadcrumb" className="font-label text-label-sm uppercase tracking-widest text-on-surface-muted flex flex-wrap items-center gap-1.5">
               <Link href="/" className="hover:text-primary">
                 Trang Chủ
@@ -266,12 +270,11 @@ function ProductDetailContent({ product }: { product: Product }) {
                         : "border-outline opacity-75 hover:opacity-100"
                     )}
                   >
-                    <Image
+                    <EditorialImage
                       src={img.src}
                       alt={`${product.name} - ${img.label}`}
                       fill
                       sizes="100px"
-                      referrerPolicy="no-referrer"
                       className="object-cover"
                     />
                   </button>
@@ -291,13 +294,12 @@ function ProductDetailContent({ product }: { product: Product }) {
                         isActive ? "opacity-100 z-10 pointer-events-auto" : "opacity-0 z-0 pointer-events-none"
                       )}
                     >
-                      <Image
+                      <EditorialImage
                         src={img.src}
                         alt={`${product.name} - ${img.label}`}
                         fill
                         priority={idx === 0}
                         sizes="(max-width: 1024px) 100vw, 50vw"
-                        referrerPolicy="no-referrer"
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     </div>
@@ -345,7 +347,7 @@ function ProductDetailContent({ product }: { product: Product }) {
                 <span className="font-label text-label-md uppercase tracking-widest text-primary block">
                   {product.collectionLabel}
                 </span>
-                <h1 className="font-display text-headline-lg text-deep-charcoal">
+                <h1 className="font-display text-headline-lg-mobile sm:text-headline-lg text-deep-charcoal">
                   {product.name}
                 </h1>
                 <div className="flex items-center justify-between gap-4">
@@ -578,57 +580,79 @@ function ProductDetailContent({ product }: { product: Product }) {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-              {lookProducts.map((lp) => (
-                <article
-                  key={lp.slug}
-                  className="bg-surface border border-outline rounded-xs p-4 flex items-center gap-4 group"
-                >
-                  <Link
-                    href={`/products/${lp.slug}`}
-                    className="relative w-24 h-32 rounded-xs overflow-hidden bg-surface-container shrink-0"
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+              <Link
+                href="/lookbook"
+                className="lg:col-span-4 relative aspect-[3/4] lg:aspect-auto lg:min-h-[260px] rounded-xs overflow-hidden bg-surface-container border border-outline group block"
+              >
+                <EditorialImage
+                  src={EDITORIAL_IMAGES["Người mẫu Việt Nam trong bộ suit trắng ngà đơn sắc"]}
+                  alt="Gợi ý phối đồ đồng bộ AURELLE"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover object-top transition-transform duration-image-hover group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/25 via-[35%] to-transparent p-4 sm:p-5 flex flex-col justify-end">
+                  <span className="font-label text-[10px] uppercase tracking-widest text-surface/85">
+                    LOOKBOOK ATELIER
+                  </span>
+                  <span className="font-headline text-[18px] sm:text-headline-sm text-surface mt-0.5">
+                    Khám Phá Các Bản Phối Đồng Điệu →
+                  </span>
+                </div>
+              </Link>
+
+              <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg content-start">
+                {lookProducts.map((lp) => (
+                  <article
+                    key={lp.slug}
+                    className="bg-surface border border-outline rounded-xs p-4 flex items-center gap-4 group"
                   >
-                    <Image
-                      src={lp.cover}
-                      alt={lp.name}
-                      fill
-                      sizes="96px"
-                      referrerPolicy="no-referrer"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </Link>
-                  <div className="min-w-0 flex-1 space-y-1.5">
-                    <span className="font-label text-label-sm uppercase tracking-widest text-on-surface-muted block">
-                      {lp.categoryLabel}
-                    </span>
                     <Link
                       href={`/products/${lp.slug}`}
-                      className="font-body text-body-md font-medium text-deep-charcoal hover:text-primary block truncate"
+                      className="relative w-24 h-32 rounded-xs overflow-hidden bg-surface-container shrink-0"
                     >
-                      {lp.name}
+                      <EditorialImage
+                        src={lp.cover}
+                        alt={lp.name}
+                        fill
+                        sizes="96px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
                     </Link>
-                    <p className="font-body text-body-md text-primary font-semibold tabular-nums">
-                      {lp.priceText}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        addToCart({
-                          slug: lp.slug,
-                          name: lp.name,
-                          price: lp.price,
-                          img: lp.cover,
-                          meta: `Size ${lp.sizes[0]}`,
-                        });
-                        showToast(`Đã thêm ${lp.name} vào giỏ hàng.`);
-                      }}
-                      className="mt-1 inline-block font-label text-[11px] uppercase tracking-widest text-deep-charcoal border-b border-deep-charcoal hover:text-primary hover:border-primary"
-                    >
-                      + THÊM VÀO GIỎ
-                    </button>
-                  </div>
-                </article>
-              ))}
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <span className="font-label text-label-sm uppercase tracking-widest text-on-surface-muted block">
+                        {lp.categoryLabel}
+                      </span>
+                      <Link
+                        href={`/products/${lp.slug}`}
+                        className="font-body text-body-md font-medium text-deep-charcoal hover:text-primary block truncate"
+                      >
+                        {lp.name}
+                      </Link>
+                      <p className="font-body text-body-md text-primary font-semibold tabular-nums">
+                        {lp.priceText}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          addToCart({
+                            slug: lp.slug,
+                            name: lp.name,
+                            price: lp.price,
+                            img: lp.cover,
+                            meta: `Size ${lp.sizes[0]}`,
+                          });
+                          showToast(`Đã thêm ${lp.name} vào giỏ hàng.`);
+                        }}
+                        className="mt-1 inline-block font-label text-[11px] uppercase tracking-widest text-deep-charcoal border-b border-deep-charcoal hover:text-primary hover:border-primary"
+                      >
+                        + THÊM VÀO GIỎ
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -680,22 +704,24 @@ function ProductDetailContent({ product }: { product: Product }) {
             <div
               ref={recTrackRef}
               onScroll={handleRecScroll}
-              className="flex gap-gutter-lg overflow-x-auto no-scrollbar pb-2"
+              className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-2"
             >
               {relatedProducts.map((rp) => (
-                <article key={rp.slug} className="group shrink-0 w-[68%] sm:w-[42%] lg:w-[23%] flex flex-col">
-                  <div className="relative aspect-[3/4] rounded-xs overflow-hidden bg-surface-container mb-3">
-                    <Link href={`/products/${rp.slug}`} className="block w-full h-full">
-                      <Image
+                <article
+                  key={rp.slug}
+                  className="group shrink-0 snap-start w-[calc((100%-16px)/2)] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] flex flex-col"
+                >
+                  <div className="relative aspect-[3/4] rounded-xs overflow-hidden bg-surface-container mb-2.5 sm:mb-3">
+                    <Link href={`/products/${rp.slug}`} className="relative block w-full h-full">
+                      <EditorialImage
                         src={rp.cover}
                         alt={rp.name}
                         fill
-                        sizes="(max-width: 1024px) 45vw, 23vw"
-                        referrerPolicy="no-referrer"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
                       />
                     </Link>
-                    <div className="absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-state-change">
+                    <div className="hidden sm:block absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-state-change">
                       <button
                         type="button"
                         onClick={() => {
@@ -714,18 +740,18 @@ function ProductDetailContent({ product }: { product: Product }) {
                       </button>
                     </div>
                   </div>
-                  <div className="flex justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
                     <Link
                       href={`/products/${rp.slug}`}
-                      className="font-body text-body-md font-medium text-deep-charcoal hover:text-primary"
+                      className="font-body text-body-sm sm:text-body-md font-medium text-deep-charcoal hover:text-primary line-clamp-1 sm:line-clamp-none"
                     >
                       {rp.name}
                     </Link>
-                    <span className="font-body text-body-md text-deep-charcoal tabular-nums">
+                    <span className="font-body text-body-sm sm:text-body-md text-deep-charcoal tabular-nums shrink-0">
                       {rp.priceText}
                     </span>
                   </div>
-                  <p className="font-body text-body-sm text-on-surface-muted truncate mt-0.5">
+                  <p className="font-body text-[12px] sm:text-body-sm text-on-surface-muted truncate mt-0.5">
                     {rp.materialShort}
                   </p>
                 </article>
@@ -742,7 +768,7 @@ function ProductDetailContent({ product }: { product: Product }) {
                 <span className="font-label text-label-md uppercase tracking-widest text-primary block">
                   TRẢI NGHIỆM THỰC TẾ
                 </span>
-                <h2 className="font-headline text-headline-lg text-deep-charcoal uppercase">
+                <h2 className="font-headline text-[22px] leading-[1.25] sm:text-headline-lg text-deep-charcoal uppercase">
                   ĐÁNH GIÁ TỪ KHÁCH HÀNG.
                 </h2>
                 <div className="p-6 bg-warm-ivory border border-outline rounded-xs space-y-3">
@@ -816,24 +842,23 @@ function ProductDetailContent({ product }: { product: Product }) {
                 {recentProducts.length} THIẾT KẾ
               </span>
             </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-gutter-lg">
               {recentProducts.map((rp) => (
                 <Link
                   key={rp.slug}
                   href={`/products/${rp.slug}`}
-                  className="group flex items-center gap-3 bg-surface border border-outline rounded-xs p-2.5 hover:border-primary transition-colors"
+                  className="group flex items-center gap-3 bg-surface border border-outline rounded-xs p-2.5 hover:border-primary transition-colors min-w-0"
                 >
-                  <div className="relative w-16 h-20 rounded-xs overflow-hidden bg-surface-container shrink-0">
-                    <Image
+                  <div className="relative w-14 h-18 sm:w-16 sm:h-20 rounded-xs overflow-hidden bg-surface-container shrink-0">
+                    <EditorialImage
                       src={rp.cover}
                       alt={rp.name}
                       fill
                       sizes="64px"
-                      referrerPolicy="no-referrer"
                       className="object-cover"
                     />
                   </div>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="font-body text-body-sm font-medium text-deep-charcoal truncate group-hover:text-primary">
                       {rp.name}
                     </p>
@@ -873,11 +898,11 @@ function ProductDetailContent({ product }: { product: Product }) {
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Email của bạn..."
-                className="flex-1 md:w-72 px-4 py-3 bg-surface border border-outline rounded-xs font-body text-body-md"
+                className="flex-1 min-w-0 md:w-72 px-4 py-3 bg-surface border border-outline rounded-xs font-body text-body-md"
               />
               <button
                 type="submit"
-                className="px-6 py-3 bg-primary text-on-primary rounded-xs font-label text-label-md uppercase tracking-widest hover:bg-on-primary-container"
+                className="px-5 sm:px-6 py-3 bg-primary text-on-primary rounded-xs font-label text-label-md uppercase tracking-widest hover:bg-on-primary-container shrink-0 whitespace-nowrap"
               >
                 ĐĂNG KÝ
               </button>
@@ -887,19 +912,19 @@ function ProductDetailContent({ product }: { product: Product }) {
       </main>
 
       {/* Mobile Sticky Bottom Add Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-warm-ivory/95 backdrop-blur-md border-t border-outline px-4 py-3 flex items-center justify-between gap-4">
-        <div>
-          <p className="font-body text-body-sm font-medium text-deep-charcoal truncate max-w-[180px]">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-warm-ivory/95 backdrop-blur-md border-t border-outline px-4 py-2.5 flex items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="font-body text-[13px] font-medium text-deep-charcoal truncate">
             {product.name}
           </p>
-          <p className="font-body text-body-md font-semibold text-primary tabular-nums">
+          <p className="font-body text-[14px] font-semibold text-primary tabular-nums">
             {product.priceText}
           </p>
         </div>
         <button
           type="button"
           onClick={handleAddToBag}
-          className="px-6 py-3 bg-primary text-on-primary rounded-xs font-label text-label-md uppercase tracking-widest"
+          className="px-4 sm:px-6 py-2.5 sm:py-3 bg-primary text-on-primary rounded-xs font-label text-[11px] sm:text-label-md uppercase tracking-widest shrink-0 whitespace-nowrap"
         >
           THÊM VÀO GIỎ
         </button>
@@ -976,12 +1001,11 @@ function ProductDetailContent({ product }: { product: Product }) {
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-2xl aspect-[3/4] rounded-xs overflow-hidden bg-surface-container"
           >
-            <Image
+            <EditorialImage
               src={activeImage.src}
               alt={product.name}
               fill
               sizes="700px"
-              referrerPolicy="no-referrer"
               className="object-contain"
             />
             {galleryImages.length > 1 && (

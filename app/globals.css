@@ -54,23 +54,23 @@
   --text-display-xl: 72px;
   --text-display-xl--line-height: 76px;
   --text-display-xl--letter-spacing: -1.5px;
-  --text-display-xl-mobile: 32px;
-  --text-display-xl-mobile--line-height: 38px;
-  --text-display-xl-mobile--letter-spacing: -0.5px;
+  --text-display-xl-mobile: 28px;
+  --text-display-xl-mobile--line-height: 34px;
+  --text-display-xl-mobile--letter-spacing: -0.4px;
 
   --text-display-lg: 56px;
   --text-display-lg--line-height: 62px;
   --text-display-lg--letter-spacing: -1px;
-  --text-display-lg-mobile: 30px;
-  --text-display-lg-mobile--line-height: 36px;
-  --text-display-lg-mobile--letter-spacing: -0.4px;
+  --text-display-lg-mobile: 25px;
+  --text-display-lg-mobile--line-height: 31px;
+  --text-display-lg-mobile--letter-spacing: -0.3px;
 
   --text-headline-lg: 40px;
   --text-headline-lg--line-height: 46px;
   --text-headline-lg--letter-spacing: -0.5px;
-  --text-headline-lg-mobile: 28px;
-  --text-headline-lg-mobile--line-height: 34px;
-  --text-headline-lg-mobile--letter-spacing: -0.3px;
+  --text-headline-lg-mobile: 23px;
+  --text-headline-lg-mobile--line-height: 29px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
 
   --text-headline-md: 28px;
   --text-headline-md--line-height: 34px;
@@ -111,6 +111,30 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  overscroll-behavior-y: none;
+  scrollbar-width: thin;
+  scrollbar-color: #C9C5BC #F7F6F2;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F6F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #C9C5BC;
+  border-radius: 9999px;
+  border: 1.5px solid #F7F6F2;
+  transition: background-color 200ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #1B3B36;
 }
 
 .no-scrollbar::-webkit-scrollbar {

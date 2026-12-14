@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Eye, EyeOff, Smartphone, Truck, UserCircle2 } from "lucide-react";
+import EditorialImage from "@/components/EditorialImage";
 import { useStore } from "@/components/StoreProvider";
 import { EDITORIAL_IMAGES } from "@/data/editorial";
 import { cn } from "@/lib/utils";
@@ -49,30 +49,30 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-on-background overflow-x-clip">
-      {/* Focused Editorial Auth Header */}
+      {/* Focused Editorial Auth Header (Zero-clip mobile grid) */}
       <header className="sticky top-0 left-0 right-0 z-50 bg-warm-ivory border-b border-outline">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-page-margin h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-label text-label-md uppercase tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap"
+            className="justify-self-start inline-flex items-center gap-1 sm:gap-2 font-label text-[10px] sm:text-label-md uppercase tracking-[0.06em] sm:tracking-widest text-deep-charcoal hover:text-primary transition-colors whitespace-nowrap"
           >
-            <ArrowLeft className="w-[18px] h-[18px]" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Về Trang Chủ</span>
             <span className="sm:hidden">Trang Chủ</span>
           </Link>
 
           <Link
             href="/"
-            className="font-display text-headline-md tracking-widest text-deep-charcoal uppercase whitespace-nowrap"
+            className="font-display text-[19px] sm:text-headline-md tracking-[0.16em] sm:tracking-widest text-deep-charcoal uppercase whitespace-nowrap leading-none"
           >
             AURELLE
           </Link>
 
           <Link
             href="/order-tracking"
-            className="inline-flex items-center gap-1.5 font-label text-label-sm uppercase tracking-widest text-on-surface-muted hover:text-primary transition-colors whitespace-nowrap"
+            className="justify-self-end inline-flex items-center gap-1 sm:gap-1.5 font-label text-[10px] sm:text-label-sm uppercase tracking-[0.06em] sm:tracking-widest text-on-surface-muted hover:text-primary transition-colors whitespace-nowrap"
           >
-            <Truck className="w-[18px] h-[18px]" aria-hidden="true" />
+            <Truck className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Tra Cứu Đơn Hàng</span>
             <span className="sm:hidden">Đơn Hàng</span>
           </Link>
@@ -80,35 +80,37 @@ export default function LoginPage() {
       </header>
 
       {/* Main 12-Column Editorial Auth Split */}
-      <main id="top" className="flex-1 py-gutter-xl lg:py-section-sm">
+      <main id="top" className="flex-1 py-6 sm:py-gutter-xl lg:py-section-sm">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-gutter-xl items-stretch">
             {/* Left 6 Columns: Editorial Brand Visual */}
-            <section className="lg:col-span-6 relative rounded-sm overflow-hidden bg-soft-cream border border-outline min-h-80 lg:min-h-[680px]">
-              <Image
+            <section className="lg:col-span-6 relative rounded-sm overflow-hidden bg-soft-cream border border-outline min-h-[280px] sm:min-h-[360px] lg:min-h-[680px]">
+              <EditorialImage
                 src={editorialImg}
                 alt="Thiết kế áo khoác len, sơ mi lụa và hộp quà AURELLE"
                 fill
+                priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                referrerPolicy="no-referrer"
                 className="object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/25 to-transparent flex flex-col justify-end p-gutter-xl">
-                <span className="font-label text-label-md uppercase tracking-widest text-soft-cream mb-2">
-                  AURELLE PRIVÉ
-                </span>
-                <h2 className="font-display text-headline-lg-mobile lg:text-headline-lg text-surface uppercase text-balance">
-                  ĐẶC QUYỀN THÀNH VIÊN
-                </h2>
-                <p className="font-body text-body-md text-soft-cream mt-2 max-w-md text-pretty">
-                  Quản lý đơn hàng, số đo riêng và ưu đãi thành viên.
-                </p>
+              <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/90 via-deep-charcoal/25 to-transparent flex flex-col justify-end p-4 sm:p-gutter-xl">
+                <div className="max-w-md space-y-1 sm:space-y-1.5">
+                  <span className="font-label text-[10px] sm:text-label-md uppercase tracking-widest text-soft-cream block">
+                    AURELLE PRIVÉ
+                  </span>
+                  <h2 className="font-display text-[20px] leading-[1.2] sm:text-headline-lg-mobile lg:text-headline-lg text-surface uppercase text-balance">
+                    ĐẶC QUYỀN THÀNH VIÊN
+                  </h2>
+                  <p className="font-body text-[12px] sm:text-body-md text-soft-cream/95 line-clamp-2 sm:line-clamp-none">
+                    Quản lý đơn hàng, số đo riêng và ưu đãi thành viên.
+                  </p>
+                </div>
               </div>
             </section>
 
             {/* Right 6 Columns: Auth Form Card */}
             <section className="lg:col-span-6 flex items-center justify-center">
-              <div className="w-full max-w-lg bg-surface border border-outline rounded-sm p-gutter-xl space-y-gutter-xl">
+              <div className="w-full max-w-lg bg-surface border border-outline rounded-sm p-5 sm:p-gutter-xl space-y-6 sm:space-y-gutter-xl">
                 {/* Mode Tabs */}
                 <div className="grid grid-cols-2 border-b border-outline" role="tablist" aria-label="Chế độ tài khoản">
                   <button

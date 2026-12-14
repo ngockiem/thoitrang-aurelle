@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Check, Copy, User } from "lucide-react";
+import EditorialImage from "@/components/EditorialImage";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useStore } from "@/components/StoreProvider";
@@ -157,19 +157,19 @@ export default function OrderTrackingPage() {
     <div className="min-h-screen flex flex-col bg-background text-on-background overflow-x-clip">
       <SiteHeader />
 
-      <main id="top" className="flex-1 pt-20">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-gutter-xl lg:py-section-sm space-y-gutter-xl">
+      <main id="top" className="flex-1 pt-16 sm:pt-20">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin py-6 sm:py-gutter-xl lg:py-section-sm space-y-6 sm:space-y-gutter-xl">
           {/* Page Header & Lookup Bar */}
-          <section className="pb-gutter-xl border-b border-outline flex flex-col gap-gutter-lg">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <section className="pb-6 sm:pb-gutter-xl border-b border-outline flex flex-col gap-5 sm:gap-gutter-lg">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3.5 sm:gap-4">
               <div>
-                <span className="font-label text-label-md uppercase tracking-widest text-primary block mb-1.5">
+                <span className="font-label text-[11px] sm:text-label-md uppercase tracking-widest text-primary block mb-1.5">
                   TRA CỨU VẬN ĐƠN TRỰC TUYẾN
                 </span>
-                <h1 className="font-display text-headline-lg-mobile lg:text-headline-lg text-deep-charcoal uppercase text-balance">
+                <h1 className="font-display text-[24px] leading-[1.2] sm:text-headline-lg-mobile lg:text-headline-lg text-deep-charcoal uppercase text-balance">
                   THEO DÕI ĐƠN HÀNG
                 </h1>
-                <p className="font-body text-body-md text-on-surface-muted mt-2 max-w-2xl text-pretty">
+                <p className="font-body text-[14px] sm:text-body-md text-on-surface-muted mt-2 max-w-2xl text-pretty">
                   Nhập mã đơn hàng và số điện thoại hoặc email đặt hàng để kiểm tra hành trình giao nhận theo thời
                   gian thực.
                 </p>
@@ -265,8 +265,8 @@ export default function OrderTrackingPage() {
           </section>
 
           {/* Active Order Status Overview & 4-Stage Stepper */}
-          <section className="bg-surface border border-outline rounded-sm p-gutter-xl space-y-gutter-xl">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-lg border-b border-outline">
+          <section className="bg-surface border border-outline rounded-sm p-4 sm:p-gutter-xl space-y-6 sm:space-y-gutter-xl">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-4 sm:pb-gutter-lg border-b border-outline">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="font-headline text-headline-md text-deep-charcoal tabular-nums">
@@ -381,11 +381,11 @@ export default function OrderTrackingPage() {
           </section>
 
           {/* 12-Col Tracking Details */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-gutter-xl items-start">
             {/* Left 7 Columns: Carrier & Chronological Journey */}
-            <section className="lg:col-span-7 bg-surface border border-outline rounded-sm p-gutter-xl space-y-gutter-xl">
+            <section className="lg:col-span-7 bg-surface border border-outline rounded-sm p-4 sm:p-gutter-xl space-y-6 sm:space-y-gutter-xl">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-gutter-md border-b border-outline">
-                <h2 className="font-headline text-headline-md text-deep-charcoal uppercase">
+                <h2 className="font-headline text-[18px] sm:text-headline-md text-deep-charcoal uppercase">
                   Hành Trình Vận Đơn
                 </h2>
                 <div className="flex items-center gap-2 bg-soft-cream border border-outline rounded-xs px-3 py-1.5">
@@ -473,11 +473,11 @@ export default function OrderTrackingPage() {
             </section>
 
             {/* Right 5 Columns: Package Contents & Recipient Info */}
-            <aside className="lg:col-span-5 space-y-gutter-xl">
+            <aside className="lg:col-span-5 space-y-6 sm:space-y-gutter-xl">
               {/* Package Contents */}
-              <section className="bg-surface border border-outline rounded-sm p-gutter-xl space-y-gutter-lg">
-                <div className="flex items-center justify-between pb-gutter-md border-b border-outline">
-                  <h2 className="font-headline text-headline-md text-deep-charcoal uppercase">
+              <section className="bg-surface border border-outline rounded-sm p-4 sm:p-gutter-xl space-y-4 sm:space-y-gutter-lg">
+                <div className="flex items-center justify-between pb-3 sm:pb-gutter-md border-b border-outline">
+                  <h2 className="font-headline text-[18px] sm:text-headline-md text-deep-charcoal uppercase">
                     Chi Tiết Kiện Hàng
                   </h2>
                   <span className="font-label text-label-sm uppercase tracking-widest text-on-surface-muted tabular-nums">
@@ -487,14 +487,13 @@ export default function OrderTrackingPage() {
 
                 <div className="divide-y divide-outline">
                   {data.items.map((item, idx) => (
-                    <div key={`${item.name}-${idx}`} className="py-3 flex items-center gap-4">
-                      <div className="relative w-16 aspect-[3/4] rounded-xs overflow-hidden bg-surface-container shrink-0">
-                        <Image
+                    <div key={`${item.name}-${idx}`} className="py-3 flex items-center gap-3.5 sm:gap-4">
+                      <div className="relative w-14 sm:w-16 aspect-[3/4] rounded-xs overflow-hidden bg-surface-container shrink-0">
+                        <EditorialImage
                           src={item.img}
                           alt={item.name}
                           fill
                           sizes="64px"
-                          referrerPolicy="no-referrer"
                           className="object-cover"
                         />
                         <span className="absolute top-0 right-0 bg-primary text-on-primary font-label text-label-sm w-5 h-5 flex items-center justify-center rounded-bl-xs tabular-nums">
@@ -525,7 +524,7 @@ export default function OrderTrackingPage() {
               </section>
 
               {/* Recipient & Support */}
-              <section className="bg-soft-cream border border-outline rounded-sm p-gutter-xl space-y-gutter-lg">
+              <section className="bg-soft-cream border border-outline rounded-sm p-4 sm:p-gutter-xl space-y-4 sm:space-y-gutter-lg">
                 <div className="space-y-1.5">
                   <span className="font-label text-label-sm uppercase tracking-widest text-primary block">
                     Thông Tin Nhận Hàng

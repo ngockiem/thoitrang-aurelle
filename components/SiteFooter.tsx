@@ -73,6 +73,11 @@ export default function SiteFooter() {
                   Gợi Ý Phối Đồ
                 </Link>
               </li>
+              <li>
+                <Link href="/catalog" className="hover:text-primary transition-colors">
+                  Tất Cả Thiết Kế
+                </Link>
+              </li>
             </ul>
           </div>
 

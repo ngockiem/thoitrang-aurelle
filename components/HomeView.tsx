@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -15,6 +14,7 @@ import {
   Sparkles,
   Truck,
 } from "lucide-react";
+import EditorialImage from "@/components/EditorialImage";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useStore } from "@/components/StoreProvider";
@@ -60,8 +60,8 @@ const TRENDING_PRODUCTS = [
     priceText: "4.850.000₫",
     badge: "BÁN CHẠY",
     tab: "best",
-    img: "/catalog-productdetail-imgs/ivory_linen_blazer_cover.webp",
-    hoverImg: "/catalog-productdetail-imgs/ivory_linen_blazer_detail.webp",
+    img: "/images/products/ivory_linen_blazer_cover.webp",
+    hoverImg: "/images/products/ivory_linen_blazer_detail.webp",
     desc: "Cắt may tỉ mỉ từ vải lanh pha len thoáng nhẹ, nút sừng tự nhiên và ve áo sắc nét.",
     swatches: ["#F3EFE6", "#1A1715"],
   },
@@ -72,8 +72,8 @@ const TRENDING_PRODUCTS = [
     priceText: "6.900.000₫",
     badge: "MỚI",
     tab: "new",
-    img: "/catalog-productdetail-imgs/signature_wool_coat_cover.webp",
-    hoverImg: "/catalog-productdetail-imgs/signature_wool_coat_detail.webp",
+    img: "/images/products/signature_wool_coat_cover.webp",
+    hoverImg: "/images/products/signature_wool_coat_detail.webp",
     desc: "Áo khoác dạ len hai mặt khâu tay tỉ mỉ, giữ ấm nhẹ nhàng với đai thắt eo mềm mại.",
     swatches: ["#B98D57", "#1A1715", "#0D4A3A"],
   },
@@ -84,8 +84,8 @@ const TRENDING_PRODUCTS = [
     priceText: "2.850.000₫",
     originalPriceText: "3.100.000₫",
     tab: "clothing",
-    img: "/catalog-productdetail-imgs/pleated_wide_trouser_cover.webp",
-    hoverImg: "/catalog-productdetail-imgs/pleated_wide_trouser_detail.webp",
+    img: "/images/products/pleated_wide_trouser_cover.webp",
+    hoverImg: "/images/products/pleated_wide_trouser_detail.webp",
     desc: "Quần cạp cao xếp ly đôi tạo hiệu ứng kéo dài đôi chân, chất liệu thoáng nhẹ.",
     swatches: ["#6F7378", "#1A1715"],
   },
@@ -97,8 +97,8 @@ const TRENDING_PRODUCTS = [
     originalPriceText: "4.600.000₫",
     badge: "BÁN CHẠY",
     tab: "best",
-    img: "/catalog-productdetail-imgs/emerald_silk_dress_cover.webp",
-    hoverImg: "/catalog-productdetail-imgs/emerald_silk_dress_detail.webp",
+    img: "/images/products/emerald_silk_dress_cover.webp",
+    hoverImg: "/images/products/emerald_silk_dress_detail.webp",
     desc: "100% lụa tơ tằm cắt chéo canh vải rủ tự nhiên, tôn đường nét thanh mảnh.",
     swatches: ["#0D4A3A", "#EDE4D3"],
   },
@@ -109,8 +109,8 @@ const TRENDING_PRODUCTS = [
     priceText: "8.500.000₫",
     badge: "BÁN CHẠY",
     tab: "accessories",
-    img: "/catalog-productdetail-imgs/atelier_calfskin_bag_cover.webp",
-    hoverImg: "/catalog-productdetail-imgs/atelier_calfskin_bag_detail.webp",
+    img: "/images/products/atelier_calfskin_bag_cover.webp",
+    hoverImg: "/images/products/atelier_calfskin_bag_detail.webp",
     desc: "Da bê nguyên tấm Ý chế tác thủ công, sơn cạnh tỉ mỉ và khóa đồng tinh giản.",
     swatches: ["#422B21", "#9B5B32"],
   },
@@ -121,8 +121,8 @@ const TRENDING_PRODUCTS = [
     priceText: "5.900.000₫",
     badge: "MỚI",
     tab: "new",
-    img: "/catalog-productdetail-imgs/slate_trench_coat_cover.webp",
-    hoverImg: "/catalog-productdetail-imgs/slate_trench_coat_detail.webp",
+    img: "/images/products/slate_trench_coat_cover.webp",
+    hoverImg: "/images/products/slate_trench_coat_detail.webp",
     desc: "Thiết kế trench coat cổ điển với đường cắt raglan linh hoạt cho ngày giao mùa.",
     swatches: ["#5B646D", "#B98D57"],
   },
@@ -133,8 +133,8 @@ const TRENDING_PRODUCTS = [
     priceText: "5.150.000₫",
     badge: "MỚI",
     tab: "new",
-    img: "/catalog-productdetail-imgs/tailored_linen_blazer_cover.webp",
-    hoverImg: "/catalog-productdetail-imgs/tailored_linen_blazer_detail.webp",
+    img: "/images/products/tailored_linen_blazer_cover.webp",
+    hoverImg: "/images/products/tailored_linen_blazer_detail.webp",
     desc: "Blazer hai hàng khuy chiết eo nhẹ từ linen Pháp pha len Merino hạn chế nhăn.",
     swatches: ["#F6F4EF", "#3E2B23"],
   },
@@ -145,8 +145,8 @@ const TRENDING_PRODUCTS = [
     priceText: "4.650.000₫",
     badge: "BÁN CHẠY",
     tab: "best",
-    img: "/catalog-productdetail-imgs/draped_silk_midi_dress_cover.webp",
-    hoverImg: "/catalog-productdetail-imgs/draped_silk_midi_dress_detail.webp",
+    img: "/images/products/draped_silk_midi_dress_cover.webp",
+    hoverImg: "/images/products/draped_silk_midi_dress_detail.webp",
     desc: "Lụa satin cao cấp 25 Momme xếp nếp eo thủ công tôn đường cong thanh lịch.",
     swatches: ["#F3EFE6", "#8D847B"],
   },
@@ -200,7 +200,9 @@ const HOME_FAQS = [
 const SHOP_BY_LOOKS = [
   {
     id: "look-1",
-    title: "01 — CÔNG SỞ THANH LỊCH",
+    num: "01",
+    href: "/lookbook#look-office",
+    title: "CÔNG SỞ THANH LỊCH",
     subtitle: "Blazer lanh, quần âu suông, túi da bê.",
     total: 16200000,
     img: EDITORIAL_IMAGES["01 Công Sở Kiến Trúc"],
@@ -227,7 +229,9 @@ const SHOP_BY_LOOKS = [
   },
   {
     id: "look-2",
-    title: "02 — DẠO PHỐ TINH TẾ",
+    num: "02",
+    href: "/lookbook#look-street",
+    title: "DẠO PHỐ TINH TẾ",
     subtitle: "Trench coat xám đá, quần âu ống suông.",
     total: 8750000,
     img: EDITORIAL_IMAGES["02 Dạo Phố Tinh Tế"],
@@ -248,7 +252,9 @@ const SHOP_BY_LOOKS = [
   },
   {
     id: "look-3",
-    title: "03 — HỌP MẶT CUỐI TUẦN",
+    num: "03",
+    href: "/lookbook#look-gathering",
+    title: "HỌP MẶT CUỐI TUẦN",
     subtitle: "Len cổ lọ Merino, blazer lanh, túi da bê.",
     total: 16500000,
     img: EDITORIAL_IMAGES["03 Họp Mặt & Cuối Tuần"],
@@ -275,7 +281,9 @@ const SHOP_BY_LOOKS = [
   },
   {
     id: "look-4",
-    title: "04 — DẠ TIỆC TỐI GIẢN",
+    num: "04",
+    href: "/lookbook#look-evening",
+    title: "DẠ TIỆC TỐI GIẢN",
     subtitle: "Đầm lụa ngọc bích cắt xéo & túi xách da.",
     total: 12700000,
     img: EDITORIAL_IMAGES["04 Dạ Tiệc Tối Giản"],
@@ -302,56 +310,56 @@ const NEW_ARRIVALS = [
     name: "Áo Khoác Trench Minh Thư",
     sub: "Gabardine Cotton Xám Đá",
     price: 5900000,
-    img: "/catalog-productdetail-imgs/slate_trench_coat_cover.webp",
+    img: "/images/products/slate_trench_coat_cover.webp",
   },
   {
     slug: "organic-poplin-shirt",
     name: "Áo Sơ Mi Poplin Hữu Cơ",
     sub: "Cotton Trắng Ngà",
     price: 2350000,
-    img: "/catalog-productdetail-imgs/organic_poplin_shirt_cover.webp",
+    img: "/images/products/organic_poplin_shirt_cover.webp",
   },
   {
     slug: "merino-turtleneck-knit",
     name: "Áo Len Cổ Lọ Merino",
     sub: "Len Merino Màu Yến Mạch",
     price: 3150000,
-    img: "/catalog-productdetail-imgs/merino_turtleneck_knit_cover.webp",
+    img: "/images/products/merino_turtleneck_knit_cover.webp",
   },
   {
     slug: "tailored-linen-blazer",
     name: "Áo Khoác Linen Cắt May",
     sub: "Linen Pha Len Trắng Sứ",
     price: 5150000,
-    img: "/catalog-productdetail-imgs/tailored_linen_blazer_cover.webp",
+    img: "/images/products/tailored_linen_blazer_cover.webp",
   },
   {
     slug: "emerald-silk-dress",
     name: "Đầm Lụa Ngọc Bích",
     sub: "Lụa Tơ Tằm Xanh Ngọc Bích",
     price: 4200000,
-    img: "/catalog-productdetail-imgs/emerald_silk_dress_cover.webp",
+    img: "/images/products/emerald_silk_dress_cover.webp",
   },
   {
     slug: "pleated-wide-trouser",
     name: "Quần Âu Ống Suông Xếp Ly",
     sub: "Len Lụa Pha Xám Đá",
     price: 2850000,
-    img: "/catalog-productdetail-imgs/pleated_wide_trouser_cover.webp",
+    img: "/images/products/pleated_wide_trouser_cover.webp",
   },
   {
     slug: "cashmere-black-coat",
     name: "Áo Khoác Dạ Cashmere Đen",
     sub: "Merino & Cashmere Đen Tuyền",
     price: 7400000,
-    img: "/catalog-productdetail-imgs/cashmere_black_coat_cover.webp",
+    img: "/images/products/cashmere_black_coat_cover.webp",
   },
   {
     slug: "draped-silk-midi-dress",
     name: "Đầm Midi Lụa Xếp Nếp",
     sub: "Lụa Satin Trắng Ngà",
     price: 4650000,
-    img: "/catalog-productdetail-imgs/draped_silk_midi_dress_cover.webp",
+    img: "/images/products/draped_silk_midi_dress_cover.webp",
   },
 ];
 
@@ -361,84 +369,84 @@ const TYPE_PRODUCTS = [
     name: "Áo Khoác Dạ Dáng Suông Signature",
     type: "coat",
     price: 6900000,
-    img: "/catalog-productdetail-imgs/signature_wool_coat_front.webp",
+    img: "/images/products/signature_wool_coat_front.webp",
   },
   {
     slug: "slate-trench-coat",
     name: "Áo Khoác Trench Minh Thư",
     type: "coat",
     price: 5900000,
-    img: "/catalog-productdetail-imgs/slate_trench_coat_front.webp",
+    img: "/images/products/slate_trench_coat_front.webp",
   },
   {
     slug: "cashmere-black-coat",
     name: "Áo Khoác Dạ Cashmere Đen",
     type: "coat",
     price: 7400000,
-    img: "/catalog-productdetail-imgs/cashmere_black_coat_front.webp",
+    img: "/images/products/cashmere_black_coat_front.webp",
   },
   {
     slug: "ivory-linen-blazer",
     name: "Blazer Lanh Trắng Ngà",
     type: "blazer",
     price: 4850000,
-    img: "/catalog-productdetail-imgs/ivory_linen_blazer_front.webp",
+    img: "/images/products/ivory_linen_blazer_front.webp",
   },
   {
     slug: "tailored-linen-blazer",
     name: "Áo Khoác Linen Cắt May",
     type: "blazer",
     price: 5150000,
-    img: "/catalog-productdetail-imgs/tailored_linen_blazer_front.webp",
+    img: "/images/products/tailored_linen_blazer_front.webp",
   },
   {
     slug: "organic-poplin-shirt",
     name: "Áo Sơ Mi Poplin Hữu Cơ",
     type: "shirt",
     price: 2350000,
-    img: "/catalog-productdetail-imgs/organic_poplin_shirt_front.webp",
+    img: "/images/products/organic_poplin_shirt_front.webp",
   },
   {
     slug: "merino-turtleneck-knit",
     name: "Áo Len Cổ Lọ Merino",
     type: "shirt",
     price: 3150000,
-    img: "/catalog-productdetail-imgs/merino_turtleneck_knit_front.webp",
+    img: "/images/products/merino_turtleneck_knit_front.webp",
   },
   {
     slug: "pleated-wide-trouser",
     name: "Quần Âu Ống Suông Xếp Ly",
     type: "trouser",
     price: 2850000,
-    img: "/catalog-productdetail-imgs/pleated_wide_trouser_front.webp",
+    img: "/images/products/pleated_wide_trouser_front.webp",
   },
   {
     slug: "high-waist-tailored-trouser",
     name: "Quần Âu Cạp Cao Thanh Lịch",
     type: "trouser",
     price: 2650000,
-    img: "/catalog-productdetail-imgs/high_waist_tailored_trouser_front.webp",
+    img: "/images/products/high_waist_tailored_trouser_front.webp",
   },
   {
     slug: "emerald-silk-dress",
     name: "Đầm Lụa Ngọc Bích",
     type: "dress",
     price: 4200000,
-    img: "/catalog-productdetail-imgs/emerald_silk_dress_front.webp",
+    img: "/images/products/emerald_silk_dress_front.webp",
   },
   {
     slug: "draped-silk-midi-dress",
     name: "Đầm Midi Lụa Xếp Nếp",
     type: "dress",
     price: 4650000,
-    img: "/catalog-productdetail-imgs/draped_silk_midi_dress_front.webp",
+    img: "/images/products/draped_silk_midi_dress_front.webp",
   },
   {
     slug: "atelier-calfskin-bag",
     name: "Túi Da Bê Thủ Công Atelier",
     type: "bag",
     price: 8500000,
-    img: "/catalog-productdetail-imgs/atelier_calfskin_bag_front.webp",
+    img: "/images/products/atelier_calfskin_bag_front.webp",
   },
 ];
 
@@ -534,9 +542,12 @@ export default function HomeView() {
     const el = arrivalsRef.current;
     if (!el) return;
     const max = Math.max(0, el.scrollWidth - el.clientWidth);
-    const step = Math.max(280, Math.round(el.clientWidth * 0.65));
+    const firstCard = el.querySelector("article") as HTMLElement | null;
+    const gap = typeof window !== "undefined" && window.innerWidth >= 640 ? 24 : 16;
+    const unitStep = firstCard ? firstCard.offsetWidth + gap : Math.max(240, el.clientWidth);
     const base = arrivalsTargetRef.current ?? el.scrollLeft;
-    const target = Math.min(max, Math.max(0, base + dir * step));
+    const snappedSlot = Math.round(base / unitStep) + dir;
+    const target = Math.min(max, Math.max(0, Math.round(snappedSlot * unitStep)));
     arrivalsTargetRef.current = target;
     el.scrollTo({ left: target, behavior: "smooth" });
     const ratio = max > 0 ? target / max : 1;
@@ -585,9 +596,9 @@ export default function HomeView() {
             }
             heroTouchStartX.current = null;
           }}
-          className="relative w-full bg-soft-cream pt-20 overflow-hidden focus:outline-none"
+          className="relative w-full bg-soft-cream pt-16 sm:pt-20 overflow-hidden focus:outline-none"
         >
-          <div className="max-w-[1440px] mx-auto relative min-h-[620px] md:min-h-[680px] lg:min-h-[700px]">
+          <div className="max-w-[1440px] mx-auto relative min-h-[540px] md:min-h-[640px] lg:min-h-[700px]">
             {HERO_SLIDES.map((s, idx) => {
               const isActive = idx === heroIdx;
               return (
@@ -601,38 +612,37 @@ export default function HomeView() {
                       : "absolute inset-0 opacity-0 translate-x-3 z-0 pointer-events-none"
                   )}
                 >
-                  <div className="lg:col-span-5 z-10 bg-soft-cream px-page-margin-mobile md:px-page-margin pt-gutter-lg pb-24 lg:py-0 order-2 lg:order-1">
-                    <p className="font-label text-label-lg uppercase tracking-widest text-primary mb-gutter-md">
+                  <div className="lg:col-span-5 z-10 bg-soft-cream px-page-margin-mobile md:px-page-margin pt-5 pb-20 lg:py-0 order-2 lg:order-1 text-center lg:text-left flex flex-col items-center lg:items-start">
+                    <p className="font-label text-label-md sm:text-label-lg uppercase tracking-widest text-primary mb-2.5 sm:mb-gutter-md">
                       {s.eyebrow}
                     </p>
                     {idx === 0 ? (
-                      <h1 className="font-display text-display-xl-mobile lg:text-display-xl text-deep-charcoal uppercase text-balance mb-gutter-md">
+                      <h1 className="font-display text-display-xl-mobile lg:text-display-xl text-deep-charcoal uppercase text-balance mb-3 sm:mb-gutter-md">
                         {s.title}
                       </h1>
                     ) : (
-                      <h2 className="font-display text-display-xl-mobile lg:text-display-xl text-deep-charcoal uppercase text-balance mb-gutter-md">
+                      <h2 className="font-display text-display-xl-mobile lg:text-display-xl text-deep-charcoal uppercase text-balance mb-3 sm:mb-gutter-md">
                         {s.title}
                       </h2>
                     )}
-                    <p className="font-body text-body-lg text-on-surface-muted max-w-md mb-gutter-xl text-pretty">
+                    <p className="font-body text-body-md sm:text-body-lg text-on-surface-muted max-w-md mx-auto lg:mx-0 mb-5 sm:mb-gutter-xl text-pretty">
                       {s.desc}
                     </p>
                     <Link
                       href={s.href}
                       tabIndex={isActive ? 0 : -1}
-                      className="inline-flex items-center justify-center px-gutter-xl py-3.5 bg-primary text-on-primary rounded-xs uppercase font-label text-label-lg tracking-widest transition-all duration-300 hover:bg-on-primary-container hover:-translate-y-0.5"
+                      className="inline-flex items-center justify-center px-6 sm:px-gutter-xl py-3 sm:py-3.5 bg-primary text-on-primary rounded-xs uppercase font-label text-label-md sm:text-label-lg tracking-widest transition-all duration-300 hover:bg-on-primary-container hover:-translate-y-0.5"
                     >
                       {s.cta}
                     </Link>
                   </div>
-                  <div className="lg:col-span-7 h-[340px] md:h-[440px] lg:h-[700px] order-1 lg:order-2 relative overflow-hidden bg-surface-container">
-                    <Image
+                  <div className="lg:col-span-7 h-[320px] sm:h-[420px] lg:h-[700px] order-1 lg:order-2 relative overflow-hidden bg-surface-container">
+                    <EditorialImage
                       src={s.img}
                       alt={s.alt}
                       fill
                       priority={idx === 0}
                       sizes="(max-width: 1024px) 100vw, 60vw"
-                      referrerPolicy="no-referrer"
                       className="object-cover object-top"
                     />
                   </div>
@@ -641,7 +651,7 @@ export default function HomeView() {
             })}
 
             {/* Hero Controls */}
-            <div className="absolute bottom-6 left-page-margin-mobile md:left-page-margin z-30 flex items-center gap-gutter-lg">
+            <div className="absolute bottom-5 sm:bottom-6 inset-x-0 lg:inset-x-auto lg:left-page-margin z-30 flex items-center justify-center lg:justify-start gap-gutter-lg px-page-margin-mobile lg:px-0">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -712,12 +722,11 @@ export default function HomeView() {
               >
                 <div className="flex items-center gap-3">
                   <div className="relative w-10 h-12 rounded-xs overflow-hidden shrink-0 bg-surface-container">
-                    <Image
+                    <EditorialImage
                       src={EDITORIAL_IMAGES["Công Sở"]}
                       alt="Công Sở"
                       fill
                       sizes="40px"
-                      referrerPolicy="no-referrer"
                       className="object-cover"
                     />
                   </div>
@@ -725,7 +734,7 @@ export default function HomeView() {
                     <span className="block font-label text-label-sm uppercase tracking-widest text-on-surface-muted">
                       02
                     </span>
-                    <span className="font-headline text-headline-sm text-deep-charcoal group-hover:text-primary transition-colors">
+                    <span className="font-headline text-[18px] sm:text-headline-sm text-deep-charcoal group-hover:text-primary transition-colors">
                       Công Sở
                     </span>
                   </div>
@@ -738,12 +747,11 @@ export default function HomeView() {
               >
                 <div className="flex items-center gap-3">
                   <div className="relative w-10 h-12 rounded-xs overflow-hidden shrink-0 bg-surface-container">
-                    <Image
+                    <EditorialImage
                       src={EDITORIAL_IMAGES["Áo Khoác"]}
                       alt="Áo Khoác"
                       fill
                       sizes="40px"
-                      referrerPolicy="no-referrer"
                       className="object-cover"
                     />
                   </div>
@@ -751,7 +759,7 @@ export default function HomeView() {
                     <span className="block font-label text-label-sm uppercase tracking-widest text-on-surface-muted">
                       03
                     </span>
-                    <span className="font-headline text-headline-sm text-deep-charcoal group-hover:text-primary transition-colors">
+                    <span className="font-headline text-[18px] sm:text-headline-sm text-deep-charcoal group-hover:text-primary transition-colors">
                       Áo Khoác
                     </span>
                   </div>
@@ -766,7 +774,7 @@ export default function HomeView() {
                   <span className="block font-label text-label-sm uppercase tracking-widest text-on-surface-muted">
                     04
                   </span>
-                  <span className="font-headline text-headline-sm text-deep-charcoal group-hover:text-primary transition-colors">
+                  <span className="font-headline text-[18px] sm:text-headline-sm text-deep-charcoal group-hover:text-primary transition-colors">
                     Áo &amp; Sơ Mi
                   </span>
                 </div>
@@ -781,7 +789,7 @@ export default function HomeView() {
                   <span className="block font-label text-label-sm uppercase tracking-widest text-on-surface-muted">
                     05
                   </span>
-                  <span className="font-headline text-headline-sm text-deep-charcoal group-hover:text-primary transition-colors">
+                  <span className="font-headline text-[18px] sm:text-headline-sm text-deep-charcoal group-hover:text-primary transition-colors">
                     Quần Âu
                   </span>
                 </div>
@@ -794,12 +802,11 @@ export default function HomeView() {
               >
                 <div className="flex items-center gap-3">
                   <div className="relative w-10 h-12 rounded-xs overflow-hidden shrink-0 bg-surface-container">
-                    <Image
+                    <EditorialImage
                       src={EDITORIAL_IMAGES["Đầm Lụa"]}
                       alt="Đầm Lụa"
                       fill
                       sizes="40px"
-                      referrerPolicy="no-referrer"
                       className="object-cover"
                     />
                   </div>
@@ -807,7 +814,7 @@ export default function HomeView() {
                     <span className="block font-label text-label-sm uppercase tracking-widest text-on-surface-muted">
                       06
                     </span>
-                    <span className="font-headline text-headline-sm text-deep-charcoal group-hover:text-primary transition-colors">
+                    <span className="font-headline text-[18px] sm:text-headline-sm text-deep-charcoal group-hover:text-primary transition-colors">
                       Đầm Lụa
                     </span>
                   </div>
@@ -820,7 +827,7 @@ export default function HomeView() {
         {/* SECTION 03 — TRENDING NOW / BEST SELLERS */}
         <section id="trending-now" className="bg-warm-ivory py-section-sm lg:py-section-lg">
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl text-center md:text-left">
               <div>
                 <span className="font-label text-label-md uppercase tracking-widest text-primary block mb-2">
                   XU HƯỚNG
@@ -832,7 +839,7 @@ export default function HomeView() {
                   Những món đồ cơ bản vượt thời gian, được tuyển chọn cho tủ đồ hằng ngày của bạn.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Lọc thiết kế được yêu thích">
+              <div className="flex flex-wrap justify-center md:justify-start gap-2" role="tablist" aria-label="Lọc thiết kế được yêu thích">
                 {[
                   { key: "all", label: "Tất Cả" },
                   { key: "best", label: "Bán Chạy" },
@@ -859,27 +866,26 @@ export default function HomeView() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-gutter-lg">
               {filteredTrending.map((item) => {
                 const wished = isWishlisted(item.name);
                 return (
                   <article key={`${trendingTab}-${item.slug}`} className="group flex flex-col">
-                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface-container rounded-xs mb-3">
-                      <Link href={`/products/${item.slug}`} className="block w-full h-full">
-                        <Image
+                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface-container rounded-xs mb-2.5 sm:mb-3">
+                      <Link href={`/products/${item.slug}`} className="relative block w-full h-full">
+                        <EditorialImage
                           src={item.img}
                           alt={item.name}
                           fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 17vw"
-                          referrerPolicy="no-referrer"
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                           className="object-cover transition-all duration-image-hover group-hover:scale-[1.03] group-hover:opacity-0"
                         />
-                        <Image
+                        <EditorialImage
                           src={item.hoverImg}
                           alt={`${item.name} - chi tiết`}
                           fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 17vw"
-                          referrerPolicy="no-referrer"
+                          disableFade
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                           className="object-cover opacity-0 transition-all duration-image-hover group-hover:opacity-100 group-hover:scale-[1.03]"
                         />
                       </Link>
@@ -945,19 +951,19 @@ export default function HomeView() {
                       </div>
                     </div>
 
-                    <div className="flex justify-between gap-2">
+                    <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
                       <Link
                         href={`/products/${item.slug}`}
-                        className="font-body text-body-md font-medium text-deep-charcoal hover:text-primary transition-colors"
+                        className="font-body text-body-sm sm:text-body-md font-medium text-deep-charcoal hover:text-primary transition-colors line-clamp-1 sm:line-clamp-none"
                       >
                         {item.name}
                       </Link>
-                      <span className="font-body text-body-md text-deep-charcoal tabular-nums">
+                      <span className="font-body text-body-sm sm:text-body-md text-deep-charcoal tabular-nums shrink-0">
                         {item.priceText}
                       </span>
                     </div>
                     {item.originalPriceText && (
-                      <span className="font-body text-body-sm text-on-surface-muted line-through tabular-nums">
+                      <span className="font-body text-[11px] sm:text-body-sm text-on-surface-muted line-through tabular-nums">
                         {item.originalPriceText}
                       </span>
                     )}
@@ -980,88 +986,103 @@ export default function HomeView() {
         {/* SECTION 04 — EDITORIAL BENTO GRID */}
         <section aria-label="Editorial Bento Grid" className="bg-surface py-section-sm lg:py-section-lg border-t border-b border-outline">
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
-              <div className="lg:col-span-7 relative min-h-[420px] lg:min-h-[560px] rounded-xs overflow-hidden bg-surface-container group">
-                <Image
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-gutter-lg items-stretch">
+              {/* Left Bento Card: Tall Campaign Portrait with compact bottom overlay */}
+              <div className="lg:col-span-6 relative min-h-[430px] sm:min-h-[540px] lg:min-h-[700px] rounded-xs overflow-hidden bg-surface-container group">
+                <EditorialImage
                   src={EDITORIAL_IMAGES["Editorial campaign model in cream knitwear and wool coat"]}
                   alt="Editorial campaign model in cream knitwear and wool coat"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  referrerPolicy="no-referrer"
-                  className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-[50%_15%] transition-transform duration-image-hover group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/40 to-transparent p-gutter-xl flex flex-col justify-end">
-                  <span className="font-label text-label-md uppercase tracking-widest text-surface/85">
-                    CHIẾN DỊCH THU ĐÔNG · TỶ LỆ TĨNH LẶNG
-                  </span>
-                  <h2 className="font-display text-display-lg-mobile lg:text-display-lg text-surface mt-2">
-                    TUYỂN TẬP NGHỆ THUẬT MẶC ĐẸP MỖI NGÀY
-                  </h2>
-                  <p className="font-body text-body-md text-surface/85 max-w-lg mt-2 mb-5">
-                    Những thiết kế giúp việc chọn trang phục trở nên nhẹ nhàng. Chất liệu thoáng nhẹ, phối lớp đồng điệu và phom dáng bền vững.
-                  </p>
-                  <Link
-                    href="/collections"
-                    className="inline-flex items-center gap-2 self-start px-6 py-3 bg-surface text-deep-charcoal rounded-xs font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors"
-                  >
-                    <span>KHÁM PHÁ NGAY</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/35 via-[26%] to-transparent p-4 sm:p-7 flex flex-col justify-end items-center sm:items-start text-center sm:text-left">
+                  <div className="max-w-md space-y-1 sm:space-y-1.5">
+                    <span className="font-label text-[10px] sm:text-[11px] uppercase tracking-widest text-surface/85 block">
+                      CHIẾN DỊCH THU ĐÔNG · TỶ LỆ TĨNH LẶNG
+                    </span>
+                    <h2 className="font-display text-[18px] leading-[1.2] sm:text-[22px] lg:text-[26px] lg:leading-[1.18] text-surface uppercase">
+                      TUYỂN TẬP NGHỆ THUẬT MẶC ĐẸP MỖI NGÀY
+                    </h2>
+                    <p className="font-body text-[12px] sm:text-[13px] leading-[1.45] text-surface/85 line-clamp-2">
+                      Những thiết kế giúp việc chọn trang phục trở nên nhẹ nhàng với chất liệu thoáng nhẹ và phom dáng bền vững.
+                    </p>
+                    <div className="pt-1.5 sm:pt-2 flex justify-center sm:justify-start">
+                      <Link
+                        href="/collections"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 bg-surface text-deep-charcoal rounded-xs font-label text-[10px] sm:text-[11px] uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors"
+                      >
+                        <span>KHÁM PHÁ NGAY</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 grid grid-cols-1 gap-gutter-lg">
-                <div className="relative min-h-[260px] rounded-xs overflow-hidden bg-surface-container group">
-                  <Image
+              {/* Right Bento Column: Top Wide Card + Bottom Dual Bento Tiles */}
+              <div className="lg:col-span-6 grid grid-cols-1 gap-4 sm:gap-gutter-lg">
+                {/* Top Right Bento Card */}
+                <Link
+                  href="/products/atelier-calfskin-bag"
+                  className="relative min-h-[220px] sm:min-h-[280px] lg:min-h-[320px] rounded-xs overflow-hidden bg-surface-container group block"
+                >
+                  <EditorialImage
                     src={EDITORIAL_IMAGES["Chi tiết túi da bê trên nền vải lanh"]}
                     alt="Chi tiết túi da bê trên nền vải lanh"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    referrerPolicy="no-referrer"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/80 via-deep-charcoal/25 to-transparent p-6 flex flex-col justify-end">
-                    <span className="font-label text-label-sm uppercase tracking-widest text-surface/80">
+                  <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/85 via-deep-charcoal/30 via-[26%] to-transparent p-4 sm:p-6 flex flex-col justify-end text-center sm:text-left">
+                    <span className="font-label text-[10px] sm:text-label-sm uppercase tracking-widest text-surface/85">
                       PHỤ KIỆN THỦ CÔNG
                     </span>
-                    <div className="flex items-center justify-between gap-2 mt-1">
-                      <h3 className="font-headline text-headline-sm text-surface">
+                    <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-0.5 sm:gap-2 mt-1">
+                      <h3 className="font-headline text-[17px] sm:text-headline-sm text-surface">
                         Túi Da Đeo Vai Cognac
                       </h3>
-                      <span className="font-body text-body-md text-surface tabular-nums">
+                      <span className="font-body text-[13px] sm:text-body-md text-surface tabular-nums whitespace-nowrap">
                         5.200.000₫
                       </span>
                     </div>
                   </div>
-                </div>
+                </Link>
 
-                <div className="relative min-h-[276px] rounded-xs overflow-hidden bg-soft-cream border border-outline p-6 flex flex-col justify-between">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center h-full">
-                    <div className="relative aspect-[3/4] rounded-xs overflow-hidden bg-surface-container">
-                      <Image
-                        src={EDITORIAL_IMAGES["Người mẫu Việt Nam trong bộ suit trắng ngà đơn sắc"]}
-                        alt="Người mẫu Việt Nam trong bộ suit trắng ngà đơn sắc"
-                        fill
-                        sizes="240px"
-                        referrerPolicy="no-referrer"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="space-y-3">
-                      <span className="font-label text-label-sm uppercase tracking-widest text-primary block">
+                {/* Bottom Right Bento Row: Separate Image Card + Separate Text Card */}
+                <div className="grid grid-cols-2 gap-3 sm:gap-gutter-lg items-stretch">
+                  <Link
+                    href="/lookbook"
+                    className="relative min-h-[230px] sm:min-h-[300px] lg:min-h-[356px] rounded-xs overflow-hidden bg-surface-container border border-outline group block"
+                  >
+                    <EditorialImage
+                      src={EDITORIAL_IMAGES["Người mẫu Việt Nam trong bộ suit trắng ngà đơn sắc"]}
+                      alt="Người mẫu Việt Nam trong bộ suit trắng ngà đơn sắc"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover object-top transition-transform duration-image-hover group-hover:scale-[1.03]"
+                    />
+                  </Link>
+
+                  <div className="min-h-[230px] sm:min-h-[300px] lg:min-h-[356px] rounded-xs bg-soft-cream border border-outline p-3.5 sm:p-6 flex flex-col justify-between text-center sm:text-left">
+                    <div className="space-y-1.5 sm:space-y-3">
+                      <span className="font-label text-[10px] sm:text-label-sm uppercase tracking-widest text-primary block">
                         GHI CHÚ MÙA MỚI
                       </span>
-                      <h3 className="font-headline text-headline-sm text-deep-charcoal">
+                      <h3 className="font-headline text-[16px] leading-[1.25] sm:text-headline-md text-deep-charcoal">
                         Phối Lớp Sắc Trắng Ngà
                       </h3>
-                      <p className="font-body text-body-sm text-on-surface-muted">
+                      <p className="font-body text-[12px] leading-[1.5] sm:text-body-sm text-on-surface-muted line-clamp-4 sm:line-clamp-none">
                         Kết hợp lụa thô, lanh tự nhiên và cotton hữu cơ trong cùng một bảng màu trung tính ấm áp.
                       </p>
+                    </div>
+                    <div className="pt-2.5 sm:pt-4 border-t border-outline/70 mt-3 flex justify-center sm:justify-start">
                       <Link
                         href="/lookbook"
-                        className="inline-flex items-center gap-1.5 font-label text-label-md uppercase tracking-widest text-primary border-b border-primary pb-0.5"
+                        className="inline-flex items-center gap-1 sm:gap-1.5 font-label text-[10px] sm:text-label-md uppercase tracking-widest text-primary border-b border-primary pb-0.5 hover:text-on-primary-container hover:border-on-primary-container transition-colors"
                       >
-                        XEM BỘ PHỐI ĐỒNG ĐIỆU
+                        <span>XEM BỘ PHỐI ĐỒNG ĐIỆU</span>
+                        <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                       </Link>
                     </div>
                   </div>
@@ -1075,7 +1096,7 @@ export default function HomeView() {
         <section id="capsule-wardrobe" className="bg-warm-ivory py-section-sm lg:py-section-lg">
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-              <div className="lg:col-span-5 space-y-5">
+              <div className="lg:col-span-5 space-y-5 text-center lg:text-left flex flex-col items-center lg:items-start">
                 <span className="font-label text-label-md uppercase tracking-widest text-primary block">
                   TỦ ĐỒ TINH GỌN
                 </span>
@@ -1085,7 +1106,7 @@ export default function HomeView() {
                 <p className="font-body text-body-lg text-on-surface-muted">
                   Ít món đồ hơn, nhiều khả năng phối hợp hơn. Khám phá những thiết kế nền tảng đồng hành cùng bạn qua mọi mùa.
                 </p>
-                <div className="pt-2 space-y-2 border-t border-outline font-body text-body-md text-deep-charcoal">
+                <div className="pt-2 space-y-2 border-t border-outline font-body text-body-md text-deep-charcoal w-full">
                   <p>· Áo Dệt Kim Lụa · 2.850.000₫</p>
                   <p>· Giày Loafer Da Bê · 3.450.000₫</p>
                 </div>
@@ -1097,12 +1118,11 @@ export default function HomeView() {
                 </Link>
               </div>
               <div className="lg:col-span-7 relative aspect-[16/10] rounded-xs overflow-hidden bg-surface-container">
-                <Image
+                <EditorialImage
                   src={EDITORIAL_IMAGES["Bố cục phẳng tủ đồ capsule tối giản"]}
                   alt="Bố cục phẳng tủ đồ capsule tối giản"
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"
-                  referrerPolicy="no-referrer"
                   className="object-cover"
                 />
               </div>
@@ -1113,7 +1133,7 @@ export default function HomeView() {
         {/* SECTION 06 — SHOP BY LOOK / OUTFIT FORMULAS */}
         <section id="shop-by-look" className="bg-soft-cream py-section-sm lg:py-section-lg border-t border-b border-outline">
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-gutter-xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-gutter-xl text-center md:text-left">
               <div>
                 <span className="font-label text-label-md uppercase tracking-widest text-primary block mb-2">
                   CÔNG THỨC PHỐI ĐỒ
@@ -1124,7 +1144,7 @@ export default function HomeView() {
               </div>
               <Link
                 href="/lookbook"
-                className="font-label text-label-md uppercase tracking-widest text-deep-charcoal border-b border-deep-charcoal pb-0.5 self-start hover:text-primary hover:border-primary"
+                className="font-label text-label-md uppercase tracking-widest text-deep-charcoal border-b border-deep-charcoal pb-0.5 self-center md:self-start hover:text-primary hover:border-primary"
               >
                 XEM TẤT CẢ BỘ PHỐI →
               </Link>
@@ -1136,21 +1156,28 @@ export default function HomeView() {
                   key={look.id}
                   className="group bg-surface border border-outline rounded-xs overflow-hidden flex flex-col"
                 >
-                  <div className="relative aspect-[3/4] overflow-hidden bg-surface-container">
-                    <Image
+                  <Link
+                    href={look.href}
+                    className="block relative aspect-[3/4] overflow-hidden bg-surface-container"
+                  >
+                    <EditorialImage
                       src={look.img}
                       alt={look.title}
                       fill
                       sizes="(max-width: 640px) 100vw, 25vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
+                      className="object-cover object-top transition-transform duration-image-hover group-hover:scale-[1.03]"
                     />
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <span className="pointer-events-none absolute bottom-3 left-3 z-10 inline-flex items-center justify-center min-w-[34px] h-[34px] px-2.5 bg-surface/95 text-deep-charcoal border border-outline rounded-xs font-label text-label-md font-semibold tracking-widest tabular-nums shadow-xs">
+                      {look.num}
+                    </span>
+                  </Link>
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
-                      <h3 className="font-headline text-headline-sm text-deep-charcoal">
-                        {look.title}
-                      </h3>
+                      <Link href={look.href} className="block hover:text-primary transition-colors">
+                        <h3 className="font-headline text-[18px] lg:text-[17px] xl:text-[19px] leading-[1.25] text-deep-charcoal group-hover:text-primary transition-colors whitespace-nowrap truncate">
+                          {look.title}
+                        </h3>
+                      </Link>
                       <p className="font-body text-body-sm text-on-surface-muted mt-1">
                         {look.subtitle}
                       </p>
@@ -1251,28 +1278,27 @@ export default function HomeView() {
             <div
               ref={arrivalsRef}
               onScroll={handleArrivalsScroll}
-              className="flex gap-gutter-lg overflow-x-auto no-scrollbar pb-2"
+              className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-2"
             >
               {NEW_ARRIVALS.map((item) => (
                 <article
                   key={item.name}
-                  className="group shrink-0 w-[72%] sm:w-[45%] lg:w-[23.2%] flex flex-col"
+                  className="group shrink-0 snap-start w-[calc((100%-16px)/2)] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] flex flex-col"
                 >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface-container rounded-xs mb-3">
-                    <Link href={`/products/${item.slug}`} className="block w-full h-full">
-                      <Image
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface-container rounded-xs mb-2.5 sm:mb-3">
+                    <Link href={`/products/${item.slug}`} className="relative block w-full h-full">
+                      <EditorialImage
                         src={item.img}
                         alt={item.name}
                         fill
-                        sizes="(max-width: 1024px) 50vw, 24vw"
-                        referrerPolicy="no-referrer"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
                       />
                     </Link>
-                    <span className="absolute top-3 left-3 bg-surface/95 text-deep-charcoal border border-outline px-2.5 py-1 font-label text-label-sm uppercase tracking-widest">
+                    <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-surface/95 text-deep-charcoal border border-outline px-2 sm:px-2.5 py-0.5 sm:py-1 font-label text-[9px] sm:text-label-sm uppercase tracking-widest">
                       MỚI
                     </span>
-                    <div className="absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-state-change">
+                    <div className="hidden sm:block absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-state-change">
                       <button
                         type="button"
                         onClick={() => {
@@ -1291,18 +1317,18 @@ export default function HomeView() {
                       </button>
                     </div>
                   </div>
-                  <div className="flex justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
                     <Link
                       href={`/products/${item.slug}`}
-                      className="font-body text-body-md font-medium text-deep-charcoal hover:text-primary"
+                      className="font-body text-body-sm sm:text-body-md font-medium text-deep-charcoal hover:text-primary line-clamp-1 sm:line-clamp-none"
                     >
                       {item.name}
                     </Link>
-                    <span className="font-body text-body-md text-deep-charcoal tabular-nums">
+                    <span className="font-body text-body-sm sm:text-body-md text-deep-charcoal tabular-nums shrink-0">
                       {formatVND(item.price)}
                     </span>
                   </div>
-                  <p className="font-body text-body-sm text-on-surface-muted mt-0.5">{item.sub}</p>
+                  <p className="font-body text-[12px] sm:text-body-sm text-on-surface-muted mt-0.5 truncate">{item.sub}</p>
                 </article>
               ))}
             </div>
@@ -1328,7 +1354,7 @@ export default function HomeView() {
         {/* SECTION 08 — FEATURED COLLECTIONS (EDITORIAL MOSAIC GRID) */}
         <section id="featured-collections" className="bg-surface py-section-sm lg:py-section-lg border-t border-b border-outline">
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-            <div className="mb-gutter-xl">
+            <div className="mb-gutter-xl text-center sm:text-left">
               <span className="font-label text-label-md uppercase tracking-widest text-primary block mb-2">
                 TUYỂN TẬP ĐẶC BIỆT
               </span>
@@ -1338,86 +1364,83 @@ export default function HomeView() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
-              <article className="lg:col-span-7 group relative aspect-[4/3] lg:aspect-auto lg:min-h-[560px] overflow-hidden rounded-xs bg-surface-container">
-                <Image
+              <article className="lg:col-span-7 group relative aspect-[4/4] sm:aspect-[4/3] lg:aspect-auto lg:min-h-[560px] overflow-hidden rounded-xs bg-surface-container">
+                <EditorialImage
                   src={EDITORIAL_IMAGES["01 Bộ sưu tập Vẻ Đẹp Vượt Thời Gian"]}
                   alt="01 Bộ sưu tập Vẻ Đẹp Vượt Thời Gian"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
-                  referrerPolicy="no-referrer"
-                  className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
+                  className="object-cover object-top transition-transform duration-image-hover group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal via-deep-charcoal/80 to-deep-charcoal/30 p-gutter-xl flex flex-col justify-end">
-                  <span className="font-label text-label-md uppercase tracking-widest text-surface">
+                <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/90 via-deep-charcoal/40 via-[35%] to-transparent p-4 sm:p-gutter-xl flex flex-col justify-end items-center sm:items-start text-center sm:text-left">
+                  <span className="font-label text-[10px] sm:text-label-md uppercase tracking-widest text-surface/90">
                     01 — BỘ SƯU TẬP
                   </span>
-                  <h3 className="font-display text-display-lg-mobile lg:text-display-lg text-surface mt-1">
+                  <h3 className="font-display text-[20px] leading-[1.2] sm:text-display-lg-mobile lg:text-display-lg text-surface mt-0.5 sm:mt-1">
                     VẺ ĐẸP VƯỢT THỜI GIAN
                   </h3>
-                  <p className="font-body text-body-md text-surface/85 max-w-md mt-2 mb-5">
+                  <p className="font-body text-[12px] sm:text-body-md text-surface/85 max-w-md mt-1 sm:mt-2 mb-2.5 sm:mb-5 line-clamp-2 sm:line-clamp-none">
                     Những phom dáng nền tảng, đường cắt may tinh xảo và chất liệu bền vững vượt lên mọi xu hướng nhất thời.
                   </p>
                   <Link
                     href="/collections#collection-timeless"
-                    className="inline-flex items-center gap-2 self-start font-label text-label-md uppercase tracking-widest text-surface border-b border-surface pb-1"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 self-center sm:self-start font-label text-[10px] sm:text-label-md uppercase tracking-widest text-surface border-b border-surface pb-0.5 sm:pb-1"
                   >
                     <span>KHÁM PHÁ BỘ SƯU TẬP</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </Link>
                 </div>
               </article>
 
               <div className="lg:col-span-5 grid grid-cols-1 gap-gutter-lg">
-                <article className="group relative min-h-[268px] overflow-hidden rounded-xs bg-surface-container">
-                  <Image
+                <article className="group relative aspect-[4/3] sm:aspect-auto sm:min-h-[268px] overflow-hidden rounded-xs bg-surface-container">
+                  <EditorialImage
                     src={EDITORIAL_IMAGES["02 Bộ sưu tập Nhịp Sống Đô Thị"]}
                     alt="02 Bộ sưu tập Nhịp Sống Đô Thị"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    referrerPolicy="no-referrer"
-                    className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
+                    className="object-cover object-top transition-transform duration-image-hover group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/90 via-deep-charcoal/50 to-transparent p-gutter-lg flex flex-col justify-end">
-                    <span className="font-label text-label-sm uppercase tracking-widest text-surface/80">
+                  <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/90 via-deep-charcoal/40 via-[35%] to-transparent p-4 sm:p-gutter-lg flex flex-col justify-end items-center sm:items-start text-center sm:text-left">
+                    <span className="font-label text-[10px] sm:text-label-sm uppercase tracking-widest text-surface/85">
                       02 — BỘ SƯU TẬP
                     </span>
-                    <h3 className="font-headline text-headline-md text-surface mt-1">
+                    <h3 className="font-headline text-[19px] leading-[1.2] sm:text-headline-md text-surface mt-0.5 sm:mt-1">
                       NHỊP SỐNG ĐÔ THỊ
                     </h3>
-                    <p className="font-body text-body-sm text-surface/85 mt-1 mb-3">
+                    <p className="font-body text-[12px] sm:text-body-sm text-surface/85 mt-0.5 sm:mt-1 mb-2 sm:mb-3 line-clamp-2 sm:line-clamp-none">
                       Trang phục công sở sắc sảo và áo khoác kiến trúc cho người phụ nữ Sài Gòn – Hà Nội.
                     </p>
                     <Link
                       href="/collections#collection-city"
-                      className="inline-flex items-center gap-2 self-start font-label text-label-md uppercase tracking-widest text-surface border-b border-surface pb-0.5"
+                      className="inline-flex items-center gap-2 self-center sm:self-start font-label text-[10px] sm:text-label-md uppercase tracking-widest text-surface border-b border-surface pb-0.5"
                     >
                       KHÁM PHÁ BỘ SƯU TẬP
                     </Link>
                   </div>
                 </article>
 
-                <article className="group relative min-h-[268px] overflow-hidden rounded-xs bg-surface-container">
-                  <Image
+                <article className="group relative aspect-[4/3] sm:aspect-auto sm:min-h-[268px] overflow-hidden rounded-xs bg-surface-container">
+                  <EditorialImage
                     src={EDITORIAL_IMAGES["03 Bộ sưu tập Đường Nét Mềm Mại"]}
                     alt="03 Bộ sưu tập Đường Nét Mềm Mại"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    referrerPolicy="no-referrer"
-                    className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
+                    className="object-cover object-top transition-transform duration-image-hover group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/90 via-deep-charcoal/50 to-transparent p-gutter-lg flex flex-col justify-end">
-                    <span className="font-label text-label-sm uppercase tracking-widest text-surface/80">
+                  <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/90 via-deep-charcoal/40 via-[35%] to-transparent p-4 sm:p-gutter-lg flex flex-col justify-end items-center sm:items-start text-center sm:text-left">
+                    <span className="font-label text-[10px] sm:text-label-sm uppercase tracking-widest text-surface/85">
                       03 — BỘ SƯU TẬP
                     </span>
-                    <h3 className="font-headline text-headline-md text-surface mt-1">
+                    <h3 className="font-headline text-[19px] leading-[1.2] sm:text-headline-md text-surface mt-0.5 sm:mt-1">
                       ĐƯỜNG NÉT MỀM MẠI
                     </h3>
-                    <p className="font-body text-body-sm text-surface/85 mt-1 mb-3">
+                    <p className="font-body text-[12px] sm:text-body-sm text-surface/85 mt-0.5 sm:mt-1 mb-2 sm:mb-3 line-clamp-2 sm:line-clamp-none">
                       Lụa tơ tằm, len dệt kim mịn và những nếp rủ bay bổng đầy tự nhiên.
                     </p>
                     <Link
                       href="/collections#collection-soft"
-                      className="inline-flex items-center gap-2 self-start font-label text-label-md uppercase tracking-widest text-surface border-b border-surface pb-0.5"
+                      className="inline-flex items-center gap-2 self-center sm:self-start font-label text-[10px] sm:text-label-md uppercase tracking-widest text-surface border-b border-surface pb-0.5"
                     >
                       KHÁM PHÁ BỘ SƯU TẬP
                     </Link>
@@ -1431,19 +1454,19 @@ export default function HomeView() {
         {/* SECTION 09 — SHOP BY PRODUCT TYPE */}
         <section id="shop-by-type" className="bg-warm-ivory py-section-sm lg:py-section-lg">
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-gutter-xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-gutter-xl text-center md:text-left">
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-charcoal uppercase">
                 CHỌN THIẾT KẾ DÀNH RIÊNG CHO BẠN.
               </h2>
               <Link
                 href="/catalog"
-                className="font-label text-label-md uppercase tracking-widest text-primary border-b border-primary pb-0.5 self-start"
+                className="font-label text-label-md uppercase tracking-widest text-primary border-b border-primary pb-0.5 self-center md:self-start"
               >
                 XEM TẤT CẢ SẢN PHẨM →
               </Link>
             </div>
 
-            <div className="flex flex-wrap gap-2 mb-gutter-xl" role="tablist" aria-label="Chọn dòng sản phẩm">
+            <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-gutter-xl" role="tablist" aria-label="Chọn dòng sản phẩm">
               {[
                 { key: "all", label: "Tất Cả" },
                 { key: "coat", label: "Áo Khoác" },
@@ -1471,21 +1494,20 @@ export default function HomeView() {
               ))}
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-gutter-lg">
               {filteredTypes.map((item) => (
                 <article key={item.name} className="group flex flex-col">
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-xs bg-surface-container mb-3">
-                    <Link href={`/products/${item.slug}`} className="block w-full h-full">
-                      <Image
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-xs bg-surface-container mb-2.5 sm:mb-3">
+                    <Link href={`/products/${item.slug}`} className="relative block w-full h-full">
+                      <EditorialImage
                         src={item.img}
                         alt={item.name}
                         fill
                         sizes="(max-width: 1024px) 50vw, 25vw"
-                        referrerPolicy="no-referrer"
                         className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
                       />
                     </Link>
-                    <div className="absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-state-change">
+                    <div className="hidden sm:block absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-state-change">
                       <button
                         type="button"
                         onClick={() => {
@@ -1506,11 +1528,11 @@ export default function HomeView() {
                   </div>
                   <Link
                     href={`/products/${item.slug}`}
-                    className="font-body text-body-md font-medium text-deep-charcoal hover:text-primary"
+                    className="font-body text-body-sm sm:text-body-md font-medium text-deep-charcoal hover:text-primary line-clamp-1 sm:line-clamp-none"
                   >
                     {item.name}
                   </Link>
-                  <span className="font-body text-body-md text-on-surface-muted tabular-nums mt-0.5">
+                  <span className="font-body text-body-sm sm:text-body-md text-on-surface-muted tabular-nums mt-0.5">
                     {formatVND(item.price)}
                   </span>
                 </article>
@@ -1522,35 +1544,50 @@ export default function HomeView() {
         {/* SECTION 10 — EDITORIAL CAMPAIGN BANNER (PHILOSOPHY) */}
         <section
           id="philosophy"
-          className="relative w-full overflow-hidden bg-primary text-on-primary py-section-lg"
+          className="relative w-full overflow-hidden bg-[#0B2920] text-on-primary py-section-sm lg:py-section-lg"
         >
-          <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <div className="lg:col-span-6 space-y-5">
+          {/* Desktop seamless full-bleed canvas with multi-stop emerald gradient feather left-to-right */}
+          <div className="hidden lg:block absolute inset-0 pointer-events-none">
+            <div className="absolute inset-y-0 left-[26%] right-0">
+              <EditorialImage
+                src={EDITORIAL_IMAGES["Những thiết kế biểu tượng của AURELLE trên nền vải lanh xanh ngọc bích"]}
+                alt="Những thiết kế biểu tượng của AURELLE trên nền vải lanh xanh ngọc bích"
+                fill
+                sizes="75vw"
+                className="object-cover object-right"
+              />
+            </div>
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,#0B2920_0%,#0B2920_24%,rgba(11,41,32,0.94)_36%,rgba(11,41,32,0.72)_49%,rgba(11,41,32,0.34)_63%,transparent_78%)]" />
+          </div>
+
+          <div className="relative z-10 max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-gutter-xl items-center">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5 text-center lg:text-left flex flex-col items-center lg:items-start">
               <span className="font-label text-label-md uppercase tracking-widest text-primary-container block">
                 TRIẾT LÝ THƯƠNG HIỆU
               </span>
               <h2 className="font-display text-display-lg-mobile lg:text-display-lg uppercase">
                 THANH LỊCH TỪ NGUYÊN BẢN.
               </h2>
-              <p className="font-body text-body-lg text-on-primary/85 max-w-xl leading-relaxed">
+              <p className="font-body text-body-md sm:text-body-lg text-on-primary/85 max-w-lg mx-auto lg:mx-0 leading-relaxed">
                 Không chạy theo trào lưu ngắn hạn — mỗi thiết kế AURELLE được tạo nên từ tỷ lệ chuẩn mực, đường cắt may tinh xảo và chất liệu lụa tơ tằm, linen, len tự nhiên để đồng hành bền lâu cùng bạn.
               </p>
               <Link
                 href="/collections"
-                className="inline-flex items-center gap-2 px-gutter-xl py-3.5 bg-surface text-deep-charcoal rounded-xs font-label text-label-lg uppercase tracking-widest hover:bg-soft-cream transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-gutter-xl py-3 sm:py-3.5 bg-surface text-deep-charcoal rounded-xs font-label text-label-md sm:text-label-lg uppercase tracking-widest hover:bg-soft-cream transition-colors"
               >
                 <span>KHÁM PHÁ TRIẾT LÝ AURELLE</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            <div className="lg:col-span-6 relative aspect-[16/10] rounded-xs overflow-hidden">
-              <Image
+
+            {/* Mobile product-only cropped view (clean image without left green margin or gradient overlay) */}
+            <div className="lg:hidden relative aspect-[4/3] w-full rounded-xs overflow-hidden bg-[#0B2920] border border-surface/15">
+              <EditorialImage
                 src={EDITORIAL_IMAGES["Những thiết kế biểu tượng của AURELLE trên nền vải lanh xanh ngọc bích"]}
-                alt="Những thiết kế biểu tượng của AURELLE trên nền vải lanh xanh ngọc bích"
+                alt="Những thiết kế biểu tượng của AURELLE"
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                referrerPolicy="no-referrer"
-                className="object-cover"
+                sizes="100vw"
+                className="object-cover object-right scale-[1.58] origin-[94%_50%]"
               />
             </div>
           </div>
@@ -1560,18 +1597,18 @@ export default function HomeView() {
         <section id="faq" aria-label="Câu hỏi thường gặp" className="bg-warm-ivory py-section-sm lg:py-section-lg border-b border-outline">
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-              <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
+              <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28 text-center lg:text-left flex flex-col items-center lg:items-start">
                 <span className="font-label text-label-md uppercase tracking-widest text-primary block">
                   HỖ TRỢ ATELIER
                 </span>
                 <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-charcoal uppercase">
                   CÂU HỎI THƯỜNG GẶP
                 </h2>
-                <p className="font-body text-body-md text-on-surface-muted max-w-md leading-relaxed">
+                <p className="font-body text-body-md text-on-surface-muted max-w-md mx-auto lg:mx-0 leading-relaxed">
                   Giải đáp nhanh về chọn kích cỡ, chỉnh sửa số đo riêng tại Atelier, chất liệu tự nhiên và chính sách giao nhận – đổi trả.
                 </p>
 
-                <div className="flex flex-wrap gap-2 pt-1" role="tablist" aria-label="Danh mục câu hỏi thường gặp">
+                <div className="flex flex-wrap justify-center lg:justify-start gap-2 pt-1" role="tablist" aria-label="Danh mục câu hỏi thường gặp">
                   {(
                     [
                       { key: "all", label: "Tất Cả" },
